@@ -1,0 +1,197 @@
+name: build
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+
+jobs:
+  build-test:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Build + tests
+        run: mvn -B -ntp package
+
+  # Preuve que le profil gpu compile et package (jar onnxruntime_gpu ~399 Mo) — la CI
+  # n'a pas de GPU NVIDIA : l'exécution CUDA n'est PAS validée ici, seulement le build.
+  build-gpu:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Build profil gpu (compilation + packaging, sans exécution CUDA)
+        run: mvn -B -ntp -P gpu -DskipTests package
+      - name: App-image gpu + smoke hash (le moteur hash n'instancie pas ORT, donc prouve que le jar GPU s'embarque et démarre)
+        shell: bash
+        run: |
+          APP_VERSION="${GITHUB_REF_NAME#v}"
+          [ "$APP_VERSION" = "$GITHUB_REF_NAME" ] && APP_VERSION="0.2.0-SNAPSHOT"
+          jpackage --type app-image --name jing-embed-gpu --app-version "$APP_VERSION" \
+            --input target/quarkus-app --main-jar quarkus-run.jar --dest target/dist-gpu
+          JINGEMBED_ENGINE=hash target/dist-gpu/jing-embed-gpu/bin/jing-embed-gpu > gpu-smoke.log 2>&1 &
+          SMOKE_PID=$!
+          trap 'kill "$SMOKE_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8848/v1/health >/dev/null && break
+            sleep 1
+          done
+          if ! curl -sf http://127.0.0.1:8848/v1/health | grep -q '"status":"ok"'; then
+            echo "--- gpu-smoke.log ---"
+            cat gpu-smoke.log
+            exit 1
+          fi
+
+  nginx-e2e:
+    needs: build-test
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Package (moteur hash pour le test, pas de modèle)
+        run: mvn -B -ntp -DskipTests package
+      - name: Installer nginx
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nginx
+          sudo nginx -v
+      - name: Config nginx (référence + port de test)
+        run: |
+          sudo cp docs/deploy/nginx.conf /etc/nginx/conf.d/jingembed.conf
+          sudo sed -i 's/listen 80;/listen 8080;/' /etc/nginx/conf.d/jingembed.conf
+          sudo nginx -t
+      - name: Démarrage Jing-Embed (hash) + nginx
+        run: |
+          java -Djingembed.engine=hash -jar target/quarkus-app/quarkus-run.jar > server.log 2>&1 &
+          echo "SERVER_PID=$!" >> "$GITHUB_ENV"
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8848/v1/health >/dev/null && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8848/v1/health >/dev/null || { cat server.log; exit 1; }
+          sudo nginx -s stop 2>/dev/null || true
+          sudo nginx
+      - name: Test e2e (pass-through + rate limiting)
+        run: |
+          set -e
+          # Passage normal via le proxy
+          curl -sf http://127.0.0.1:8080/v1/health | grep -q '"status":"ok"'
+          curl -sf -H 'Content-Type: application/json' -d '{"input":["proxy test"]}' \
+            http://127.0.0.1:8080/v1/embeddings | grep -q '"object":"list"'
+          # Flood : burst=30 absorbé, le reste → 503 (rate 10r/s, requêtes parallèles)
+          for i in $(seq 1 60); do
+            ( curl -s -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' \
+              -d '{"input":["x"]}' http://127.0.0.1:8080/v1/embeddings ) &
+          done | sort | uniq -c | tee /tmp/codes.txt
+          ok=$(awk '$2==200 {print $1}' /tmp/codes.txt); ok=${ok:-0}
+          rejected=$(awk '$2==503 {print $1}' /tmp/codes.txt); rejected=${rejected:-0}
+          echo "ok=$ok rejected=$rejected"
+          # Bornes volontairement larges : l'ordonnancement du flood varie d'un run à l'autre.
+          test "$ok" -ge 20 && test "$ok" -le 50 && test "$rejected" -ge 10
+      - name: Arrêt
+        if: always()
+        run: |
+          sudo nginx -s stop 2>/dev/null || true
+          kill "$SERVER_PID" 2>/dev/null || true
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-test
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        include:
+          - os: windows-2025
+            name: windows-x64
+          # macos-15 est un runner arm64 : l'app-image est arm64, et ORT 1.32.0
+          # n'a pas de natives Intel Mac — on étiquette honnêtement macos-arm64.
+          - os: macos-15
+            name: macos-arm64
+          - os: ubuntu-24.04
+            name: linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - name: Package (tests déjà exécutés dans build-test)
+        shell: bash
+        run: |
+          # La version interne (pom) doit coller au tag : sans cela, un tag v0.3.0
+          # produirait un binaire étiqueté 0.3.0 contenant un jar 0.2.0-SNAPSHOT.
+          mvn -B -ntp org.codehaus.mojo:versions-maven-plugin:2.17.1:set \
+            -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false
+          mvn -B -ntp -DskipTests package
+      - name: jpackage app-image
+        shell: bash
+        run: |
+          APP_VERSION="${GITHUB_REF_NAME#v}"
+          jpackage --type app-image --name jing-embed --app-version "$APP_VERSION" \
+            --input target/quarkus-app --main-jar quarkus-run.jar --dest target/dist \
+            ${{ matrix.name == 'windows-x64' && '--win-console' || '' }} \
+            --java-options "-Xms256m" --java-options "-Xmx1g" \
+            --java-options "-XX:MaxDirectMemorySize=512m" --java-options "-XX:MaxMetaspaceSize=256m" \
+            --java-options "-XX:+ExitOnOutOfMemoryError" --java-options "-Djava.awt.headless=true" \
+            --java-options "--enable-native-access=ALL-UNNAMED"
+      - name: Archive jar (fat-jar Quarkus, sans JRE)
+        shell: pwsh
+        run: |
+          Compress-Archive -Path target/quarkus-app -DestinationPath "target/dist/jing-embed-jar-${{ matrix.name }}.zip"
+          Get-FileHash "target/dist/jing-embed-jar-${{ matrix.name }}.zip" -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $($_.Path)" } | Out-File "target/dist/jing-embed-jar-${{ matrix.name }}.zip.sha256" -Encoding ascii
+      - name: Archive app-image + somme de contrôle
+        shell: pwsh
+        run: |
+          cd target/dist
+          # macOS : jpackage produit un bundle jing-embed.app/ (pas un dossier jing-embed/).
+          $app = if (Test-Path 'jing-embed.app') { 'jing-embed.app' } else { 'jing-embed' }
+          Compress-Archive -Path $app -DestinationPath "jing-embed-${{ matrix.name }}.zip"
+          Get-FileHash "jing-embed-${{ matrix.name }}.zip" -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $($_.Path)" } | Out-File "jing-embed-${{ matrix.name }}.zip.sha256" -Encoding ascii
+      - name: Smoke de l'app-image (moteur hash, sans modèle)
+        shell: bash
+        run: |
+          if [ -f target/dist/jing-embed.app/Contents/MacOS/jing-embed ]; then
+            BIN=target/dist/jing-embed.app/Contents/MacOS/jing-embed
+          else
+            BIN=target/dist/jing-embed/bin/jing-embed
+            [ -f "$BIN" ] || BIN=target/dist/jing-embed/bin/jing-embed.exe
+          fi
+          JINGEMBED_ENGINE=hash "$BIN" > smoke.log 2>&1 &
+          SMOKE_PID=$!
+          trap 'kill "$SMOKE_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:8848/v1/health >/dev/null && break
+            sleep 1
+          done
+          if ! curl -sf http://127.0.0.1:8848/v1/health | grep -q '"status":"ok"'; then
+            echo "--- smoke.log ---"
+            cat smoke.log
+            exit 1
+          fi
+      - name: Publier la release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: target/dist/jing-embed-*.zip*

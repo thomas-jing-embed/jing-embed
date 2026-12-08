@@ -1,0 +1,14 @@
+# Fins de ligne : tout commit depuis Windows avec autocrlf actif peut convertir en CRLF
+# et rendre ces fichiers illisibles (unités systemd, shell, Dockerfile).
+*.service text eol=lf
+Dockerfile text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.java text eol=lf
+*.properties text eol=lf
+*.xml text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.conf text eol=lf

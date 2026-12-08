@@ -1,0 +1,379 @@
+# Jing-Embed（鲸维）
+
+面向 DeepSeek / 中国技术栈的本地 Embedding 服务器，单个二进制，数据不出本机。
+
+> **状态：MVP 开发中。** ONNX bge-m3 引擎（默认 int8，约 570 MB，首次启动时一次性下载）
+> + OpenAI 兼容接口 + MCP。完整定位见 [docs/POSITIONNEMENT.md](docs/POSITIONNEMENT.md)。
+
+## 为什么
+
+DeepSeek 官方未提供 Embeddings API。中文技术栈中需要语义检索、RAG 或 MCP 工具智能
+路由的场景，都必须求助于 DeepSeek 生态之外的方案。Jing-Embed 的目标就是补上这块
+本地缺失的积木：本地运行、数据不出本机（中国大陆首次使用需一次 ModelScope 镜像配置，
+见「配置」）。
+
+## 技术栈
+
+- Java 21+（开发环境 JDK 25）、Quarkus 3.40、`quarkus-mcp-server-http` 2.1 扩展
+- 交付方式：fat-jar + jpackage（内嵌 JRE，约 217 MB 含 ONNX 原生库）——v2 再提供
+  GraalVM 原生镜像（目标 30-40 MB）
+- 目标用户：个人开发者（本地二进制）；后续可扩展团队版 Web UI
+
+## 引擎
+
+| `jingembed.engine` | 模型 | 下载量 | 用途 |
+|---|---|---|---|
+| `onnx`（默认） | bge-m3 int8（`gpahal/bge-m3-onnx-int8`，1024 维，MIT） | 首次启动约 570 MB | 生产 / 真实使用 |
+| `onnx` + BAAI 仓库 | bge-m3 官方 fp32（`BAAI/bge-m3`，1024 维） | 约 2.3 GB | 参考质量 |
+| `onnx` + ModelScope 镜像 | bge-m3 官方 fp32，经 `https://modelscope.cn` | 约 2.3 GB | 中国大陆用户（免 VPN）——配置见 `application.properties` |
+| `hash` | 无（无语义的确定性向量） | 0 | 仅冒烟测试 |
+
+配置见 `src/main/resources/application.properties`，模型缓存在 `~/.jing-embed/models`。
+`onnx` 引擎无法加载模型时启动会直接失败（不会静默降级为无语义引擎）。
+
+## 配置
+
+每个配置项都有两种等价写法：`jingembed.*` 属性（从源码构建时写在
+`src/main/resources/application.properties` 中）或 `JINGEMBED_*` 环境变量
+（使用打包二进制、Docker 或 systemd 时的通道——启动器不接收 `-D` 参数）。
+映射规则：所有非字母数字字符替换为 `_`，全部大写
+（`jingembed.batching.window-ms` → `JINGEMBED_BATCHING_WINDOW_MS`）。
+环境变量优先于打包内置的配置文件。所有配置在启动时校验（快速失败并给出说明）。
+
+| 属性 | 环境变量 | 默认值 | 说明 |
+|---|---|---|---|
+| `jingembed.engine` | `JINGEMBED_ENGINE` | `onnx` | 引擎：`onnx`（bge-m3）或 `hash`（确定性测试占位，无模型） |
+| `jingembed.dim` | `JINGEMBED_DIM` | `512` | 仅 `hash` 引擎的向量维度（ONNX 维度由模型推导） |
+| `jingembed.model.repo` | `JINGEMBED_MODEL_REPO` | `gpahal/bge-m3-onnx-int8` | 模型仓库（官方 fp32 导出用 `BAAI/bge-m3`） |
+| `jingembed.model.revision` | `JINGEMBED_MODEL_REVISION` | 固定的 commit SHA（int8 仓库，HF API 2026-12-08） | 仓库的固定提交（可复现、不受移动标签影响）；更换仓库时必须同步更新 |
+| `jingembed.model.file` | `JINGEMBED_MODEL_FILE` | `model_quantized.onnx` | 模型文件（BAAI/bge-m3 用 `onnx/model.onnx`） |
+| `jingembed.model.extra-files` | `JINGEMBED_MODEL_EXTRA_FILES` | `tokenizer.json,sentencepiece.bpe.model` | 额外下载的文件（fp32：`onnx/model.onnx_data,tokenizer.json,sentencepiece.bpe.model`） |
+| `jingembed.model.base-url` | `JINGEMBED_MODEL_BASE_URL` | `https://huggingface.co` | 下载源（必须 https；仅允许 `huggingface.co` / `modelscope.cn` / 开发用 localhost） |
+| `jingembed.model.dir` | `JINGEMBED_MODEL_DIR` | `~/.jing-embed/models` | 模型缓存目录（Windows：`C:\Users\<你>\.jing-embed\models`） |
+| `jingembed.model.expected-sha256` | `JINGEMBED_MODEL_EXPECTED_SHA256` | 内置固定的 int8 指纹 | 固定的 SHA-256，格式 `文件=64位十六进制,文件=64位十六进制`；无固定指纹的模型文件拒绝启动 |
+| `jingembed.model.allow-unpinned` | `JINGEMBED_MODEL_ALLOW_UNPINNED` | `false` | 逃生开关（不推荐）：允许加载无固定指纹的模型 |
+| `jingembed.max-tokens` | `JINGEMBED_MAX_TOKENS` | `512` | 超长文本截断（注意力代价随长度平方增长） |
+| `jingembed.max-batch` | `JINGEMBED_MAX_BATCH` | `64` | 单请求最大文本数（超出：HTTP 400，绝不拆分） |
+| `jingembed.max-chars` | `JINGEMBED_MAX_CHARS` | `16384` | 单条文本最大字符数（超出：HTTP 400；对 MCP 工具同样生效） |
+| `jingembed.inference-slots` | `JINGEMBED_INFERENCE_SLOTS` | `1` | 关闭动态批处理时的并发推理数（超出：503） |
+| `jingembed.execution-provider` | `JINGEMBED_EXECUTION_PROVIDER` | `cpu` | ONNX 后端：`cpu` 或 `cuda`（cuda 需 Maven `gpu` 构建 + CUDA 13/cuDNN 9；快速失败） |
+| `jingembed.cuda.device-id` | `JINGEMBED_CUDA_DEVICE_ID` | `0` | CUDA 设备编号（仅 GPU 构建） |
+| `jingembed.batching.enabled` | `JINGEMBED_BATCHING_ENABLED` | `true` | 动态批处理：把并发请求合并为一次推理 |
+| `jingembed.batching.window-ms` | `JINGEMBED_BATCHING_WINDOW_MS` | `2` | 近似同时到达请求的聚合窗口（0 = 关闭） |
+| `jingembed.batching.queue-size` | `JINGEMBED_BATCHING_QUEUE_SIZE` | `256` | 背压：队列满 → HTTP 503 |
+| `jingembed.batching.queue-char-limit` | `JINGEMBED_BATCHING_QUEUE_CHAR_LIMIT` | `33554432` | 队列内存上限（字符数，约 64 MiB 排队文本；超出：503——实测最坏情况 4.4 GB，2026-12-07） |
+| `jingembed.batching.wait-ms` | `JINGEMBED_BATCHING_WAIT_MS` | `60000` | 队列最大等待（超出：503）；按实测最坏情况设定（64 条一批约 7 s） |
+| `jingembed.allow-remote` | `JINGEMBED_ALLOW_REMOTE` | `false` | 允许监听回环之外；必须同时设置 `jingembed.api-token`，否则启动被拒绝 |
+| `jingembed.api-token` | `JINGEMBED_API_TOKEN` | （无——`allow-remote=true` 时必填） | 共享令牌；此后 REST 与 MCP 接口都要求 `Authorization: Bearer <token>`（健康检查豁免；MCP SDK 支持自定义请求头） |
+
+常用的 Quarkus 配置（映射规则相同）：`quarkus.http.host`/`QUARKUS_HTTP_HOST`
+（默认 `127.0.0.1`）、`quarkus.http.port`/`QUARKUS_HTTP_PORT`（默认 `8848`，
+第二实例用 `8849`）、`quarkus.http.cors.origins`/`QUARKUS_HTTP_CORS_ORIGINS`
+（封闭白名单，绝不使用 `*`）、`quarkus.mcp.server.http.root-path`/`QUARKUS_MCP_SERVER_HTTP_ROOT_PATH`
+（默认 `mcp`）。
+
+### 示例
+
+Windows（PowerShell，当前会话）：
+
+```powershell
+$env:JINGEMBED_MODEL_DIR='D:\models\jing-embed'
+.\jing-embed.exe
+```
+
+Linux / macOS：
+
+```bash
+export JINGEMBED_MODEL_DIR=/data/models/jing-embed
+./jing-embed
+```
+
+中国大陆、免 VPN（官方 fp32，走 ModelScope 镜像）：
+
+```powershell
+# Windows
+$env:JINGEMBED_MODEL_BASE_URL='https://modelscope.cn'
+$env:JINGEMBED_MODEL_REPO='BAAI/bge-m3'
+$env:JINGEMBED_MODEL_REVISION='e44369c5'
+$env:JINGEMBED_MODEL_FILE='onnx/model.onnx'
+$env:JINGEMBED_MODEL_EXTRA_FILES='onnx/model.onnx_data,tokenizer.json,sentencepiece.bpe.model'
+$env:JINGEMBED_MODEL_ALLOW_UNPINNED='true'   # 仅用于快速上手——生产环境请固定 SHA-256
+.\jing-embed.exe
+```
+
+```bash
+# Linux / macOS
+export JINGEMBED_MODEL_BASE_URL=https://modelscope.cn
+export JINGEMBED_MODEL_REPO=BAAI/bge-m3
+export JINGEMBED_MODEL_REVISION=e44369c5
+export JINGEMBED_MODEL_FILE=onnx/model.onnx
+export JINGEMBED_MODEL_EXTRA_FILES=onnx/model.onnx_data,tokenizer.json,sentencepiece.bpe.model
+export JINGEMBED_MODEL_ALLOW_UNPINNED=true
+./jing-embed
+```
+
+> 默认的 int8 模型（`gpahal/bge-m3-onnx-int8`）仅在 HuggingFace 托管
+> （2026-12-07 核实：ModelScope 上不存在）。在中国大陆请使用上面的
+> `BAAI/bge-m3` fp32 + ModelScope 配置。生产环境中请去掉
+> `JINGEMBED_MODEL_ALLOW_UNPINNED`，改用 `JINGEMBED_MODEL_EXPECTED_SHA256`
+> 固定指纹（同样是 `文件=64位十六进制` 格式）。
+
+置于认证反向代理之后对外暴露：
+
+```bash
+export QUARKUS_HTTP_HOST=0.0.0.0
+export JINGEMBED_ALLOW_REMOTE=true
+export JINGEMBED_API_TOKEN=<你的令牌>   # REST 与 MCP 此后都要求该令牌
+./jing-embed
+```
+
+## 打包
+
+```bash
+mvn package -DskipTests
+jpackage --type app-image --name jing-embed --app-version 0.2.0 \
+  --input target/quarkus-app --main-jar quarkus-run.jar --dest target/dist \
+  --win-console `# 仅 Windows：让服务日志可见` \
+  --java-options "-Xms256m" --java-options "-Xmx1g" \
+  --java-options "-XX:MaxDirectMemorySize=512m" --java-options "-XX:MaxMetaspaceSize=256m" \
+  --java-options "-XX:+ExitOnOutOfMemoryError" --java-options "-Djava.awt.headless=true"
+```
+
+产物 `target/dist/jing-embed/`：`jing-embed.exe` + 内嵌运行时，**无需安装 Java**。
+模型（约 570 MB）首次启动时一次性下载。
+
+## 首次启动——要下载什么、需要多久
+
+按顺序发生两次下载，各自只需一次：
+
+| # | 内容 | 大小 | 时机 |
+|---|---|---|---|
+| 1 | 发布包（内置 JRE + ONNX 原生库） | 解压后约 217 MB（zip 压缩包更小） | 由你下载，来自 GitHub Releases / Gitee / GitCode |
+| 2 | 模型（bge-m3） | 默认 int8 约 570 MB，或 fp32 约 2.3 GB | 首次启动自动下载，缓存到 `~/.jing-embed/models` |
+
+大小均为 2026-12-07 实测：应用镜像 217.5 MiB（228 MB），int8 缓存 592 MB
+（model_quantized.onnx + tokenizer.json + sentencepiece.bpe.model），fp32 2.29 GB
+（ModelScope API，BAAI/bge-m3）。下表按这些大小、以持续带宽计算（不含
+TLS/握手开销，四舍五入到秒）：
+
+| 下载项 | 10 Mb/s | 50 Mb/s | 100 Mb/s |
+|---|---|---|---|
+| 二进制（217 MB） | 约 3 分 02 秒 | 约 37 秒 | 约 18 秒 |
+| 模型 int8（592 MB） | 约 7 分 54 秒 | 约 1 分 35 秒 | 约 47 秒 |
+| **默认合计（int8）** | **约 10 分 56 秒** | **约 2 分 11 秒** | **约 1 分 06 秒** |
+| 模型 fp32（2.29 GB，中国路径） | 约 30 分 32 秒 | 约 6 分 06 秒 | 约 3 分 03 秒 |
+| **中国合计（fp32）** | **约 33 分 34 秒** | **约 6 分 43 秒** | **约 3 分 21 秒** |
+
+说明：
+- 下载进度每 64 MB 打印一行：10 Mb/s 链路上控制台会安静约 1 分钟才出现下一行——
+  这是正常现象，不是卡死。首次模型下载期间 HTTP 接口尚未就绪：请等到
+  「Jing-Embed ready」一行出现后再执行 curl。
+- 网络不稳时：下载器最多重试 3 次，每次从头开始（不支持断点续传）；每次失败的
+  尝试会在磁盘上留下一个 `.part` 文件。
+- 中国大陆：HuggingFace 无 VPN 不可达，而默认 int8 模型仅托管在 HuggingFace。
+  请配置 ModelScope 镜像 + fp32（见[配置](#配置)）；权重已在 ModelScope
+  （2026-11-23 核实）。二进制镜像：Gitee / GitCode。
+- 缓存完成后完全离线运行：之后任何一次启动都不再联网。
+
+## 快速开始
+
+### 直接运行打包二进制（默认监听 127.0.0.1:8848）
+
+```bash
+# Windows
+jing-embed.exe
+
+# Linux / macOS
+./jing-embed
+```
+
+验证服务状态与向量接口：
+
+```bash
+curl -s http://127.0.0.1:8848/v1/health
+curl -s http://127.0.0.1:8848/v1/embeddings -H "Content-Type: application/json" -d '{"input":"你好，世界"}'
+```
+
+### 从源码运行（开发模式或手动指定 JVM 参数）
+
+```bash
+mvn quarkus:dev
+# 或（推荐 JVM 参数，见下文）
+java -Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m \
+  -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true \
+  -jar target/quarkus-app/quarkus-run.jar
+```
+
+### JVM 参数（实测依据）
+
+以上默认参数将 JVM 占用控制在适合小内存机器（8-16 GB 内存）的水平。2026-11-30
+实测：堆内存实际仅用约 200 MB，大头是本地内存（ONNX 模型 + 运行时：冷启动约
+1.1 GB，满载 64 条批量约 1.3 GB）。不加参数时，JVM 默认会为堆预留物理内存的
+25 %（16 GB 机器上约 3.8 GB，纯属浪费）。jpackage 打包的应用镜像内置同一组
+参数；如需更大内存可自行覆盖。
+
+## 接口
+
+- `POST /v1/embeddings` — 兼容 OpenAI 接口（`input` 支持字符串或列表）
+- `GET /v1/models`
+- `GET /v1/health` — JSON 健康检查（status、model、dimension）
+- `GET /v1/healthz`
+- MCP Streamable HTTP：`/mcp`（工具：`embed`、`similarity`）
+
+批量推理：一次请求的所有输入在**单次推理**中完成（上限 `jingembed.max-batch`，默认 64），
+`usage` 返回**真实的 token 数**。输入经过校验：拒绝空文本和超过
+`jingembed.max-chars`（默认 16K 字符）的超长文本。
+
+示例：
+
+```bash
+curl -s http://127.0.0.1:8848/v1/embeddings \
+  -H "Content-Type: application/json" \
+  -d '{"input": "DeepSeek 鲸"}'
+```
+
+## 实测性能
+
+2026-11-30 于 Windows 开发机、纯 CPU、bge-m3 int8、短文本（约 28 tokens）实测：
+
+| 场景 | p50 延迟 | 吞吐 |
+|---|---|---|
+| 单请求 1 条文本 | 约 134 ms | 约 6.8 条/秒 |
+| 单请求 16 条批量 | 约 1.7 s | 约 9.4 条/秒 |
+| 16 并发 × 1 条 | 约 1.9 s | 8.7 条/秒，**零拒绝** |
+| 32 并发 × 1 条 | 约 3.5 s | 8.9 条/秒，**零拒绝** |
+| 64 并发 × 1 条 | 约 6.8 s | 9.3 条/秒，**零拒绝** |
+
+并发请求会被合并为**动态批次**（N 个排队请求共用一次网络推理，配置项
+`jingembed.batching.*`，默认开启）。没有动态批次时，同样的负载会以 HTTP 503 被拒绝
+（16 并发时 89%，32 并发时 95%）。持续高负载下 CPU 是瓶颈：吞吐饱和在显式批次的水平，
+单请求延迟随队列增长——公平性优先于单条延迟。可用 `scripts/bench.js` 复现。
+
+尾延迟（p95/p99），2026-12-06 用 `scripts/bench.js` 实测，每轮 512 条请求
+（64 条样本的 p99 是噪声）：
+
+| 并发 | p50 延迟 | p95 延迟 | p99 延迟 | 最大延迟 | 吞吐 | 拒绝 |
+|---|---|---|---|---|---|---|
+| 16 并发 × 1 条 | 约 1.74 s | 约 2.29 s | 约 2.49 s | 约 2.50 s | 9.1 条/秒 | 0 |
+| 64 并发 × 1 条 | 约 6.86 s | 约 8.59 s | 约 8.61 s | 约 8.68 s | 8.9 条/秒 | 0 |
+
+尾延迟是刻意做平的（p99 ≈ max）：有界队列按先进先出服务，饱和时所有人的等待时间
+接近——公平性优先，没有人被饿死。负载下 RSS 稳定在约 1.27 GB。
+诚实说明：上表为闭循环（并发有上限，队列容量 256 从未打满）——开环饱和行为用
+`scripts/bench.js --open-loop --rate <请求数/秒>` 测量，503 背压路径由 CI 的
+`nginx-e2e` 洪泛测试覆盖；单请求 ~134 ms 的内部分布（推理 vs 分词）尚未剖析。
+
+夜间实测（2026-12-07，同机、3 次重复、原始 JSON 在仓库审计目录）：
+- **开环容量约 5.3 条/秒单流**（int8；fp32 为 4.4）——9.3-9.4 是闭循环上限；饱和拐点
+  **9.5-10 请求/秒**（9.5 时 0 拒绝；10 时 3-102 次不等；≥12 时 281-315 次稳定拒绝，
+  p50(OK) 34-38 秒）。
+- **预热有效**：冷服务器 p99 差 −38 %（2.37 秒 vs 3.82 秒）——诚实的 p99 需要 50 条预热。
+- **长度曲线（单请求）**：p50 ≈ 13 + 4.6·n 毫秒（27 token → 134 ms，512 → 2.4 秒）——
+  此区间内「O(seq²) 惩罚」被实测证伪；但 **8 条文本的批次中混入 1 条 512 token 的长文本，
+  整个批次慢 ×13.6**（56.5 秒 vs 4.2 秒）：长文本应切段。
+- **fp32（BAAI）**：比 int8 慢 ×1.5-1.65；60 秒队列预算开始触发拒绝（p99 59.9-60.2 秒）。
+  质量 int8-vs-fp32：111 对人工标注的 |Δcos| 均值 0.008-0.015——「量化透明」未被证实
+  （5 对在阈值附近翻转判决）。
+- **内存最坏情况**（64 请求 × 16 384 字符）：64 并发时私有提交峰值 **4.43 GB**
+  （×3.8 空闲），62/64 被 60 秒预算以 503 拒绝，服务器存活。批量队列现已按字符数
+  限制（`jingembed.batching.queue-char-limit` = 2^25 ≈ 64 MiB 排队文本）。
+- **同机 2 实例 ≈ 1.0× 吞吐**（vs 单实例 0.80-0.95，实测）——8 核 CPU 单实例即饱和；
+  多实例的价值是**隔离/高可用，不是提速**。
+
+同机对比（2026-12-08，同日、同文本、同协议——原始 JSON 可应要求提供；第二轮将
+补测 TEI/Ollama）：
+
+| 服务 | 精度（稠密） | 闭循环 c64 | RSS 峰值 | 认证 | 备注 |
+|---|---|---|---|---|---|
+| **Jing-Embed int8** | 与固定导出 cos **1.000000** | **6.5–7.1 条/秒，0 拒绝** | 1.24 GB | 可选令牌 | 动态批处理（实测：8 并发 → 2 波） |
+| CrispEmbed v0.17.21（Q8_0） | 与 Jing 差 cos 0.983 | 1.3–1.6 条/秒，64 并发丢请求 | 0.81 GB | 无 | 请求完全串行（batch 8 的 p50 33 秒） |
+| onnxruntime int8（Python，进程内） | 相同权重 | 单条 240 ms（batch 1） | ~1 GB | — | 参考执行 |
+| onnxruntime fp32（Python） | fp32（Optimum 导出） | 单条 344 ms | — | — | batch 1 比 int8 慢 ×1.43 |
+| Ollama / fastembed / TEI | — | 尚未实测（已记录） | — | — | 第二轮 |
+
+诚实的排名：**在这台机器上，Jing-Embed 是已实测服务中最快的**（比 CrispEmbed 快
+×3–6，单条接近裸推理）。「世界最快」无法由单机证明：TEI 待测，并诚邀用本协议复现。
+
+## 安全
+
+- **模型完整性**：下载的文件会与**固定的 SHA-256 指纹**（`jingembed.model.expected-sha256`）
+  比对，被篡改的模型会拒绝加载；**没有固定指纹的模型文件同样拒绝启动**（可显式放弃，
+  不推荐：`jingembed.model.allow-unpinned=true`）。更换模型时请同步更新指纹。
+- **不静默暴露网络**：监听非 `127.0.0.1` 地址时**启动即失败**，除非显式设置
+  `jingembed.allow-remote=true` **且** `jingembed.api-token`（否则启动被拒绝）；REST 与
+  MCP 接口此时都要求 `Authorization: Bearer <token>`（健康检查豁免；MCP SDK 支持自定义
+  请求头）。
+- **HTTP 加固**：请求体上限（4 MB）、输入校验（拒绝空文本 / token 数组 / 超限批次与长度）、
+  gzip、`X-Content-Type-Options: nosniff`、`Cache-Control: no-store`、CORS 本地白名单、
+  MCP DNS-rebinding 防护与 Origin 校验（MCP 端点）。
+- **零遥测**：用户文本永不记录；错误返回 OpenAI 格式 `{"error": {...}}`，技术细节只留在服务端日志。
+
+## 反向代理与限流
+
+`jingembed.allow-remote=true` 会对外暴露服务——务必放在经过认证、限流的反向代理之后。
+参考配置：[docs/deploy/nginx.conf](docs/deploy/nginx.conf)，其语法与端到端行为在每次
+push 时由 CI 验证（`nginx-e2e` 任务：真实 nginx + 真实服务 + 真实洪泛压测）。
+
+策略：**每 IP 10 请求/秒 + 30 的突发额度（nodelay）**。突发是正常现象——动态批处理
+会把它们合并为一次网络推理；超出突发额度后，HTTP 503 即背压信号。健康检查接口
+不参与限流；超时与实测最坏情况对齐（`proxy_read_timeout 65s` 对应
+`jingembed.batching.wait-ms` 60s）。
+
+## 路线图（诚实版）
+
+- **v0.2——现在。** 仅稠密向量（bge-m3 `dense_vecs`），OpenAI 兼容 REST +
+  原生 MCP，CPU 实测数据。以下各项均无承诺日期。
+
+- **稀疏向量与 ColBERT——仅内部存在，尚未开放 API。** bge-m3 的 ONNX 导出
+  产生三种输出（`dense_vecs`、`sparse_vecs`、`colbert_vecs`）。Jing-Embed
+  的引擎已经能*看到*它们（启动日志会列出模型输出），但目前**只消费稠密输出**，
+  且**今天的 REST 和 MCP 接口都不对外提供稀疏或 ColBERT 向量**。剩余的真实
+  工作：API 设计（稀疏向量载荷格式）、同时服务两种输出、再提供参考级混合检索
+  方案（RRF 稠密+稀疏，ColBERT 重排）。这是战略优先级（见定位文档），
+  目前尚未完成。
+
+- **GPU（CUDA）。** 实验性构建已存在（`-P gpu`），快速失败，但**尚未基准测试**：
+  在实测之前不宣称任何速度或质量。
+
+- **GraalVM 原生镜像。** v2 规划（目标 30–40 MB）；ONNX+原生库已有公开记载的难点。
+
+- **团队版 Web UI。** 以后再说。当前产品就是本地二进制。
+
+- **集群特性**（OpenAPI 规范、指标、多实例方案）：D2，在中国发布之后。
+
+## 常见问题
+
+**为什么不用 Ollama？**
+Ollama 很优秀，但它是通用大模型运行时，定位更宽泛。只需要纯 Embedding 服务时，
+Jing-Embed 是单个安装包（约 217 MB，模型另计），不需要守护进程、不需要
+Modelfile，原生支持 MCP，更适合嵌入现有工具链或轻量内网。
+
+**免费吗？**
+完全免费开源（Apache-2.0），无商业授权限制、无隐性收费，可用于个人学习或
+企业内部部署。
+
+**我的数据上传到哪里？**
+不上传任何外部服务器。分词、推理、向量计算全部在本机完成。除首次启动需下载
+一次公开模型权重（默认 HuggingFace，可配置 ModelScope 镜像）外，此后全程无
+外部网络请求，支持断网运行。
+
+**没有 VPN 能用吗？**
+可以：配置 ModelScope（魔搭社区）国内镜像后无需任何代理即可下载模型，下载
+完成后纯离线使用。
+
+**必须 GPU 吗？**
+不需要，纯 CPU 即可。2026-11-30 实测：短文本（27 token）p50 134 ms，日常办公电脑
+或轻量云主机都能跑。
+
+**能用 GPU 吗？** 实验性：Maven `gpu` profile 构建 CUDA execution provider 变体
+（`mvn clean package -P gpu` — 始终带 clean，不要在 CPU 构建之上叠加 —
+`onnxruntime_gpu:1.32.0`，约 399 MB，仅 Windows/Linux x64）。除二进制外，宿主机还需：
+NVIDIA 驱动 ≥ R580、**单独安装 CUDA 13 运行时（cudart/cublas/curand）与 cuDNN 9**
+（Windows 下 DLL 需在 PATH 中）、图灵架构及以上 GPU（算力 ≥ 7.5）——以上要求经 GPU
+jar 的 DT_NEEDED 验证（2026-12-06）。然后以 `jingembed.execution-provider=cuda` 启动
+（快速失败：CUDA 缺失时启动被拒绝，绝不静默回退 CPU）。**尚未基准测试**：在实测之前
+不宣称任何 GPU 性能——速度（CPU vs CUDA）与质量（评测基准）皆然。
+
+## 许可证
+
+Apache-2.0

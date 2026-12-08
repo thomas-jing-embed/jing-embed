@@ -1,0 +1,186 @@
+package io.jingembed;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.greaterThan;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+
+import org.junit.jupiter.api.Test;
+
+import io.quarkus.test.junit.QuarkusTest;
+
+@QuarkusTest
+public class EmbeddingsResourceTest {
+
+    @Test
+    void embeddingsSmoke() {
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [\"DeepSeek 鲸\", \"hello world\"], \"model\": \"hash-512\"}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(200)
+                .body("object", equalTo("list"))
+                .body("data.size()", equalTo(2))
+                .body("data[0].object", equalTo("embedding"))
+                .body("data[0].embedding.size()", equalTo(512));
+    }
+
+    @Test
+    void embeddingsAcceptSingleString() {
+        given()
+                .contentType("application/json")
+                .body("{\"input\": \"un seul texte\"}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(200)
+                .body("data.size()", equalTo(1))
+                .body("data[0].embedding.size()", equalTo(512));
+    }
+
+    @Test
+    void embeddingsAcceptScalarEntries() {
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [42, true]}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(200)
+                .body("data.size()", equalTo(2));
+    }
+
+    @Test
+    void usageCountsRealTokens() {
+        // Moteur hash : comptage = nombre de mots. "DeepSeek 鲸" = 2, "hello world" = 2, "un seul texte" = 3.
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [\"DeepSeek 鲸\", \"hello world\", \"un seul texte\"]}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(200)
+                .body("data.size()", equalTo(3))
+                .body("usage.prompt_tokens", equalTo(7))
+                .body("usage.total_tokens", equalTo(7));
+    }
+
+    @Test
+    void blankInputIsRejectedWithOpenAIErrorShape() {
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [\"ok\", \"\"]}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.type", equalTo("invalid_request_error"))
+                .body("error.code", equalTo("invalid_input"))
+                .body("error.message", equalTo("'input' contains an empty entry"));
+    }
+
+    @Test
+    void nullEntryIsRejected() {
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [\"ok\", null]}")
+                .when().post("/v1/embeddings")
+                .then().statusCode(400);
+    }
+
+    @Test
+    void tokenArrayEntryIsRejected() {
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [[1, 2, 3]]}")
+                .when().post("/v1/embeddings")
+                .then().statusCode(400);
+    }
+
+    @Test
+    void oversizedBatchIsRejected() {
+        String body = "{\"input\": [" + String.join(",", Collections.nCopies(65, "\"x\"")) + "]}";
+        given()
+                .contentType("application/json")
+                .body(body)
+                .when().post("/v1/embeddings")
+                .then().statusCode(400);
+    }
+
+    @Test
+    void oversizedTextIsRejected() {
+        String huge = "\"" + "a".repeat(16385) + "\"";
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [" + huge + "]}")
+                .when().post("/v1/embeddings")
+                .then().statusCode(400);
+    }
+
+    @Test
+    void modelsHasOpenAIShape() {
+        given().when().get("/v1/models")
+                .then().statusCode(200)
+                .body("object", equalTo("list"))
+                .body("data[0].object", equalTo("model"))
+                // Timestamp Unix réel (compatibilité OpenAI) — pas de « 1970 ».
+                .body("data[0].created", greaterThan(1000000000))
+                .body("data[0].id", equalTo("hash-512"));
+    }
+
+    @Test
+    void healthJson() {
+        given().when().get("/v1/health")
+                .then().statusCode(200)
+                .body("status", equalTo("ok"))
+                .body("dimension", equalTo(512));
+    }
+
+    @Test
+    void healthz() {
+        given().when().get("/v1/healthz")
+                .then().statusCode(200).body(equalTo("ok"));
+    }
+
+    @Test
+    void concurrentRequestsAreConsistent() throws Exception {
+        // Valeur de référence : le premier coefficient du premier vecteur, calcul déterministe.
+        float reference = given()
+                .contentType("application/json")
+                .body("{\"input\": [\"alpha\", \"beta\"]}")
+                .when().post("/v1/embeddings")
+                .then().statusCode(200)
+                .extract().jsonPath().getFloat("data[0].embedding[0]");
+
+        int threads = 8;
+        int perThread = 10;
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        try {
+            List<Future<Boolean>> futures = new ArrayList<>();
+            for (int t = 0; t < threads; t++) {
+                futures.add(pool.submit(() -> {
+                    for (int i = 0; i < perThread; i++) {
+                        given()
+                                .contentType("application/json")
+                                .body("{\"input\": [\"alpha\", \"beta\"]}")
+                                .when().post("/v1/embeddings")
+                                .then()
+                                .statusCode(200)
+                                .body("data.size()", equalTo(2))
+                                .body("data[0].embedding[0]", equalTo(reference));
+                    }
+                    return true;
+                }));
+            }
+            for (Future<Boolean> f : futures) {
+                f.get(60, TimeUnit.SECONDS);
+            }
+        } finally {
+            pool.shutdown();
+        }
+    }
+}

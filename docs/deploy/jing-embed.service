@@ -1,0 +1,56 @@
+# Jing-Embed — unité systemd de référence (déploiement Linux).
+#
+# Installation : placer l'app-image jpackage sous /opt/jing-embed (ou adapter ExecStart),
+# puis copier ce fichier dans /etc/systemd/system/jing-embed.service et :
+#   systemctl daemon-reload && systemctl enable --now jing-embed
+#
+# Choix documentés :
+# - DynamicUser=yes + StateDirectory : aucun compte système à gérer, le modèle (~570 Mo)
+#   vit dans /var/lib/jing-embed/models (créé et possédé automatiquement).
+# - Pas de MemoryDenyWriteExecute : tuerait le JIT Java.
+# - Pas de WatchdogSec : Quarkus n'émet pas sd_notify.
+# - Écoute loopback uniquement : ce service est fait pour être servi par le reverse proxy
+#   local docs/deploy/nginx.conf. Ne JAMAIS activer allow-remote sans proxy authentifié.
+# - GPU (build -P gpu) : PrivateDevices=yes BLOQUE /dev/nvidia*. Variante GPU :
+#     PrivateDevices=no
+#     DeviceAllow=char-nvidia* rw
+#   (+ runtime CUDA 13/cuDNN 9 installés sur la machine — voir README).
+
+[Unit]
+Description=Jing-Embed — serveur d'embeddings local (bge-m3 + MCP)
+Documentation=https://github.com/jing-embed/jing-embed
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=jing-embed
+# Le mapping env -> config (JINGEMBED_MODEL_DIR -> jingembed.model.dir) est le canal
+# SmallRye standard ; à confirmer au premier smoke Linux. Repli si besoin : préfixer
+# ExecStart par env JAVA_TOOL_OPTIONS="-Djingembed.model.dir=/var/lib/jing-embed/models".
+# HOME : les dynamic users ont HOME=/ par défaut — on le pointe vers l'état pour que
+# user.home de la JVM soit sain (ceinture-bretelles avec JINGEMBED_MODEL_DIR).
+Environment=JINGEMBED_MODEL_DIR=/var/lib/jing-embed/models
+Environment=HOME=/var/lib/jing-embed
+ExecStart=/opt/jing-embed/bin/jing-embed
+# Premier démarrage : téléchargement du modèle (~570 Mo). La boucle attend /v1/healthz
+# jusqu'à ~15 min (couvre un lien lent ~1,6 Mo/s ; valeur à ajuster par mesure — le
+# downloader n'a pas de reprise .part, un timeout trop court = retéléchargement infini).
+# curl est requis par ce smoke : vérifié d'abord, avec un message clair s'il manque.
+ExecStartPost=/bin/bash -c 'command -v curl >/dev/null 2>&1 || { echo "jing-embed.service : curl est requis pour le smoke de démarrage (ExecStartPost)" >&2; exit 1; }; for i in $(seq 1 450); do curl -sf http://127.0.0.1:8848/v1/healthz >/dev/null && exit 0; sleep 2; done; exit 1'
+Restart=on-failure
+RestartSec=5
+# Pas de limite de redémarrages : un serveur sans état peut être relancé indéfiniment.
+StartLimitIntervalSec=0
+KillMode=control-group
+
+# Durcissement (sans casser le JIT ni le réseau loopback).
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

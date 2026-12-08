@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.jingembed</groupId>
+  <artifactId>jing-embed</artifactId>
+  <version>0.2.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>Jing-Embed</name>
+  <description>Serveur d'embeddings local, un seul binaire, pour la stack DeepSeek/Chine. 鲸维</description>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <!-- Nécessaire pour les noms de paramètres (Quarkus REST, @Tool MCP) -->
+    <maven.compiler.parameters>true</maven.compiler.parameters>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <!-- Quarkus 3.40.1.2 : dernière 3.x stable, et version exacte sur laquelle
+         quarkus-mcp-server-http 2.1.0 est construit et testé (pas Quarkus 4.x).
+         NB : en 3.40, l'artefact REST Jackson est quarkus-rest-jackson (ex-resteasy-reactive-jackson). -->
+    <quarkus.version>3.40.1.2</quarkus.version>
+    <mcp.version>2.1.0</mcp.version>
+    <ort.version>1.32.0</ort.version>
+    <!-- Artifact ONNX Runtime : onnxruntime (CPU, défaut) ou onnxruntime_gpu (profil "gpu",
+         CUDA EP : ~399 Mo, Windows/Linux x64 uniquement). Le build GPU exige, EN PLUS du binaire :
+         pilote NVIDIA ≥ R580, runtime CUDA 13 (cudart/cublas/curand) + cuDNN 9 installés
+         séparément, GPU Turing (CC ≥ 7.5) — vérifié par DT_NEEDED du jar GPU, 2026-12-06.
+         Toujours `mvn clean package -P gpu` (jamais sans clean : binaire hybride silencieux).
+         La substitution par propriété évite deux jars aux classes dupliquées. -->
+    <ort.artifact>onnxruntime</ort.artifact>
+    <djl.version>0.40.0</djl.version>
+    <!-- Netty 4.1.142 : deux OOB-read netty-buffer (4.1.140) + CVE-2026-93579 CR/LF/NUL
+         headers HTTP/2 (4.1.140) — h2c mesuré ACTIF en exposition directe (rescan 2026-12-08). -->
+    <netty.version>4.1.142.Final</netty.version>
+    <compiler-plugin.version>3.13.0</compiler-plugin.version>
+    <surefire-plugin.version>3.5.2</surefire-plugin.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.quarkus.platform</groupId>
+        <artifactId>quarkus-bom</artifactId>
+        <version>${quarkus.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.quarkiverse.mcp</groupId>
+        <artifactId>quarkus-mcp-server-bom</artifactId>
+        <version>${mcp.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-arc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-rest-jackson</artifactId>
+    </dependency>
+    <!-- Routes réactives Vert.x : uniquement pour le filtre de jeton sur /mcp
+         (McpTokenFilter, @RouteFilter) — les routes MCP vivent hors JAX-RS. -->
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-reactive-routes</artifactId>
+    </dependency>
+    <!-- Serveur MCP Streamable HTTP exposé sur /mcp (version gérée par le BOM quarkiverse) -->
+    <dependency>
+      <groupId>io.quarkiverse.mcp</groupId>
+      <artifactId>quarkus-mcp-server-http</artifactId>
+    </dependency>
+    <!-- Moteur ONNX : runtime natif + tokenizer HuggingFace (bge-m3 / XLM-RoBERTa) -->
+    <dependency>
+      <groupId>com.microsoft.onnxruntime</groupId>
+      <artifactId>${ort.artifact}</artifactId>
+      <version>${ort.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>ai.djl.huggingface</groupId>
+      <artifactId>tokenizers</artifactId>
+      <version>${djl.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>rest-assured</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <profiles>
+    <profile>
+      <id>gpu</id>
+      <properties>
+        <ort.artifact>onnxruntime_gpu</ort.artifact>
+      </properties>
+    </profile>
+  </profiles>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>io.quarkus.platform</groupId>
+        <artifactId>quarkus-maven-plugin</artifactId>
+        <version>${quarkus.version}</version>
+        <extensions>true</extensions>
+        <executions>
+          <execution>
+            <goals>
+              <goal>build</goal>
+              <goal>generate-code</goal>
+              <goal>generate-code-tests</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>${compiler-plugin.version}</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${surefire-plugin.version}</version>
+        <configuration>
+          <systemPropertyVariables>
+            <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
+            <maven.home>${maven.home}</maven.home>
+          </systemPropertyVariables>
+          <!-- jboss-threads a besoin de cet open sur JDK 25 ; @{argLine} est le point
+               d'injection des paramètres JVM de Quarkus (obligatoire) -->
+          <argLine>@{argLine} --add-opens java.base/java.lang=ALL-UNNAMED</argLine>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

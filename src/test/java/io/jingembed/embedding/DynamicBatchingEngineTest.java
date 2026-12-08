@@ -1,0 +1,222 @@
+package io.jingembed.embedding;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+import org.junit.jupiter.api.Test;
+
+/**
+ * Tests du dynamic batching, sans modèle ni runtime natif : le moteur sous-jacent
+ * est un enregistreur qui renvoie les vecteurs déterministes de {@link HashEmbeddingEngine}.
+ */
+class DynamicBatchingEngineTest {
+
+    /** Moteur de test : enregistre la taille de chaque lot reçu ; un gate permet de bloquer l'inférence. */
+    static final class RecordingEngine implements EmbeddingEngine {
+
+        final HashEmbeddingEngine inner = new HashEmbeddingEngine(8);
+        final List<Integer> batchSizes = new CopyOnWriteArrayList<>();
+        final CountDownLatch gate = new CountDownLatch(1);
+        final CountDownLatch entered = new CountDownLatch(1);
+        volatile boolean fail = false;
+
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            entered.countDown();
+            try {
+                gate.await();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("interrupted");
+            }
+            if (fail) {
+                throw new IllegalStateException("boom");
+            }
+            batchSizes.add(texts.size());
+            return inner.embedBatch(texts);
+        }
+
+        @Override
+        public String name() {
+            return "rec";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
+    private static float[] reference(String text) {
+        return new HashEmbeddingEngine(8).embed(text);
+    }
+
+    @Test
+    void singleRequestPassesThrough() {
+        RecordingEngine rec = new RecordingEngine();
+        rec.gate.countDown();
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 8, 2, 8, 5_000, 1_000_000)) {
+            EmbeddingBatch batch = engine.embedBatch(List.of("hello"));
+            assertEquals(1, batch.vectors().size());
+            assertArrayEquals(reference("hello"), batch.vectors().get(0));
+            assertEquals(List.of(1), rec.batchSizes);
+        }
+    }
+
+    @Test
+    void concurrentRequestsAreMergedAndServedInOrder() throws Exception {
+        RecordingEngine rec = new RecordingEngine();
+        rec.gate.countDown();
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 20, 256, 10_000, 1_000_000)) {
+            int n = 8;
+            CountDownLatch start = new CountDownLatch(1);
+            CountDownLatch done = new CountDownLatch(n);
+            CopyOnWriteArrayList<Throwable> failures = new CopyOnWriteArrayList<>();
+            for (int i = 0; i < n; i++) {
+                final String text = "texte-" + i;
+                Thread.ofVirtual().start(() -> {
+                    try {
+                        start.await();
+                        EmbeddingBatch batch = engine.embedBatch(List.of(text));
+                        if (!java.util.Arrays.equals(reference(text), batch.vectors().get(0))) {
+                            failures.add(new AssertionError("vecteur incorrect pour " + text));
+                        }
+                        if (batch.tokenCounts()[0] != 1) {
+                            failures.add(new AssertionError("compte de tokens incorrect pour " + text));
+                        }
+                    } catch (Throwable t) {
+                        failures.add(t);
+                    } finally {
+                        done.countDown();
+                    }
+                });
+            }
+            start.countDown();
+            assertTrue(done.await(15, TimeUnit.SECONDS), "toutes les requêtes doivent finir");
+            assertTrue(failures.isEmpty(), () -> "échecs : " + failures);
+            int total = rec.batchSizes.stream().mapToInt(Integer::intValue).sum();
+            assertEquals(n, total, "tous les textes doivent être servis exactement une fois");
+            assertTrue(rec.batchSizes.stream().anyMatch(s -> s > 1),
+                    "au moins un lot mutualisé — tailles reçues : " + rec.batchSizes);
+        }
+    }
+
+    @Test
+    void windowAggregatesCloseArrivals() throws Exception {
+        RecordingEngine rec = new RecordingEngine();
+        rec.gate.countDown();
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 100, 256, 10_000, 1_000_000)) {
+            // Deux requêtes à ~5 ms d'écart : la fenêtre de 100 ms doit les fondre en un seul lot.
+            CompletableFuture<EmbeddingBatch> a = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("a-unique-token")));
+            Thread.sleep(5);
+            EmbeddingBatch b = engine.embedBatch(List.of("b-second-token"));
+            EmbeddingBatch ra = a.get(10, TimeUnit.SECONDS);
+            assertArrayEquals(reference("a-unique-token"), ra.vectors().get(0));
+            assertArrayEquals(reference("b-second-token"), b.vectors().get(0));
+            assertEquals(1, rec.batchSizes.size(),
+                    "un seul lot pour deux arrivées rapprochées — tailles : " + rec.batchSizes);
+            assertEquals(2, rec.batchSizes.get(0));
+        }
+    }
+
+    @Test
+    void queueOverflowRejectsFast() throws Exception {
+        RecordingEngine rec = new RecordingEngine(); // gate fermé : le moteur reste bloqué
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 5, 1, 10_000, 1_000_000)) {
+            CompletableFuture<EmbeddingBatch> first = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("un")));
+            assertTrue(rec.entered.await(5, TimeUnit.SECONDS), "le worker doit avoir pris la requête 1");
+            CompletableFuture<EmbeddingBatch> second = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("deux")));
+            Thread.sleep(50); // laisse la 2e requête entrer dans la file (capacité 1)
+            assertThrows(InferenceBusyException.class, () -> engine.embedBatch(List.of("trois")));
+            rec.gate.countDown();
+            assertNotNull(first.get(10, TimeUnit.SECONDS));
+            assertNotNull(second.get(10, TimeUnit.SECONDS));
+        }
+    }
+
+    @Test
+    void engineErrorsPropagateToWholeBatch() throws Exception {
+        RecordingEngine rec = new RecordingEngine();
+        rec.fail = true;
+        rec.gate.countDown();
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 20, 256, 10_000, 1_000_000)) {
+            int n = 3;
+            CountDownLatch start = new CountDownLatch(1);
+            CountDownLatch done = new CountDownLatch(n);
+            CopyOnWriteArrayList<Throwable> failures = new CopyOnWriteArrayList<>();
+            for (int i = 0; i < n; i++) {
+                final String text = "t" + i;
+                Thread.ofVirtual().start(() -> {
+                    try {
+                        start.await();
+                        engine.embedBatch(List.of(text));
+                        failures.add(new AssertionError("aurait dû échouer"));
+                    } catch (IllegalStateException e) {
+                        if (!"boom".equals(e.getMessage())) {
+                            failures.add(e);
+                        }
+                    } catch (Throwable t) {
+                        failures.add(t);
+                    } finally {
+                        done.countDown();
+                    }
+                });
+            }
+            start.countDown();
+            assertTrue(done.await(15, TimeUnit.SECONDS));
+            assertTrue(failures.isEmpty(), () -> "échecs : " + failures);
+        }
+    }
+
+    @Test
+    void closeUnblocksPendingAndRejectsNew() throws Exception {
+        RecordingEngine rec = new RecordingEngine(); // gate fermé
+        DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 5, 1, 10_000, 1_000_000);
+        try {
+            CompletableFuture<EmbeddingBatch> first = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("un")));
+            assertTrue(rec.entered.await(5, TimeUnit.SECONDS));
+            CompletableFuture<EmbeddingBatch> second = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("deux")));
+            Thread.sleep(50);
+            engine.close();
+            // Le lot courant est interrompu par la fermeture ; la 2e requête (en file) est débloquée.
+            assertThrows(Exception.class, () -> first.get(5, TimeUnit.SECONDS));
+            assertThrows(Exception.class, () -> second.get(5, TimeUnit.SECONDS));
+            assertThrows(InferenceBusyException.class, () -> engine.embedBatch(List.of("trois")));
+        } finally {
+            engine.close();
+        }
+    }
+
+    @Test
+    void charLimitRejetteLesTextesTropLongs() throws Exception {
+        // Le pire cas 64 × 16 k chars est mesuré à 4,4 Go de commit (2026-12-07) : la borne
+        // en caractères doit refuser AVANT l'admission, sans jamais tuer l'ouvrier.
+        RecordingEngine rec = new RecordingEngine();
+        rec.gate.countDown(); // inférence immédiate
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 5, 8, 10_000, 100)) {
+            // Un texte de 60 chars passe (sous la limite de 100).
+            EmbeddingBatch ok = engine.embedBatch(List.of("x".repeat(60)));
+            assertNotNull(ok);
+            // Un texte de 150 chars dépasse la limite → 503 immédiat.
+            assertThrows(InferenceBusyException.class,
+                    () -> engine.embedBatch(List.of("x".repeat(150))));
+            // Après le refus, le compteur doit être revenu à zéro : un texte de 90 chars passe.
+            EmbeddingBatch again = engine.embedBatch(List.of("x".repeat(90)));
+            assertNotNull(again);
+        }
+    }
+}

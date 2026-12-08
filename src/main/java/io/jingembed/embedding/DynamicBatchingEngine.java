@@ -1,0 +1,268 @@
+package io.jingembed.embedding;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
+
+import org.jboss.logging.Logger;
+
+/**
+ * Mutualisation dynamique des requêtes concurrentes (« dynamic batching »).
+ *
+ * <p>Le moteur sous-jacent (ONNX) est le plus efficace quand il traite beaucoup de
+ * textes en un seul passage du réseau. Ce décorateur collecte les requêtes qui
+ * arrivent en même temps et les exécute en un seul {@link EmbeddingEngine#embedBatch}
+ * : 16 requêtes concurrentes d'un texte deviennent <em>un</em> run de 16 textes au
+ * lieu de 16 runs sérialisés (ou de 503 comme avec un simple sémaphore).</p>
+ *
+ * <p>Protocole du thread ouvrier unique :</p>
+ * <ol>
+ *   <li>vider la file (jusqu'à {@code maxBatch} textes au total) ;</li>
+ *   <li>file vide : bloquer sur la première requête ;</li>
+ *   <li>fenêtre courte ({@code windowMillis}) : agréger les arrivées quasi simultanées ;</li>
+ *   <li>exécuter, découper le résultat par requête dans l'ordre d'arrivée, compléter
+ *       chaque {@code CompletableFuture}.</li>
+ * </ol>
+ *
+ * <p>Backpressure : file bornée (au-delà → {@link InferenceBusyException}, HTTP 503)
+ * et délai d'attente par requête ({@code waitMillis}, au-delà → 503 aussi).
+ * Les erreurs du moteur sont propagées à toutes les requêtes du lot.</p>
+ */
+public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseable {
+
+    private static final Logger LOG = Logger.getLogger(DynamicBatchingEngine.class);
+
+    private final EmbeddingEngine delegate;
+    private final int maxBatch;
+    private final long windowNanos;
+    private final long waitNanos;
+    private final BlockingQueue<Pending> queue;
+    private final long queueCharLimit;
+    private final AtomicLong queuedChars = new AtomicLong();
+    private final Thread worker;
+    private volatile boolean running = true;
+
+    /** Une requête en attente : ses textes + la future à compléter. */
+    private record Pending(List<String> texts, CompletableFuture<EmbeddingBatch> future) {
+        Pending {
+            texts = List.copyOf(texts);
+        }
+    }
+
+    public DynamicBatchingEngine(EmbeddingEngine delegate, int maxBatch, long windowMillis,
+                                 int queueCapacity, long waitMillis, long queueCharLimit) {
+        this.delegate = delegate;
+        this.maxBatch = maxBatch;
+        this.windowNanos = TimeUnit.MILLISECONDS.toNanos(windowMillis);
+        this.waitNanos = TimeUnit.MILLISECONDS.toNanos(waitMillis);
+        this.queue = new ArrayBlockingQueue<>(queueCapacity);
+        this.queueCharLimit = queueCharLimit;
+        this.worker = Thread.ofPlatform().daemon().name("jing-embed-batcher").start(this::runLoop);
+    }
+
+    @Override
+    public String name() {
+        return delegate.name();
+    }
+
+    @Override
+    public int dimension() {
+        return delegate.dimension();
+    }
+
+    /** Soumet la requête et attend son tour dans un lot — appelable depuis des threads virtuels. */
+    @Override
+    public EmbeddingBatch embedBatch(List<String> texts) {
+        long chars = 0;
+        for (String t : texts) {
+            if (t != null) {
+                chars += t.length();
+            }
+        }
+        CompletableFuture<EmbeddingBatch> future = new CompletableFuture<>();
+        queuedChars.addAndGet(chars);
+        // Admission sous budget en CARACTÈRES (borne de la mémoire en file : le pire cas
+        // 64 × 16 k chars par requête a été mesuré à 4,4 Go de commit — 2026-12-07) puis
+        // sous capacité de la file ; sinon 503 immédiat (jamais d'exception de file pleine).
+        if (!running || queuedChars.get() > queueCharLimit
+                || !queue.offer(new Pending(texts, future))) {
+            queuedChars.addAndGet(-chars);
+            throw new InferenceBusyException("server busy, retry shortly");
+        }
+        try {
+            return future.get(waitNanos, TimeUnit.NANOSECONDS);
+        } catch (TimeoutException e) {
+            future.cancel(false); // l'ouvrier jettera cet item à l'exécution
+            throw new InferenceBusyException("server busy, retry shortly");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new InferenceBusyException("server busy, retry shortly");
+        } catch (ExecutionException e) {
+            throw unwrap(e);
+        } finally {
+            queuedChars.addAndGet(-chars);
+        }
+    }
+
+    private static RuntimeException unwrap(ExecutionException e) {
+        Throwable cause = e.getCause();
+        if (cause instanceof RuntimeException re) {
+            return re;
+        }
+        if (cause instanceof Error err) {
+            throw err;
+        }
+        return new IllegalStateException("Inference failed: " + cause, cause);
+    }
+
+    private void runLoop() {
+        List<Pending> batch = new ArrayList<>(maxBatch);
+        // Requêtes trop grosses pour le lot courant : reportées au tour suivant — jamais
+        // ré-enfilées via queue.add (ArrayBlockingQueue.add lève IllegalStateException
+        // si la file s'est re-remplie : l'ouvrier mourait en silence, DoS permanent).
+        List<Pending> spillover = new ArrayList<>();
+        while (running) {
+            batch.clear();
+            batch.addAll(spillover);
+            spillover.clear();
+            int texts = 0;
+            for (Pending x : batch) {
+                texts += x.texts.size();
+            }
+            try {
+                // 1) Vider la file : tout le travail en attente rejoint le lot (borné à maxBatch textes).
+                Pending p;
+                while (running && texts < maxBatch && (p = queue.poll()) != null) {
+                    if (!batch.isEmpty() && texts + p.texts.size() > maxBatch) {
+                        spillover.add(p); // trop gros pour ce lot : au tour suivant (FIFO conservé)
+                        break;
+                    }
+                    batch.add(p);
+                    texts += p.texts.size();
+                }
+                // 2) File vide : attendre la première requête (l'ouvrier dort, zéro coût).
+                if (batch.isEmpty() && running) {
+                    try {
+                        p = queue.take();
+                    } catch (InterruptedException e) {
+                        break;
+                    }
+                    if (!p.future.isCancelled()) {
+                        batch.add(p);
+                        texts = p.texts.size();
+                    }
+                }
+                if (batch.isEmpty()) {
+                    continue;
+                }
+                // 3) Fenêtre : laisser les arrivées quasi simultanées rejoindre le lot.
+                long deadline = System.nanoTime() + windowNanos;
+                while (running && texts < maxBatch) {
+                    long remaining = deadline - System.nanoTime();
+                    if (remaining <= 0) {
+                        break;
+                    }
+                    try {
+                        p = queue.poll(remaining, TimeUnit.NANOSECONDS);
+                    } catch (InterruptedException e) {
+                        break;
+                    }
+                    if (p == null) {
+                        break;
+                    }
+                    if (texts + p.texts.size() > maxBatch) {
+                        spillover.add(p); // trop gros : on laisse la place aux requêtes plus petites
+                        continue;
+                    }
+                    batch.add(p);
+                    texts += p.texts.size();
+                }
+                // 4) Exécuter et servir chaque requête dans l'ordre d'arrivée.
+                execute(batch);
+            } catch (Throwable t) {
+                // JAMAIS laisser mourir l'ouvrier : on libère le lot en erreur et on continue.
+                LOG.error("Unexpected error in the batching loop — the worker keeps going", t);
+                for (Pending x : batch) {
+                    if (!x.future.isDone()) {
+                        x.future.completeExceptionally(new InferenceBusyException("server busy, retry shortly"));
+                    }
+                }
+            }
+        }
+        // Arrêt : débloquer tout ce qui attend encore.
+        List<Pending> leftovers = new ArrayList<>();
+        queue.drainTo(leftovers);
+        leftovers.addAll(spillover);
+        for (Pending x : leftovers) {
+            if (!x.future.isDone()) {
+                x.future.completeExceptionally(new InferenceBusyException("server shutting down"));
+            }
+        }
+    }
+
+    private void execute(List<Pending> batch) {
+        List<Pending> active = new ArrayList<>(batch.size());
+        List<String> allTexts = new ArrayList<>();
+        for (Pending p : batch) {
+            if (!p.future.isCancelled()) {
+                active.add(p);
+                allTexts.addAll(p.texts);
+            }
+        }
+        if (active.isEmpty()) {
+            return;
+        }
+        EmbeddingBatch result;
+        try {
+            result = delegate.embedBatch(allTexts);
+        } catch (Throwable t) {
+            for (Pending p : active) {
+                p.future.completeExceptionally(t);
+            }
+            return;
+        }
+        int from = 0;
+        for (Pending p : active) {
+            int n = p.texts.size();
+            try {
+                EmbeddingBatch slice = new EmbeddingBatch(
+                        result.vectors().subList(from, from + n),
+                        Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                p.future.complete(slice);
+            } catch (Throwable t) {
+                p.future.completeExceptionally(t);
+            }
+            from += n;
+        }
+    }
+
+    /** Arrête l'ouvrier (après son lot courant), débloque les requêtes en attente, ferme le moteur délégué. */
+    @Override
+    public void close() {
+        if (!running) {
+            return;
+        }
+        running = false;
+        worker.interrupt();
+        try {
+            // Laisse l'ouvrier terminer son lot courant (un run réseau peut durer plusieurs secondes).
+            worker.join(10_000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        if (delegate instanceof AutoCloseable closeable) {
+            try {
+                closeable.close();
+            } catch (Exception e) {
+                // La fermeture du moteur sous-jacent est déjà journalisée par le délégant ; rien à faire ici.
+            }
+        }
+    }
+}

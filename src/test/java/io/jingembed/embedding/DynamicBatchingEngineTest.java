@@ -14,6 +14,9 @@ import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
 
+import io.jingembed.metrics.JingMetrics;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+
 /**
  * Tests du dynamic batching, sans modèle ni runtime natif : le moteur sous-jacent
  * est un enregistreur qui renvoie les vecteurs déterministes de {@link HashEmbeddingEngine}.
@@ -218,5 +221,43 @@ class DynamicBatchingEngineTest {
             EmbeddingBatch again = engine.embedBatch(List.of("x".repeat(90)));
             assertNotNull(again);
         }
+    }
+
+    @Test
+    void charLimitEstCompteeAvecLaBonneCause() throws Exception {
+        var registry = new SimpleMeterRegistry();
+        var metrics = new JingMetrics(registry);
+        metrics.bind(io.jingembed.embedding.EngineHealthSnapshot.NO_QUEUE, 0, 0, "hash");
+        RecordingEngine rec = new RecordingEngine();
+        rec.gate.countDown();
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 5, 8, 10_000, 100, metrics)) {
+            engine.embedBatch(List.of("x".repeat(60)));
+            assertThrows(InferenceBusyException.class,
+                    () -> engine.embedBatch(List.of("x".repeat(150))));
+        }
+        assertEquals(1.0, registry.get("jingembed_overloaded_total")
+                .tag("reason", "char-limit").counter().count());
+    }
+
+    @Test
+    void queueFullEstCompteeAvecLaBonneCause() throws Exception {
+        var registry = new SimpleMeterRegistry();
+        var metrics = new JingMetrics(registry);
+        metrics.bind(io.jingembed.embedding.EngineHealthSnapshot.NO_QUEUE, 0, 0, "hash");
+        RecordingEngine rec = new RecordingEngine(); // gate fermé : le worker reste bloqué
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 5, 1, 10_000, 1_000_000, metrics)) {
+            CompletableFuture<EmbeddingBatch> first = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("un")));
+            assertTrue(rec.entered.await(5, TimeUnit.SECONDS));
+            CompletableFuture<EmbeddingBatch> second = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("deux")));
+            Thread.sleep(50);
+            assertThrows(InferenceBusyException.class, () -> engine.embedBatch(List.of("trois")));
+            rec.gate.countDown();
+            assertNotNull(first.get(10, TimeUnit.SECONDS));
+            assertNotNull(second.get(10, TimeUnit.SECONDS));
+        }
+        assertEquals(1.0, registry.get("jingembed_overloaded_total")
+                .tag("reason", "queue-full").counter().count());
     }
 }

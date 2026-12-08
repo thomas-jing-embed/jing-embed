@@ -13,12 +13,16 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 
+import io.jingembed.embedding.DelegatingEmbeddingEngine;
 import io.jingembed.embedding.EmbeddingBatch;
 import io.jingembed.embedding.EmbeddingEngine;
+import io.jingembed.embedding.EngineHealthSnapshot;
+import io.jingembed.metrics.HealthEvaluator;
 import io.quarkus.runtime.StartupEvent;
 import io.smallrye.common.annotation.RunOnVirtualThread;
 
@@ -35,6 +39,15 @@ public class EmbeddingsResource {
 
     @ConfigProperty(name = "jingembed.max-chars", defaultValue = "16384")
     int maxChars;
+
+    @Inject
+    DelegatingEmbeddingEngine delegating;
+
+    @ConfigProperty(name = "jingembed.health.queue-fraction", defaultValue = "0.9")
+    double healthQueueFraction;
+
+    @ConfigProperty(name = "jingembed.health.stall-seconds", defaultValue = "30")
+    long healthStallSeconds;
 
     void onStart(@Observes StartupEvent event) {
         if (maxChars < 1) {
@@ -105,8 +118,33 @@ public class EmbeddingsResource {
 
     @GET
     @Path("/healthz")
-    @Produces(MediaType.TEXT_PLAIN)
-    public String healthz() {
-        return "ok";
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response healthz() {
+        return healthBody(delegating.health());
+    }
+
+    @GET
+    @Path("/ready")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response ready() {
+        return healthBody(delegating.health());
+    }
+
+    /**
+     * Corps partagé healthz/ready (spec agent-27 §2.2) : 200 + « ok » si toutes les conditions
+     * tiennent, 503 + « degraded » sinon — le corps JSON complet est renvoyé dans les deux cas.
+     */
+    private Response healthBody(EngineHealthSnapshot s) {
+        boolean ok = HealthEvaluator.ready(s, healthQueueFraction, healthStallSeconds);
+        Map<String, Object> body = Map.of(
+                "status", ok ? "ok" : "degraded",
+                "workerAlive", s.workerAlive(),
+                "queueDepth", s.queueDepth(),
+                "queueCapacity", s.queueCapacity(),
+                "queuedChars", s.queuedChars(),
+                "queueCharLimit", s.queueCharLimit(),
+                "lastBatchAgeMs", s.lastBatchAgeNanos() / 1_000_000L,
+                "uptimeSeconds", (System.nanoTime() - s.startedNanos()) / 1_000_000_000L);
+        return Response.status(ok ? 200 : 503).entity(body).build();
     }
 }

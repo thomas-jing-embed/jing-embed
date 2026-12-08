@@ -26,3 +26,6 @@ docs/passe-jour-2026-12-08/tools/
 # Documents personnels d'accompagnement (jamais publies)
 docs/lancement/GUIDE-COMPTES.md
 docs/lancement/MESSAGE-NOUVELLE-DISCUSSION.md
+
+# Temp local du lead (diagnostics CI, logs telecharges)
+.ci-tmp/

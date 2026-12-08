@@ -2,15 +2,18 @@ package io.jingembed.embedding;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 
+import io.jingembed.metrics.JingMetrics;
 import io.jingembed.model.ModelConfig;
 
 /**
@@ -91,7 +94,16 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
     @ConfigProperty(name = "jingembed.batching.queue-char-limit", defaultValue = "33554432")
     long batchingQueueCharLimit;
 
+    @ConfigProperty(name = "jingembed.health.queue-fraction", defaultValue = "0.9")
+    double healthQueueFraction;
+
+    @ConfigProperty(name = "jingembed.health.stall-seconds", defaultValue = "30")
+    long healthStallSeconds;
+
     private EmbeddingEngine delegate;
+
+    @Inject
+    JingMetrics metrics;
 
     @PostConstruct
     void init() {
@@ -126,6 +138,14 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
         if (dim < 1) {
             throw new IllegalStateException("jingembed.dim must be ≥ 1 (current value: " + dim + ")");
         }
+        if (!(healthQueueFraction > 0 && healthQueueFraction < 1)) {
+            throw new IllegalStateException("jingembed.health.queue-fraction must be in (0,1) (current value: "
+                    + healthQueueFraction + ")");
+        }
+        if (healthStallSeconds < 1) {
+            throw new IllegalStateException("jingembed.health.stall-seconds must be ≥ 1 (current value: "
+                    + healthStallSeconds + ")");
+        }
         // Garde-fous sécurité (anti path traversal / SSRF / MITM) — avant toute lecture de config.
         ModelConfig.requireSafeRepo(modelRepo);
         ModelConfig.requireSafeFile(modelFile, "jingembed.model.file");
@@ -140,7 +160,17 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
 
         if ("hash".equalsIgnoreCase(engineName)) {
             validateProviderForEngine(engineName, executionProvider);
-            delegate = new HashEmbeddingEngine(dim);
+            // Option A (spec agent-27 T11, décision lead 2026-12-08) : le moteur hash passe AUSSI
+            // par le dynamic batching quand batching.enabled=true — même chemin de file/503 que
+            // l'ONNX, testable en CI sans modèle (healthz enrichie, overloaded_total, chaos worker).
+            delegate = batchingEnabled
+                    ? new DynamicBatchingEngine(new HashEmbeddingEngine(dim), maxBatch, batchingWindowMs,
+                            batchingQueueSize, batchingWaitMs, batchingQueueCharLimit, metrics)
+                    : new HashEmbeddingEngine(dim);
+            metrics.bind(delegate instanceof EngineHealthSnapshot s ? s : EngineHealthSnapshot.NO_QUEUE,
+                    batchingEnabled ? batchingQueueSize : 0,
+                    batchingEnabled ? batchingQueueCharLimit : 0,
+                    engineName.toLowerCase(Locale.ROOT));
             LOG.warnf("Jing-Embed: hash engine active (%d dims) — placeholder with no semantic value", dim);
             return;
         }
@@ -152,10 +182,15 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
             EmbeddingEngine onnx = OnnxEmbeddingEngine.load(resolveModelDir(), modelRepo, modelFile, extraFiles, baseUrl,
                     maxTokens, maxBatch, inferenceSlots, expectedSha256, executionProvider, cudaDeviceId, allowUnpinned,
                     modelRevision);
-            delegate = batchingEnabled
-                    ? new DynamicBatchingEngine(onnx, maxBatch, batchingWindowMs, batchingQueueSize,
-                            batchingWaitMs, batchingQueueCharLimit)
-                    : onnx;
+            if (batchingEnabled) {
+                DynamicBatchingEngine dyn = new DynamicBatchingEngine(onnx, maxBatch, batchingWindowMs,
+                        batchingQueueSize, batchingWaitMs, batchingQueueCharLimit, metrics);
+                delegate = dyn;
+                metrics.bind(dyn, batchingQueueSize, batchingQueueCharLimit, engineName.toLowerCase(Locale.ROOT));
+            } else {
+                delegate = onnx;
+                metrics.bind(EngineHealthSnapshot.NO_QUEUE, 0, 0, engineName.toLowerCase(Locale.ROOT));
+            }
             LOG.infof("Jing-Embed: ONNX engine ready (%s, %d dims, %d tokens max, lots ≤ %d, %d slot(s), dynamic batching %s)",
                     delegate.name(), delegate.dimension(), maxTokens, maxBatch, inferenceSlots,
                     batchingEnabled ? "activé (fenêtre " + batchingWindowMs + " ms, file " + batchingQueueSize + ")" : "disabled");
@@ -190,6 +225,11 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
             throw new IllegalStateException("jingembed.execution-provider=" + executionProvider
                     + " does not make sense with jingembed.engine=hash (engine without a model)");
         }
+    }
+
+    /** Snapshot santé du moteur actif : l'état réel si le batching tourne, « sans file » sinon (hash/batching-off). */
+    public EngineHealthSnapshot health() {
+        return delegate instanceof EngineHealthSnapshot snapshot ? snapshot : EngineHealthSnapshot.NO_QUEUE;
     }
 
     @Override

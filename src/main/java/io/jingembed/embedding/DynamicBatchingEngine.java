@@ -13,6 +13,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.jboss.logging.Logger;
 
+import io.jingembed.metrics.BatchingMetrics;
+
 /**
  * Mutualisation dynamique des requêtes concurrentes (« dynamic batching »).
  *
@@ -35,7 +37,7 @@ import org.jboss.logging.Logger;
  * et délai d'attente par requête ({@code waitMillis}, au-delà → 503 aussi).
  * Les erreurs du moteur sont propagées à toutes les requêtes du lot.</p>
  */
-public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseable {
+public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealthSnapshot, AutoCloseable {
 
     private static final Logger LOG = Logger.getLogger(DynamicBatchingEngine.class);
 
@@ -48,9 +50,14 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
     private final AtomicLong queuedChars = new AtomicLong();
     private final Thread worker;
     private volatile boolean running = true;
+    private final int queueCapacity;
+    private final long startedNanos;
+    private volatile long lastBatchEndNanos;
+    private volatile boolean workerAlive;
+    private final BatchingMetrics metrics;
 
-    /** Une requête en attente : ses textes + la future à compléter. */
-    private record Pending(List<String> texts, CompletableFuture<EmbeddingBatch> future) {
+    /** Une requête en attente : ses textes + l'instant d'encodage (jauge d'attente) + la future à compléter. */
+    private record Pending(List<String> texts, long enqueuedNanos, CompletableFuture<EmbeddingBatch> future) {
         Pending {
             texts = List.copyOf(texts);
         }
@@ -58,12 +65,21 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
 
     public DynamicBatchingEngine(EmbeddingEngine delegate, int maxBatch, long windowMillis,
                                  int queueCapacity, long waitMillis, long queueCharLimit) {
+        this(delegate, maxBatch, windowMillis, queueCapacity, waitMillis, queueCharLimit, BatchingMetrics.NOOP);
+    }
+
+    public DynamicBatchingEngine(EmbeddingEngine delegate, int maxBatch, long windowMillis,
+                                 int queueCapacity, long waitMillis, long queueCharLimit, BatchingMetrics metrics) {
         this.delegate = delegate;
         this.maxBatch = maxBatch;
         this.windowNanos = TimeUnit.MILLISECONDS.toNanos(windowMillis);
         this.waitNanos = TimeUnit.MILLISECONDS.toNanos(waitMillis);
         this.queue = new ArrayBlockingQueue<>(queueCapacity);
+        this.queueCapacity = queueCapacity;
         this.queueCharLimit = queueCharLimit;
+        this.metrics = metrics;
+        this.startedNanos = System.nanoTime();
+        this.lastBatchEndNanos = startedNanos;
         this.worker = Thread.ofPlatform().daemon().name("jing-embed-batcher").start(this::runLoop);
     }
 
@@ -86,27 +102,42 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
                 chars += t.length();
             }
         }
+        long enqueuedNanos = System.nanoTime();
         CompletableFuture<EmbeddingBatch> future = new CompletableFuture<>();
         queuedChars.addAndGet(chars);
         // Admission sous budget en CARACTÈRES (borne de la mémoire en file : le pire cas
         // 64 × 16 k chars par requête a été mesuré à 4,4 Go de commit — 2026-12-07) puis
         // sous capacité de la file ; sinon 503 immédiat (jamais d'exception de file pleine).
-        if (!running || queuedChars.get() > queueCharLimit
-                || !queue.offer(new Pending(texts, future))) {
+        // Mêmes rejets qu'avant — seule la cause comptée (reason) diffère.
+        if (!running) {
             queuedChars.addAndGet(-chars);
+            metrics.overloaded("not-running");
+            throw new InferenceBusyException("server busy, retry shortly");
+        }
+        if (queuedChars.get() > queueCharLimit) {
+            queuedChars.addAndGet(-chars);
+            metrics.overloaded("char-limit");
+            throw new InferenceBusyException("server busy, retry shortly");
+        }
+        if (!queue.offer(new Pending(texts, enqueuedNanos, future))) {
+            queuedChars.addAndGet(-chars);
+            metrics.overloaded("queue-full");
             throw new InferenceBusyException("server busy, retry shortly");
         }
         try {
             return future.get(waitNanos, TimeUnit.NANOSECONDS);
         } catch (TimeoutException e) {
+            metrics.overloaded("timeout");
             future.cancel(false); // l'ouvrier jettera cet item à l'exécution
             throw new InferenceBusyException("server busy, retry shortly");
         } catch (InterruptedException e) {
+            metrics.overloaded("interrupted");
             Thread.currentThread().interrupt();
             throw new InferenceBusyException("server busy, retry shortly");
         } catch (ExecutionException e) {
             throw unwrap(e);
         } finally {
+            metrics.requestWait(System.nanoTime() - enqueuedNanos);
             queuedChars.addAndGet(-chars);
         }
     }
@@ -128,6 +159,8 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
         // ré-enfilées via queue.add (ArrayBlockingQueue.add lève IllegalStateException
         // si la file s'est re-remplie : l'ouvrier mourait en silence, DoS permanent).
         List<Pending> spillover = new ArrayList<>();
+        workerAlive = true;
+        metrics.workerAlive(true);
         while (running) {
             batch.clear();
             batch.addAll(spillover);
@@ -144,6 +177,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
                         spillover.add(p); // trop gros pour ce lot : au tour suivant (FIFO conservé)
                         break;
                     }
+                    metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
                     batch.add(p);
                     texts += p.texts.size();
                 }
@@ -155,6 +189,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
                         break;
                     }
                     if (!p.future.isCancelled()) {
+                        metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
                         batch.add(p);
                         texts = p.texts.size();
                     }
@@ -177,6 +212,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
                     if (p == null) {
                         break;
                     }
+                    metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
                     if (texts + p.texts.size() > maxBatch) {
                         spillover.add(p); // trop gros : on laisse la place aux requêtes plus petites
                         continue;
@@ -188,6 +224,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
                 execute(batch);
             } catch (Throwable t) {
                 // JAMAIS laisser mourir l'ouvrier : on libère le lot en erreur et on continue.
+                metrics.overloaded("worker-error");
                 LOG.error("Unexpected error in the batching loop — the worker keeps going", t);
                 for (Pending x : batch) {
                     if (!x.future.isDone()) {
@@ -196,12 +233,15 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
                 }
             }
         }
+        workerAlive = false;
+        metrics.workerAlive(false);
         // Arrêt : débloquer tout ce qui attend encore.
         List<Pending> leftovers = new ArrayList<>();
         queue.drainTo(leftovers);
         leftovers.addAll(spillover);
         for (Pending x : leftovers) {
             if (!x.future.isDone()) {
+                metrics.overloaded("shutdown");
                 x.future.completeExceptionally(new InferenceBusyException("server shutting down"));
             }
         }
@@ -219,15 +259,28 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
         if (active.isEmpty()) {
             return;
         }
+        metrics.batchInFlight(allTexts.size());
+        long inferenceStart = System.nanoTime();
         EmbeddingBatch result;
         try {
             result = delegate.embedBatch(allTexts);
         } catch (Throwable t) {
+            metrics.overloaded("worker-error");
+            metrics.batch(allTexts.size(), 0, System.nanoTime() - inferenceStart, false);
+            lastBatchEndNanos = System.nanoTime();
+            metrics.heartbeat();
             for (Pending p : active) {
                 p.future.completeExceptionally(t);
             }
             return;
         }
+        int tokens = 0;
+        for (int c : result.tokenCounts()) {
+            tokens += c;
+        }
+        metrics.batch(allTexts.size(), tokens, System.nanoTime() - inferenceStart, true);
+        lastBatchEndNanos = System.nanoTime();
+        metrics.heartbeat();
         int from = 0;
         for (Pending p : active) {
             int n = p.texts.size();
@@ -241,6 +294,41 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, AutoCloseab
             }
             from += n;
         }
+    }
+
+    @Override
+    public int queueDepth() {
+        return queue.size();
+    }
+
+    @Override
+    public int queueCapacity() {
+        return queueCapacity;
+    }
+
+    @Override
+    public long queuedChars() {
+        return queuedChars.get();
+    }
+
+    @Override
+    public long queueCharLimit() {
+        return queueCharLimit;
+    }
+
+    @Override
+    public boolean workerAlive() {
+        return workerAlive;
+    }
+
+    @Override
+    public long lastBatchAgeNanos() {
+        return System.nanoTime() - lastBatchEndNanos;
+    }
+
+    @Override
+    public long startedNanos() {
+        return startedNanos;
     }
 
     /** Arrête l'ouvrier (après son lot courant), débloque les requêtes en attente, ferme le moteur délégué. */

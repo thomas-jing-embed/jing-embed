@@ -1,7 +1,5 @@
 package io.jingembed.api;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -29,7 +27,7 @@ public class ApiTokenFilter implements ContainerRequestFilter {
     @ConfigProperty(name = "jingembed.allow-remote", defaultValue = "false")
     boolean allowRemote;
 
-    private static final Set<String> HEALTH_PATHS = Set.of("/v1/health", "/v1/healthz");
+    private static final Set<String> HEALTH_PATHS = Set.of("/v1/health", "/v1/healthz", "/v1/ready");
 
     @Override
     public void filter(ContainerRequestContext ctx) {
@@ -37,13 +35,9 @@ public class ApiTokenFilter implements ContainerRequestFilter {
         if (!allowRemote || token.isBlank() || HEALTH_PATHS.contains(ctx.getUriInfo().getPath())) {
             return;
         }
-        String header = ctx.getHeaderString("Authorization");
-        // Comparaison en temps constant (MessageDigest.isEqual) : pas de timing attack
-        // sur le jeton partagé en accès direct.
-        boolean ok = header != null && header.startsWith("Bearer ")
-                && MessageDigest.isEqual(
-                        header.substring("Bearer ".length()).getBytes(StandardCharsets.UTF_8),
-                        token.getBytes(StandardCharsets.UTF_8));
+        // Comparaison en temps constant (TokenCheck → MessageDigest.isEqual) : pas de timing
+        // attack sur le jeton partagé en accès direct.
+        boolean ok = TokenCheck.authorized(ctx.getHeaderString("Authorization"), token);
         if (!ok) {
             ctx.abortWith(Response.status(401)
                     .entity(Map.of("error", Map.of(

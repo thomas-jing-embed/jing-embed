@@ -54,6 +54,12 @@ class ApiTokenTest {
     }
 
     @Test
+    void readyExempte() {
+        // /v1/ready est une sonde comme healthz : exemptée du jeton (bascule nginx sans auth).
+        given().when().get("/v1/ready").then().statusCode(200);
+    }
+
+    @Test
     void mcpSansJeton401() {
         given().when().get("/mcp").then().statusCode(401);
     }

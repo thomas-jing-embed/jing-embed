@@ -142,8 +142,25 @@ public class EmbeddingsResourceTest {
 
     @Test
     void healthz() {
+        // Contrat enrichi (spec agent-27 §2.2) : JSON détaillé, moteur hash = batching actif
+        // (file 256), file vide et worker vivant → 200 + status ok.
         given().when().get("/v1/healthz")
-                .then().statusCode(200).body(equalTo("ok"));
+                .then().statusCode(200)
+                .body("status", equalTo("ok"))
+                .body("workerAlive", equalTo(true))
+                .body("queueDepth", equalTo(0))
+                .body("queueCapacity", equalTo(256))
+                .body("queuedChars", equalTo(0))
+                .body("queueCharLimit", equalTo(33554432));
+    }
+
+    @Test
+    void readyReturnsOkJson() {
+        // /v1/ready : même corps et mêmes conditions que healthz — la sonde de bascule nginx.
+        given().when().get("/v1/ready")
+                .then().statusCode(200)
+                .body("status", equalTo("ok"))
+                .body("workerAlive", equalTo(true));
     }
 
     @Test

@@ -1,13 +1,12 @@
 package io.jingembed.mcp;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
+import io.jingembed.api.TokenCheck;
 import io.quarkus.vertx.web.RouteFilter;
 import io.vertx.ext.web.RoutingContext;
 
@@ -47,10 +46,7 @@ public class McpTokenFilter {
             return;
         }
         String header = rc.request().getHeader("Authorization");
-        boolean ok = header != null && header.startsWith("Bearer ")
-                && MessageDigest.isEqual(
-                        header.substring("Bearer ".length()).getBytes(StandardCharsets.UTF_8),
-                        token.getBytes(StandardCharsets.UTF_8));
+        boolean ok = TokenCheck.authorized(header, token);
         if (ok) {
             rc.next();
         } else {

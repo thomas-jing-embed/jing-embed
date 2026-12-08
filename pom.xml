@@ -90,6 +90,20 @@
       <groupId>io.quarkiverse.mcp</groupId>
       <artifactId>quarkus-mcp-server-http</artifactId>
     </dependency>
+    <!-- Observabilité (spec agent-27, 2026-12-08) : /q/metrics Prometheus + jauges custom +
+         /q/health/live|ready SmallRye. Versions gérées par quarkus-bom 3.40.1.2 (micrometer 1.17.1). -->
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-micrometer</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-micrometer-registry-prometheus</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.quarkus</groupId>
+      <artifactId>quarkus-smallrye-health</artifactId>
+    </dependency>
     <!-- Moteur ONNX : runtime natif + tokenizer HuggingFace (bge-m3 / XLM-RoBERTa) -->
     <dependency>
       <groupId>com.microsoft.onnxruntime</groupId>

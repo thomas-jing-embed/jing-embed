@@ -120,6 +120,9 @@ jobs:
     permissions:
       contents: write
     strategy:
+      # Une jambe de plateforme qui échoue ne doit jamais annuler les autres :
+      # le smoke windows rouge avait annulé la jambe macos → release incomplète (2026-12-08).
+      fail-fast: false
       matrix:
         include:
           - os: windows-2025
@@ -174,11 +177,13 @@ jobs:
         shell: bash
         run: |
           if [ -f target/dist/jing-embed.app/Contents/MacOS/jing-embed ]; then
-            BIN=target/dist/jing-embed.app/Contents/MacOS/jing-embed
+            BIN=target/dist/jing-embed.app/Contents/MacOS/jing-embed   # bundle macOS
+          elif [ -f target/dist/jing-embed/bin/jing-embed ]; then
+            BIN=target/dist/jing-embed/bin/jing-embed                  # layout Linux
           else
-            BIN=target/dist/jing-embed/bin/jing-embed
-            [ -f "$BIN" ] || BIN=target/dist/jing-embed/bin/jing-embed.exe
+            BIN=target/dist/jing-embed/jing-embed.exe                  # Windows : launcher à la racine de l'app-image
           fi
+          [ -f "$BIN" ] || { echo "Launcher introuvable sous target/dist :"; ls target/dist; exit 1; }
           JINGEMBED_ENGINE=hash "$BIN" > smoke.log 2>&1 &
           SMOKE_PID=$!
           trap 'kill "$SMOKE_PID" 2>/dev/null || true' EXIT

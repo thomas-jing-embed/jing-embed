@@ -41,6 +41,18 @@
 
   <dependencyManagement>
     <dependencies>
+      <!-- Netty IMPORTÉ EN PREMIER : quarkus-bom épingle netty en 44 versions littérales
+           (4.1.139.Final) et une simple propriété <netty.version> ne prime pas sur un BOM —
+           vérifié 2026-12-08 (metriques-revue) : le jar publié embarquait encore 4.1.139.
+           L'import netty-bom AVANT quarkus-bom fait gagner nos versions (P1 rescan :
+           OOB-read netty-buffer 4.1.140 + CVE-2026-93579 CR/LF/NUL HTTP/2, h2c mesuré ACTIF). -->
+      <dependency>
+        <groupId>io.netty</groupId>
+        <artifactId>netty-bom</artifactId>
+        <version>${netty.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
       <dependency>
         <groupId>io.quarkus.platform</groupId>
         <artifactId>quarkus-bom</artifactId>

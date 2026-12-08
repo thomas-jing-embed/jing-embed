@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
@@ -142,10 +143,26 @@ class DynamicBatchingEngineTest {
             CompletableFuture<EmbeddingBatch> second = CompletableFuture.supplyAsync(
                     () -> engine.embedBatch(List.of("deux")));
             Thread.sleep(50); // laisse la 2e requête entrer dans la file (capacité 1)
-            assertThrows(InferenceBusyException.class, () -> engine.embedBatch(List.of("trois")));
+            InferenceBusyException busy = assertThrows(InferenceBusyException.class,
+                    () -> engine.embedBatch(List.of("trois")));
+            assertEquals(InferenceBusyException.Reason.QUEUE_FULL, busy.reason());
+            assertEquals(7, busy.retryAfterSeconds());
             rec.gate.countDown();
             assertNotNull(first.get(10, TimeUnit.SECONDS));
             assertNotNull(second.get(10, TimeUnit.SECONDS));
+        }
+    }
+
+    @Test
+    void waitTimeoutRejetteApresLeBudget() {
+        // T503.2 : wait-ms=100 + gate fermé → 503 causé WAIT_TIMEOUT, Retry-After 15 (le client
+        // a déjà attendu : 5 s créerait une tempête de retry — spec agent-33 §5.2).
+        RecordingEngine rec = new RecordingEngine(); // gate fermé : inférence jamais exécutée
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 64, 5, 8, 100, 1_000_000)) {
+            InferenceBusyException busy = assertThrows(InferenceBusyException.class,
+                    () -> engine.embedBatch(List.of("un")));
+            assertEquals(InferenceBusyException.Reason.WAIT_TIMEOUT, busy.reason());
+            assertEquals(15, busy.retryAfterSeconds());
         }
     }
 
@@ -195,10 +212,20 @@ class DynamicBatchingEngineTest {
                     () -> engine.embedBatch(List.of("deux")));
             Thread.sleep(50);
             engine.close();
-            // Le lot courant est interrompu par la fermeture ; la 2e requête (en file) est débloquée.
+            // Le lot courant est interrompu par la fermeture ; la 2e requête (en file) est débloquée
+            // avec la cause SHUTTING_DOWN (T503.3, Retry-After 120 — un retry immédiat est inutile).
             assertThrows(Exception.class, () -> first.get(5, TimeUnit.SECONDS));
-            assertThrows(Exception.class, () -> second.get(5, TimeUnit.SECONDS));
-            assertThrows(InferenceBusyException.class, () -> engine.embedBatch(List.of("trois")));
+            ExecutionException ee = assertThrows(ExecutionException.class,
+                    () -> second.get(5, TimeUnit.SECONDS));
+            assertTrue(ee.getCause() instanceof InferenceBusyException busy
+                    && busy.reason() == InferenceBusyException.Reason.SHUTTING_DOWN
+                    && busy.retryAfterSeconds() == 120,
+                    "cause attendue SHUTTING_DOWN/120, reçu : " + ee.getCause());
+            // Admission après close() → SHUTTING_DOWN (T503.4), jamais QUEUE_FULL.
+            InferenceBusyException afterClose = assertThrows(InferenceBusyException.class,
+                    () -> engine.embedBatch(List.of("trois")));
+            assertEquals(InferenceBusyException.Reason.SHUTTING_DOWN, afterClose.reason());
+            assertEquals(120, afterClose.retryAfterSeconds());
         } finally {
             engine.close();
         }
@@ -214,9 +241,11 @@ class DynamicBatchingEngineTest {
             // Un texte de 60 chars passe (sous la limite de 100).
             EmbeddingBatch ok = engine.embedBatch(List.of("x".repeat(60)));
             assertNotNull(ok);
-            // Un texte de 150 chars dépasse la limite → 503 immédiat.
-            assertThrows(InferenceBusyException.class,
+            // Un texte de 150 chars dépasse la limite → 503 immédiat, cause QUEUE_FULL (T503.1).
+            InferenceBusyException busy = assertThrows(InferenceBusyException.class,
                     () -> engine.embedBatch(List.of("x".repeat(150))));
+            assertEquals(InferenceBusyException.Reason.QUEUE_FULL, busy.reason());
+            assertEquals(7, busy.retryAfterSeconds());
             // Après le refus, le compteur doit être revenu à zéro : un texte de 90 chars passe.
             EmbeddingBatch again = engine.embedBatch(List.of("x".repeat(90)));
             assertNotNull(again);

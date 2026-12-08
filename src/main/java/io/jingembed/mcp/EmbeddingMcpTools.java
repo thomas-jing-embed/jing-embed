@@ -12,6 +12,7 @@ import org.jboss.logging.Logger;
 
 import io.jingembed.embedding.EmbeddingBatch;
 import io.jingembed.embedding.EmbeddingEngine;
+import io.jingembed.embedding.InferenceBusyException;
 import io.jingembed.embedding.Vectors;
 import io.quarkiverse.mcp.server.Tool;
 
@@ -44,6 +45,12 @@ public class EmbeddingMcpTools {
                     "model", engine.name(),
                     "dimension", engine.dimension(),
                     "embedding", engine.embed(text)));
+        } catch (InferenceBusyException e) {
+            // La sémantique 503 n'est plus perdue côté MCP (agent-33 §5.2.6) : cause + délai de retry.
+            LOG.warnf("MCP tool embed overloaded (%s): %s", e.reason(), e.getMessage());
+            return json(Map.of("error", "overloaded",
+                    "cause", e.reason().name().toLowerCase(),
+                    "retryAfterSeconds", e.retryAfterSeconds()));
         } catch (Exception e) {
             // Message générique côté client (aligné ErrorMappers : les détails restent au log).
             LOG.errorf("MCP tool embed failed: %s", e.getMessage());
@@ -64,6 +71,11 @@ public class EmbeddingMcpTools {
             EmbeddingBatch batch = engine.embedBatch(List.of(a, b));
             double score = Vectors.cosine(batch.vectors().get(0), batch.vectors().get(1));
             return json(Map.of("similarity", score, "model", engine.name()));
+        } catch (InferenceBusyException e) {
+            LOG.warnf("MCP tool similarity overloaded (%s): %s", e.reason(), e.getMessage());
+            return json(Map.of("error", "overloaded",
+                    "cause", e.reason().name().toLowerCase(),
+                    "retryAfterSeconds", e.retryAfterSeconds()));
         } catch (Exception e) {
             // Message générique côté client (aligné ErrorMappers : les détails restent au log).
             LOG.errorf("MCP tool similarity failed: %s", e.getMessage());

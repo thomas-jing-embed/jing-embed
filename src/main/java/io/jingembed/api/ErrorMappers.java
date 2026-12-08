@@ -28,13 +28,14 @@ public class ErrorMappers {
 
     @ServerExceptionMapper
     public Response busy(InferenceBusyException e) {
-        LOG.warnf("Inference saturated: %s", e.getMessage());
+        LOG.warnf("Inference saturated (%s): %s", e.reason(), e.getMessage());
         return Response.status(503)
-                .header("Retry-After", "5")
+                .header("Retry-After", String.valueOf(e.retryAfterSeconds()))
                 .entity(Map.of("error", Map.of(
                         "message", e.getMessage(),
                         "type", "server_error",
-                        "code", "overloaded")))
+                        "code", "overloaded",
+                        "cause", e.reason().name().toLowerCase())))
                 .type(MediaType.APPLICATION_JSON)
                 .build();
     }

@@ -112,28 +112,28 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         if (!running) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("not-running");
-            throw new InferenceBusyException("server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.SHUTTING_DOWN, 120, "server shutting down");
         }
         if (queuedChars.get() > queueCharLimit) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("char-limit");
-            throw new InferenceBusyException("server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL, 7, "server busy, retry shortly");
         }
         if (!queue.offer(new Pending(texts, enqueuedNanos, future))) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("queue-full");
-            throw new InferenceBusyException("server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL, 7, "server busy, retry shortly");
         }
         try {
             return future.get(waitNanos, TimeUnit.NANOSECONDS);
         } catch (TimeoutException e) {
             metrics.overloaded("timeout");
             future.cancel(false); // l'ouvrier jettera cet item à l'exécution
-            throw new InferenceBusyException("server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.WAIT_TIMEOUT, 15, "server busy, retry shortly");
         } catch (InterruptedException e) {
             metrics.overloaded("interrupted");
             Thread.currentThread().interrupt();
-            throw new InferenceBusyException("server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.WAIT_TIMEOUT, 15, "server busy, retry shortly");
         } catch (ExecutionException e) {
             throw unwrap(e);
         } finally {
@@ -228,7 +228,9 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
                 LOG.error("Unexpected error in the batching loop — the worker keeps going", t);
                 for (Pending x : batch) {
                     if (!x.future.isDone()) {
-                        x.future.completeExceptionally(new InferenceBusyException("server busy, retry shortly"));
+                        // Panne du worker ≠ saturation : un retry ne répare pas une panne interne
+                        // → IllegalStateException → mapper 500 (jamais déguisé en « busy », agent-33 §5.2.4).
+                        x.future.completeExceptionally(new IllegalStateException("internal error"));
                     }
                 }
             }
@@ -242,7 +244,8 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         for (Pending x : leftovers) {
             if (!x.future.isDone()) {
                 metrics.overloaded("shutdown");
-                x.future.completeExceptionally(new InferenceBusyException("server shutting down"));
+                x.future.completeExceptionally(
+                        new InferenceBusyException(InferenceBusyException.Reason.SHUTTING_DOWN, 120, "server shutting down"));
             }
         }
     }

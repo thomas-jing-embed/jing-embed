@@ -83,8 +83,12 @@ class MetricsQuarkusTest {
         @Test
         void overloadedCounterDeterministe() {
             // 100 chars > limite 10 → 503 certain, compté reason="char-limit" (déterministe, pas de course).
+            // T503.5 : Retry-After causal 7 s + cause additive queue_full dans le corps.
             given().contentType("application/json").body("{\"input\":\"" + "x".repeat(100) + "\"}")
-                    .when().post("/v1/embeddings").then().statusCode(503);
+                    .when().post("/v1/embeddings").then().statusCode(503)
+                    .header("Retry-After", "7")
+                    .body("error.code", equalTo("overloaded"))
+                    .body("error.cause", equalTo("queue_full"));
             given().when().get("/q/metrics").then().statusCode(200)
                     .body(containsString("reason=\"char-limit\""));
         }

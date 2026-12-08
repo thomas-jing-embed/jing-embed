@@ -290,10 +290,10 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
             acquired = inferenceSlots.tryAcquire(200, TimeUnit.MILLISECONDS);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new InferenceBusyException("server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.SLOTS_FULL, 1, "server busy, retry shortly");
         }
         if (!acquired) {
-            throw new InferenceBusyException("server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.SLOTS_FULL, 1, "server busy, retry shortly");
         }
         try {
             return doEmbedBatch(texts);

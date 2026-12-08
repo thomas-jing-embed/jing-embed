@@ -217,7 +217,10 @@ java -Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m \
 - `POST /v1/embeddings` — 兼容 OpenAI 接口（`input` 支持字符串或列表）
 - `GET /v1/models`
 - `GET /v1/health` — JSON 健康检查（status、model、dimension）
-- `GET /v1/healthz`
+- `GET /v1/healthz` — JSON 探针（worker 状态、队列深度/字符数、心跳年龄、运行时长；200 `ok` / 503 `degraded`）
+- `GET /v1/ready` — 与 `healthz` 相同的 JSON 主体和判定条件；nginx 故障转移探针（200/503）
+- `GET /q/health/live`、`GET /q/health/ready` — SmallRye Health（liveness = worker 存活；readiness = worker + 队列 + 停顿心跳）
+- `GET /q/metrics` — Prometheus 抓取端点（自定义 `jingembed_*` 指标 + JVM/进程/HTTP/MCP 绑定指标）；`allow-remote=true` 时同样要求共享令牌
 - MCP Streamable HTTP：`/mcp`（工具：`embed`、`similarity`）
 
 批量推理：一次请求的所有输入在**单次推理**中完成（上限 `jingembed.max-batch`，默认 64），
@@ -234,7 +237,8 @@ curl -s http://127.0.0.1:8848/v1/embeddings \
 
 ## 实测性能
 
-2026-11-30 于 Windows 开发机、纯 CPU、bge-m3 int8、短文本（约 28 tokens）实测：
+2026-11-30 于 AMD Ryzen 5 7520U（4 物理核 / 8 逻辑核，核显）、16 GB 内存、JDK 25、
+Windows、纯 CPU、bge-m3 int8、短文本（约 29 tokens）实测：
 
 | 场景 | p50 延迟 | 吞吐 |
 |---|---|---|
@@ -261,7 +265,9 @@ curl -s http://127.0.0.1:8848/v1/embeddings \
 接近——公平性优先，没有人被饿死。负载下 RSS 稳定在约 1.27 GB。
 诚实说明：上表为闭循环（并发有上限，队列容量 256 从未打满）——开环饱和行为用
 `scripts/bench.js --open-loop --rate <请求数/秒>` 测量，503 背压路径由 CI 的
-`nginx-e2e` 洪泛测试覆盖；单请求 ~134 ms 的内部分布（推理 vs 分词）尚未剖析。
+`nginx-e2e` 洪泛测试覆盖；~134 ms 单请求的内部分布已剖析（2026-12-08，同机）：
+`session.run` 约占 HTTP 总时长的 87 %，分词约 0.2 %，其余（HTTP + JSON + 批处理窗口）
+约 12 %——瓶颈是 ONNX 推理本身。
 
 夜间实测（2026-12-07，同机、3 次重复、原始 JSON 在仓库审计目录）：
 - **开环容量约 5.3 条/秒单流**（int8；fp32 为 4.4）——9.3-9.4 是闭循环上限；饱和拐点
@@ -279,6 +285,14 @@ curl -s http://127.0.0.1:8848/v1/embeddings \
   限制（`jingembed.batching.queue-char-limit` = 2^25 ≈ 64 MiB 排队文本）。
 - **同机 2 实例 ≈ 1.0× 吞吐**（vs 单实例 0.80-0.95，实测）——8 核 CPU 单实例即饱和；
   多实例的价值是**隔离/高可用，不是提速**。
+
+日间实测（2026-12-08，同机——Ryzen 5 7520U、4 物理核、16 GB——3 次重复、取最差一轮；
+原始 JSON 在仓库审计目录）：
+- **闭循环上限约 9.3 条/秒（2026-12-07）与交互 SLO 容量 C_SLO(p99 ≤ 1 秒) =
+  2 请求/秒（2026-12-08）并排公布，各自带日期**——上限是满批次的吞吐（p99 7-12 秒），
+  对交互 SLO 没有扩容价值；按 SLO 扩容时，100 万用户示例需要 **约 130 实例（×4.3，vs
+  上限口径的 30）**。可移植口径：约 0.33-0.38 请求/秒/占用核心（每实例负载下占 8 核
+  中的约 5.25-6 核）——脱离这台机器引用「2 请求/秒」没有意义。
 
 同机对比（2026-12-08，同日、同文本、同协议——原始 JSON 可应要求提供；第二轮将
 补测 TEI/Ollama）：
@@ -302,7 +316,12 @@ curl -s http://127.0.0.1:8848/v1/embeddings \
 - **不静默暴露网络**：监听非 `127.0.0.1` 地址时**启动即失败**，除非显式设置
   `jingembed.allow-remote=true` **且** `jingembed.api-token`（否则启动被拒绝）；REST 与
   MCP 接口此时都要求 `Authorization: Bearer <token>`（健康检查豁免；MCP SDK 支持自定义
-  请求头）。
+  请求头）。Prometheus 端点 `/q/metrics` 同样受令牌保护（跟随配置的指标路径）；
+  `/v1/health*`、`/v1/ready` 与 `/q/health*` 保持开放——它们是探针。
+- **过载是显式的**：HTTP 503 携带因果性的 `Retry-After` 与附加字段 `error.cause`——
+  `queue_full`（7 秒）、`wait_timeout`（15 秒）、`shutting_down`（120 秒）、
+  `slots_full`（1 秒）。**带** `Retry-After` 的 503 = 服务器饱和（原因在响应体内）；
+  **不带** = nginx 限流——这是客户端区分扩容触发信号的判别式（STRATEGIE §6）。
 - **HTTP 加固**：请求体上限（4 MB）、输入校验（拒绝空文本 / token 数组 / 超限批次与长度）、
   gzip、`X-Content-Type-Options: nosniff`、`Cache-Control: no-store`、CORS 本地白名单、
   MCP DNS-rebinding 防护与 Origin 校验（MCP 端点）。

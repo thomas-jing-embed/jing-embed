@@ -22,9 +22,10 @@ profilée — chantier au PLAN-PRODUCTION).
 
 ## 2. Le bloc d'exigences calibré (celui à imposer, pas le générique)
 
-- **Goulot mesuré = inférence CPU** : ~9,3–9,4 textes/s par instance (bge-m3 int8, textes
-  courts ~28 tokens, mesuré 2026-11-30, README). Optimiser la portion dominante (loi
-  d'Amdahl) — rien d'autre avant mesure.
+- **Goulot mesuré = inférence CPU** : plafond ~9,3–9,4 textes/s par instance EN BOUCLE
+  FERMÉE (bge-m3 int8, textes courts ~28 tokens, mesuré 2026-11-30, README) ; capacité au
+  SLO interactif : C_SLO(p99 ≤ 1 s) = 2 req/s (mesuré 2026-12-08, machine consignée).
+  Optimiser la portion dominante (loi d'Amdahl) — rien d'autre avant mesure.
 - **Dynamic batching** (vérifié dans `DynamicBatchingEngine.java`, 2026-12-06) : un worker
   unique (thread plateforme), fenêtre d'agrégation 2 ms, max-batch 64, file bornée 256
   (backpressure → 503), attente max 60 s (`jingembed.batching.*`). Les threads virtuels
@@ -50,8 +51,10 @@ profilée — chantier au PLAN-PRODUCTION).
   p99 −38 % ; courbe de longueur p50 ≈ 13 + 4,6·n ms (27t→134 ms, 512t→2,4 s) ; 1 texte de
   512 t dans un lot de 8 → lot ×13,6 (segmenter les longs) ; fp32 ×1,5-1,65 plus lent et
   wait-ms 60 s se déclenche ; qualité int8-vs-fp32 non « transparente » (5 bascules/111).
-- **SLO mesuré (2026-12-08, courbe open-loop 1-6 req/s × 3 passes)** : au p99 ≤ 1 s, une
-  instance ne sert que ~2 req/s — tout chiffre de flotte doit préciser « au plafond »
+- **SLO mesuré (2026-12-08, courbe open-loop 1-6 req/s × 3 passes, pire passe)** : au
+  p99 ≤ 1 s, la capacité par instance est C_SLO = **2 req/s** sur la machine consignée
+  (Ryzen 5 7520U, 4 cœurs physiques, 16 Go) — chiffre portable : ~0,33-0,38 req/s par
+  cœur utilisé ; tout chiffre de flotte doit préciser « au plafond »
   (9,3 boucle fermée, p99 7-12 s) ou « au SLO » (~130 instances pour l'exemple 1 M, ×4,3).
 - **Comparatif même machine (2026-12-08, daté, reproductible)** : Jing-Embed int8 = n°1 des
   serveurs mesurés (6,5-7,1 textes/s c64, 0 rejet) vs CrispEmbed Q8_0 1,3-1,6 (p99 70 s,

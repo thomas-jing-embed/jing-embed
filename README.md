@@ -227,7 +227,10 @@ waste). The jpackage app-image ships these same flags; pass your own to override
 - `POST /v1/embeddings` — OpenAI-compatible (`input`: string or list of strings)
 - `GET /v1/models`
 - `GET /v1/health` — JSON health (status, model, dimension)
-- `GET /v1/healthz`
+- `GET /v1/healthz` — JSON health probe (worker state, queue depth/characters, heartbeat age, uptime; 200 `ok` / 503 `degraded`)
+- `GET /v1/ready` — same JSON body and conditions as `healthz`; the nginx failover probe (200/503)
+- `GET /q/health/live`, `GET /q/health/ready` — SmallRye Health (liveness = worker alive; readiness = worker + queue + stall heartbeat)
+- `GET /q/metrics` — Prometheus scrape (custom `jingembed_*` meters + JVM/process/HTTP/MCP binders); requires the shared token when `allow-remote=true`
 - MCP Streamable HTTP: `/mcp` (tools: `embed`, `similarity`)
 
 Batches: all inputs of one request are processed in a **single inference pass**
@@ -245,8 +248,8 @@ curl -s http://127.0.0.1:8848/v1/embeddings \
 
 ## Performance (measured)
 
-Measured 2026-11-30 on an AMD Ryzen 5 7520U (8 cores, integrated Radeon), 16 GB RAM,
-JDK 25, Windows — CPU only, bge-m3 int8, short texts (~28 tokens):
+Measured 2026-11-30 on an AMD Ryzen 5 7520U (4 physical / 8 logical cores, integrated
+Radeon), 16 GB RAM, JDK 25, Windows — CPU only, bge-m3 int8, short texts (~29 tokens):
 
 | Scenario | Latency p50 | Throughput |
 |---|---|---|
@@ -271,8 +274,9 @@ starved. RSS stayed at ~1.27 GB under load.
 Honesty notes: the 0-rejected runs above are closed-loop (bounded concurrency, queue
 capacity 256 never reached) — open-loop saturation is measured with
 `scripts/bench.js --open-loop --rate <req/s>`, and the 503 backpressure path is exercised
-by the CI `nginx-e2e` flood test. The internal split of the ~134 ms solo latency
-(`session.run` vs tokenization) is not yet profiled.
+by the CI `nginx-e2e` flood test. The ~134 ms solo latency is now profiled (2026-12-08,
+same machine): `session.run` ≈ 87 % of the HTTP total, tokenization ≈ 0.2 %, the rest
+(HTTP + JSON + batching window) ≈ 12 % — the ONNX run itself is the bottleneck.
 
 Night campaign 2026-12-07 (same machine, 3-rep protocol, raw JSONs in the repo audit):
 - **Open-loop capacity ≈ 5.3 texts/s mono-stream** (int8; 4.4 fp32) — the 9.3-9.4 figure
@@ -292,6 +296,16 @@ Night campaign 2026-12-07 (same machine, 3-rep protocol, raw JSONs in the repo a
   = 2^25 ≈ 64 MiB of queued text).
 - **2 instances on one machine ≈ 1.0× throughput** (0.80-0.95 vs solo, measured) — the
   8-core CPU saturates from one instance; multi-instance is for **isolation/HA, not speed**.
+
+Day campaign 2026-12-08 (same machine — Ryzen 5 7520U, 4 physical cores, 16 GB — 3-rep
+protocol, worst pass; raw JSONs in the repo audit):
+- **Closed-loop ceiling ~9.3 texts/s (2026-12-07) vs capacity at the interactive SLO:
+  C_SLO(p99 ≤ 1 s) = 2 req/s (2026-12-08)** — the two numbers side by side, each with
+  its date. The ceiling is full-batch throughput (p99 7-12 s) and has no sizing value at
+  an interactive SLO; sized at the SLO, the 1 M-user example needs **~130 instances
+  (×4.3 vs the 30 at ceiling)**. Portable figure: ~0.33-0.38 req/s per used core
+  (~5.25-6 of 8 cores per instance under load) — never quote « 2 req/s » without this
+  machine.
 
 Same-machine comparison (2026-12-08, dated, same texts, same protocol — raw JSONs
 available on request; a 2nd pass will add TEI/Ollama):
@@ -331,7 +345,14 @@ with the queue — fairness over raw latency. Reproduce with `scripts/bench.js`.
 - **No silent network exposure**: binding outside `127.0.0.1` **fails at startup** unless
   `jingembed.allow-remote=true` **and** `jingembed.api-token` is set (otherwise startup is
   refused). With a token, REST **and MCP** endpoints require `Authorization: Bearer <token>`
-  (health endpoints exempt; MCP SDKs support custom headers).
+  (health endpoints exempt; MCP SDKs support custom headers). The Prometheus endpoint
+  `/q/metrics` is **also** token-protected (it follows the configured metrics path);
+  `/v1/health*`, `/v1/ready` and `/q/health*` stay open — they are probes.
+- **Overload is explicit**: HTTP 503 carries a causal `Retry-After` and an additive
+  `error.cause` field — `queue_full` (7 s), `wait_timeout` (15 s), `shutting_down` (120 s),
+  `slots_full` (1 s). A 503 **with** `Retry-After` = the server is saturated (cause in the
+  body); a 503 **without** it = the nginx rate-limiter — the client discriminator for
+  scale-out decisions (STRATEGIE §6).
 - **Hardened HTTP**: body size limit (4 MB), input validation (no blank entries, no token
   arrays, batch and length limits), gzip, `X-Content-Type-Options: nosniff`,
   `Cache-Control: no-store`, CORS restricted to a local allow-list, and MCP

@@ -253,8 +253,8 @@ l'étape d'introspection — les formats candidats sont consignés dans `roadmap
 - Santé honnête = prérequis de TOUTE vitrine (une vitrine dont la healthz ment est une faille
   publique).
 - E7 remplace le dimensionnement optimiste par une capacité **au SLO mesuré** — c'est la correction la
-  plus rentable du calcul « 30 instances » (l'audit-flotte §6.2 estime 2-4× d'instances pour un
-  p99 ≤ 1 s ; seul E3a le tranchera).
+  plus rentable du calcul « 30 instances » (l'audit-flotte §6.2 estimait 2-4× d'instances pour un
+  p99 ≤ 1 s ; E3a l'a tranché ce jour : C_SLO(p99 ≤ 1 s) = 2 req/s → ×4,3, ~130 instances — agent-28 §3).
 
 ### 4.3 Coût estimé (estimation à recalibrer — la spec existe, c'est de l'implémentation)
 

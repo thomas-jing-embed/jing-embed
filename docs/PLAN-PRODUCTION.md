@@ -90,10 +90,11 @@ builds à l'appui) ; le reste est planifié avec ordre et propriétaire.
    lead, gate bloquant de toute vitrine (STRATEGIE §6).
 4. **Mesure GPU à l'heure** (RunPod/Vast.ai) : bench CPU vs CUDA + banc qualité (TF32) +
    re-réglage batching — lead, avant toute location mensuelle et tout chiffre GPU.
-5. **bench.js open-loop exécuté et publié** : courbe au-delà du plafond (>9,3 textes/s →
-   503 réels) + courbe 28→512 tokens (padding O(seq²)) — lead.
-6. **Métriques** (jauges queue/batch/503/RSS/CPU, healthz couplée au worker) — condition
-   d'observabilité des déclencheurs de paliers.
+5. ~~**bench.js open-loop exécuté et publié**~~ **FAIT le 2026-12-07** (agent-14, audit de nuit :
+   genou 9,5-10 req/s, 281-315 rejets à 12 req/s, courbe de longueur 27→512 tokens ≈ linéaire
+   13 + 4,6·n ms, lot mixte ×13,6 — publié au README EN/ZH).
+6. **Métriques** (jauges queue/batch/503/RSS/CPU, healthz couplée au worker) — **FAIT le
+   2026-12-09** (commit c5c767a : /q/metrics, /q/health/live|ready, /v1/ready, 77/77 tests).
 7. **MCP multi-instances validé** (vrai client, sticky hash puis stateless 2026-07-28).
 8. **linux-packages CI** (deb/rpm/tarball + smokes + tests d'installation), **arm64** avec vraie
    inférence ONNX, **cosign keyless**, scan **OSV** en CI (zlib ORT CVE-2026-85091 à surveiller),

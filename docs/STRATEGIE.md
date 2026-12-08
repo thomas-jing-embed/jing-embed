@@ -126,9 +126,14 @@ Nous hébergeons la distribution, pas le service.
   8 cœurs sature dès 1 instance ; le duo vaut pour isolation/HA, pas pour le débit).
   « N instances = N × 9,3 textes/s » ne peut valoir que pour N MACHINES distinctes, à
   prouver (D2). On commence par 2 instances parce que le protocole de mesure démarre à 2.
-  **SLO mesuré (2026-12-08)** : au SLO interactif (p99 ≤ 1 s), une instance ne sert que
-  ~2 req/s — le dimensionnement « 30 instances pour 1 M » (au plafond, p99 ~7-12 s)
-  devient **~130 instances au SLO** ; tout chiffre de flotte devra préciser SLO ou plafond.
+  **SLO mesuré (2026-12-08)** : au SLO interactif (p99 ≤ 1 s), la capacité par instance
+  est **C_SLO = 2 req/s** (machine consignée : Ryzen 5 7520U, 4 cœurs physiques, 16 Go ;
+  courbe open-loop 1-6 req/s, 3 passes, pire passe — pire p99 à 2 req/s = 656 ms, à
+  3 req/s = 1389 ms → refus) ; le chiffre portable est ~0,33-0,38 req/s par cœur utilisé,
+  jamais « 2 req/s » dans l'absolu. Conséquence : le dimensionnement « 30 instances pour
+  1 M » (au plafond, p99 ~7-12 s) devient **~130 instances au SLO (×4,3)** ; tout chiffre
+  de flotte devra préciser SLO ou plafond, et publier les deux côte à côte (plafond boucle
+  fermée ET capacité au SLO).
   Déclencheur : saturation CPU + profondeur de file +
   503 « overloaded » du SERVEUR — jamais les 503 du rate limiting nginx (un client qui rafale
   derrière un NAT n'est pas une charge réelle).

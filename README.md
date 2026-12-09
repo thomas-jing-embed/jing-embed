@@ -460,7 +460,8 @@ your changes under the same license. Running it unmodified, or using it inside
 your own company, requires nothing extra.
 
 For companies that want to keep their modifications private, a commercial
-license is available on request (dual licensing).
+license is available on request (dual licensing). Inquiries:
+**thomas.jingembed@proton.me** (English / 中文 / français).
 
 ### Contributions
 

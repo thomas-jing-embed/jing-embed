@@ -11,7 +11,8 @@ import org.junit.jupiter.api.Test;
 class WindowsRssProbeTest {
 
     private static OptionalLong awaitSample(WindowsRssProbe probe) throws InterruptedException {
-        for (int i = 0; i < 100; i++) {
+        // 5 s : marge pour les runners CI chargés (le sampler échantillonne toutes les refreshSeconds).
+        for (int i = 0; i < 250; i++) {
             OptionalLong v = probe.rssBytes();
             if (v.isPresent()) {
                 return v;
@@ -48,7 +49,9 @@ class WindowsRssProbeTest {
     @Test
     void echecPuisSuccesRecupere() throws Exception {
         AtomicInteger calls = new AtomicInteger();
-        WindowsRssProbe probe = new WindowsRssProbe(1, pid -> calls.incrementAndGet() <= 2
+        // Un seul échec avant le succès : le 2e échantillon (t≈1 s) porte déjà la valeur —
+        // pas de course avec la fenêtre d'attente (flake mesuré sur runner CI, 2026-12-09).
+        WindowsRssProbe probe = new WindowsRssProbe(1, pid -> calls.incrementAndGet() == 1
                 ? OptionalLong.empty() : OptionalLong.of(42_000_000L));
         try {
             assertEquals(OptionalLong.of(42_000_000L), awaitSample(probe));

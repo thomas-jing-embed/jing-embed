@@ -307,20 +307,27 @@ protocol, worst pass; raw JSONs in the repo audit):
   (~5.25-6 of 8 cores per instance under load) — never quote « 2 req/s » without this
   machine.
 
-Same-machine comparison (2026-12-08, dated, same texts, same protocol — raw JSONs
-available on request; a 2nd pass will add TEI/Ollama):
+Same-machine comparison (2026-12-09, dated, same texts, same protocol, 3 reps each —
+raw JSONs available on request; machine: Ryzen 5 7520U, 4 physical cores, 16 GB,
+Windows, CPU only; S1 = open-loop 3 req/s, S2 = closed-loop 16c × 512, S3 = open-loop
+6 req/s worst pass):
 
-| Server | Precision (dense) | Closed-loop c64 | RSS peak | Auth | Notes |
-|---|---|---|---|---|---|
-| **Jing-Embed int8** | cos **1.000000** vs the pinned export | **6.5–7.1 texts/s, 0 rejected** | 1.24 GB | optional token | dynamic batching (measured: 8 concurrent → 2 waves) |
-| CrispEmbed v0.17.21 (Q8_0) | cos 0.983 vs Jing | 1.3–1.6 texts/s, requests lost at 64 conc | 0.81 GB | none | serializes requests (p50 33 s on batch 8) |
-| onnxruntime int8 (Python, in-process) | identical weights | 240 ms solo (batch 1) | ~1 GB | — | reference execution |
-| onnxruntime fp32 (Python) | fp32 (Optimum export) | 344 ms solo | — | — | ×1.43 slower than int8 at batch 1 |
-| Ollama / fastembed / TEI | — | not yet measured (documented) | — | — | 2nd pass |
+| Server (version, precision) | S1 solo p50 | S2 throughput / p50 / p99 | S3 p50 (worst pass) | Rejected |
+|---|---|---|---|---|
+| **Jing-Embed int8** (bge-m3, int8) | **174-179 ms** | **7.4-7.9 texts/s** / 1.85-1.92 s / 2.2-2.8 s | **1.17 s** | **0** |
+| Ollama 0.40.21 (bge-m3 F16) | 273-280 ms | 2.7-4.2 texts/s / 3.4-3.8 s / 4.3-63.7 s | 12.6 s | 0 |
+| fastembed 0.9.1 (bge-m3 fp32) | 383-901 ms | 4.7-5.2 texts/s / 2.6-2.9 s / 3.9-4.3 s | 5.1 s | 0 |
+| torch 2.15 fp32 (sentence-transformers) | 14-30 s (saturated) | 1.9-2.0 texts/s / 6.8-7.4 s / 10.0-10.7 s | 52.0 s | 0 |
+| TEI 1.10.x | not measured (Docker/WSL2 blocked by the local sandbox — dated, documented) | — | — | — |
 
-Honest ranking: **on this machine, Jing-Embed is the fastest of the measured servers**
-(×3–6 over CrispEmbed, near-parity with bare inference in solo). « Fastest in the world »
-is not demonstrable from a single machine: TEI remains to be measured, and external
+Precision notes (60-text corpus FR/EN/ZH, 2026-12-09): fastembed-CLS ↔ torch-CLS =
+cos 1.000000 (official recipe reproduced); Ollama F16 ↔ fp32 = 0.99999. **Jing int8
+serves the pinned export's dedicated `dense_vecs` output — cos ≈ 0.983 vs the official
+fp32 CLS space** (same order as CrispEmbed Q8_0, measured 2026-12-08): never mix the
+two spaces in one index. Honest ranking: **on this machine, at this date, Jing-Embed
+is the fastest of the measured servers on all three scenarios** (dynamic batching vs
+Ollama's FIFO queue and no in-process batching at all) — « fastest in the world » is
+still not demonstrable from a single machine: TEI remains to be measured, and external
 reproduction with this protocol is invited.
 
 Concurrent requests are merged into **dynamic batches** (one network pass for N waiting

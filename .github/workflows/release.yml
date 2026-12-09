@@ -19,7 +19,11 @@ jobs:
           java-version: 21
           cache: maven
       - name: Build + tests
-        run: mvn -B -ntp package
+        run: |
+          # Maven Central renvoie des 429 transitoires aux runners partagés (2 échecs de run
+          # tag sur 3, 2026-12-08) : 3 tentatives espacées suffisent, ce n'est pas notre code.
+          for i in 1 2 3; do mvn -B -ntp package && exit 0; echo "mvn failed (attempt $i/3) — retrying in 20s"; sleep 20; done
+          exit 1
 
   # Preuve que le profil gpu compile et package (jar onnxruntime_gpu ~399 Mo) — la CI
   # n'a pas de GPU NVIDIA : l'exécution CUDA n'est PAS validée ici, seulement le build.
@@ -35,7 +39,9 @@ jobs:
           java-version: 21
           cache: maven
       - name: Build profil gpu (compilation + packaging, sans exécution CUDA)
-        run: mvn -B -ntp -P gpu -DskipTests package
+        run: |
+          for i in 1 2 3; do mvn -B -ntp -P gpu -DskipTests package && exit 0; echo "mvn failed (attempt $i/3) — retrying in 20s"; sleep 20; done
+          exit 1
       - name: App-image gpu + smoke hash (le moteur hash n'instancie pas ORT, donc prouve que le jar GPU s'embarque et démarre)
         shell: bash
         run: |
@@ -69,7 +75,9 @@ jobs:
           java-version: 21
           cache: maven
       - name: Package (moteur hash pour le test, pas de modèle)
-        run: mvn -B -ntp -DskipTests package
+        run: |
+          for i in 1 2 3; do mvn -B -ntp -DskipTests package && exit 0; echo "mvn failed (attempt $i/3) — retrying in 20s"; sleep 20; done
+          exit 1
       - name: Installer nginx
         run: |
           sudo apt-get update -qq
@@ -148,7 +156,8 @@ jobs:
           # produirait un binaire étiqueté 0.3.0 contenant un jar 0.2.0-SNAPSHOT.
           mvn -B -ntp org.codehaus.mojo:versions-maven-plugin:2.17.1:set \
             -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false
-          mvn -B -ntp -DskipTests package
+          for i in 1 2 3; do mvn -B -ntp -DskipTests package && exit 0; echo "mvn failed (attempt $i/3) — retrying in 20s"; sleep 20; done
+          exit 1
       - name: jpackage app-image
         shell: bash
         run: |

@@ -64,13 +64,18 @@ DeepSeek 官方未提供 Embeddings API。中文技术栈中需要语义检索�
 | `jingembed.batching.queue-char-limit` | `JINGEMBED_BATCHING_QUEUE_CHAR_LIMIT` | `33554432` | 队列内存上限（字符数，约 64 MiB 排队文本；超出：503——实测最坏情况 4.4 GB，2026-12-07） |
 | `jingembed.batching.wait-ms` | `JINGEMBED_BATCHING_WAIT_MS` | `60000` | 队列最大等待（超出：503）；按实测最坏情况设定（64 条一批约 7 s） |
 | `jingembed.allow-remote` | `JINGEMBED_ALLOW_REMOTE` | `false` | 允许监听回环之外；必须同时设置 `jingembed.api-token`，否则启动被拒绝 |
-| `jingembed.api-token` | `JINGEMBED_API_TOKEN` | （无——`allow-remote=true` 时必填） | 共享令牌；此后 REST 与 MCP 接口都要求 `Authorization: Bearer <token>`（健康检查豁免；MCP SDK 支持自定义请求头） |
+| `jingembed.api-token` | `JINGEMBED_API_TOKEN` | （无——`allow-remote=true` 时必填） | 共享令牌；此后 REST 与 MCP 接口都要求 `Authorization: Bearer <token>`（健康/就绪探针与 `/q/health*` 豁免；`/q/metrics` 同样受令牌保护） |
+| `jingembed.health.queue-fraction` | `JINGEMBED_HEALTH_QUEUE_FRACTION` | `0.9` | 就绪阈值：队列 ≥ 容量的 90 % → `healthz`/`ready` 返回 503 `degraded` |
+| `jingembed.health.stall-seconds` | `JINGEMBED_HEALTH_STALL_SECONDS` | `30` | worker 停顿检测：队列非空但 30 秒无批次 → `degraded`（心跳） |
+| `jingembed.metrics.rss-refresh-seconds` | `JINGEMBED_METRICS_RSS_REFRESH_SECONDS` | `60` | 仅 Windows：后台 RSS 采样间隔（Linux 每次抓取读 `/proc`） |
 
 常用的 Quarkus 配置（映射规则相同）：`quarkus.http.host`/`QUARKUS_HTTP_HOST`
 （默认 `127.0.0.1`）、`quarkus.http.port`/`QUARKUS_HTTP_PORT`（默认 `8848`，
 第二实例用 `8849`）、`quarkus.http.cors.origins`/`QUARKUS_HTTP_CORS_ORIGINS`
 （封闭白名单，绝不使用 `*`）、`quarkus.mcp.server.http.root-path`/`QUARKUS_MCP_SERVER_HTTP_ROOT_PATH`
-（默认 `mcp`）。
+（默认 `mcp`——令牌过滤器跟随它）、`quarkus.micrometer.export.prometheus.path`/
+`QUARKUS_MICROMETER_EXPORT_PROMETHEUS_PATH`（默认 `/q/metrics`；令牌过滤器跟随它——
+切勿启用 `quarkus.management.enabled`，那会把抓取端点移出受过滤器保护的接口）。
 
 ### 示例
 

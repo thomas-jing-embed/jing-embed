@@ -69,13 +69,19 @@ variables override the packaged file. All settings are validated at startup
 | `jingembed.batching.queue-char-limit` | `JINGEMBED_BATCHING_QUEUE_CHAR_LIMIT` | `33554432` | Memory bound of the queue in characters (~64 MiB of queued text; beyond: 503 — worst case measured at 4.4 GB, 2026-12-07) |
 | `jingembed.batching.wait-ms` | `JINGEMBED_BATCHING_WAIT_MS` | `60000` | Max wait in queue (beyond: 503); sized on the measured worst case (~7 s per 64-text batch) |
 | `jingembed.allow-remote` | `JINGEMBED_ALLOW_REMOTE` | `false` | Allow listening beyond loopback; requires `jingembed.api-token`, otherwise startup refuses |
-| `jingembed.api-token` | `JINGEMBED_API_TOKEN` | (none — required if `allow-remote=true`) | Shared token; REST **and MCP** then require `Authorization: Bearer <token>` (health exempt; MCP SDKs support custom headers) |
+| `jingembed.api-token` | `JINGEMBED_API_TOKEN` | (none — required if `allow-remote=true`) | Shared token; REST **and MCP** then require `Authorization: Bearer <token>` (health/ready probes and `/q/health*` exempt; `/q/metrics` is token-protected too) |
+| `jingembed.health.queue-fraction` | `JINGEMBED_HEALTH_QUEUE_FRACTION` | `0.9` | Readiness threshold: queue ≥ 90 % of capacity → `healthz`/`ready` answer 503 `degraded` |
+| `jingembed.health.stall-seconds` | `JINGEMBED_HEALTH_STALL_SECONDS` | `30` | Worker stall detector: no batch for 30 s with a non-empty queue → `degraded` (heartbeat) |
+| `jingembed.metrics.rss-refresh-seconds` | `JINGEMBED_METRICS_RSS_REFRESH_SECONDS` | `60` | Windows only: background RSS sampler interval (Linux reads `/proc` per scrape) |
 
 Useful Quarkus settings (same mapping): `quarkus.http.host`/`QUARKUS_HTTP_HOST`
 (default `127.0.0.1`), `quarkus.http.port`/`QUARKUS_HTTP_PORT` (default `8848`,
 use `8849` for a second instance), `quarkus.http.cors.origins`/`QUARKUS_HTTP_CORS_ORIGINS`
 (closed allow-list, never `*`), `quarkus.mcp.server.http.root-path`/`QUARKUS_MCP_SERVER_HTTP_ROOT_PATH`
-(default `mcp`).
+(default `mcp` — the token filter follows it), `quarkus.micrometer.export.prometheus.path`/
+`QUARKUS_MICROMETER_EXPORT_PROMETHEUS_PATH` (default `/q/metrics`; the token filter follows
+it — do NOT enable `quarkus.management.enabled`, it would move the scrape off the filtered
+interface).
 
 ### Examples
 

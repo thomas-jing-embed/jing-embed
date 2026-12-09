@@ -34,6 +34,22 @@ public class ModelConfigTest {
     }
 
     @Test
+    void revisionValidation() {
+        // 40 hexadécimaux (SHA épinglé) ou vide (main/master, dev local uniquement).
+        assertEquals("2b34e84df040034d4b9eabb62383a87c18955822",
+                ModelConfig.requireSafeRevision("2b34e84df040034d4b9eabb62383a87c18955822"));
+        assertEquals("", ModelConfig.requireSafeRevision(""));
+        assertEquals("", ModelConfig.requireSafeRevision(null));
+        // Injection / path traversal / fragments / formes courtes : refus (P2 rescan 2026-12-08).
+        assertThrows(IllegalStateException.class, () -> ModelConfig.requireSafeRevision("../../evil"));
+        assertThrows(IllegalStateException.class, () -> ModelConfig.requireSafeRevision("master&evil=1"));
+        assertThrows(IllegalStateException.class, () -> ModelConfig.requireSafeRevision("abc?q=1"));
+        assertThrows(IllegalStateException.class, () -> ModelConfig.requireSafeRevision("abc#frag"));
+        assertThrows(IllegalStateException.class, () -> ModelConfig.requireSafeRevision("short"));
+        assertThrows(IllegalStateException.class, () -> ModelConfig.requireSafeRevision("Z".repeat(40)));
+    }
+
+    @Test
     void baseUrlValidation() {
         ModelConfig.requireValidBaseUrl("https://huggingface.co");
         ModelConfig.requireValidBaseUrl("https://cdn-lfs.huggingface.co");

@@ -31,11 +31,16 @@ public class StartupChecks {
     Optional<String> apiToken;
 
     void onStart(@Observes StartupEvent event) {
-        if (isLoopback(httpHost)) {
+        check(httpHost, allowRemote, apiToken);
+    }
+
+    /** Logique pure (testable sans CDI) : refuse l'exposition nue, exige le jeton hors loopback. */
+    static void check(String host, boolean allowRemote, Optional<String> apiToken) {
+        if (isLoopback(host)) {
             return;
         }
         if (!allowRemote) {
-            throw new IllegalStateException("quarkus.http.host=" + httpHost
+            throw new IllegalStateException("quarkus.http.host=" + host
                     + " would expose the server on the network WITHOUT authentication. "
                     + "Stay on 127.0.0.1, or set jingembed.allow-remote=true ONLY "
                     + "if an authenticated proxy protects the service.");

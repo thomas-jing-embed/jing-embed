@@ -51,7 +51,7 @@ en une commande — zéro Python, zéro Docker, MCP + OpenAI-compatible, modèle
    (placeholder hash) est déjà en place
 2. Téléchargement du modèle à la demande (miroir ModelScope par défaut, HF en secours)
 3. Tests : `/v1/embeddings`, `/mcp` (embed, similarity), benchmark CPU léger
-4. README_ZH en tête de repo, LICENSE Apache-2.0, release fat-jar + jpackage
+4. README_ZH en tête de repo, LICENSE AGPL-3.0-only, release fat-jar + jpackage
 
 ## Lancement Chine (à la v0.2.0 stable, pas avant)
 

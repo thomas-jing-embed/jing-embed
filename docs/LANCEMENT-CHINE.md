@@ -7,9 +7,10 @@ ci-dessous. Ne pas publier avant la v0.2 stable.*
 
 ## 0. Avant de publier
 
-- [ ] Repo public GitHub : `jing-embed` (nom vérifié libre le 2026-11-23 sur GitHub/pypi/crates)
-      — AUCUN remote configuré au 2026-12-07 : créer le repo, pousser master, re-taguer
-- [ ] `LICENSE` Apache-2.0 (posée), README_ZH en tête de repo
+- [x] Repo public GitHub : `jing-embed` créé le 2026-12-08 ; `main` poussée le 2026-12-09
+      (21 h 14, 12 commits) — reste : re-taguer `v0.2.0` après le commit licence + release
+- [x] `LICENSE` AGPL-3.0-only + `THIRD-PARTY-NOTICES.md` + `CONTRIBUTING.md` (2026-12-09),
+      README_ZH en tête de repo
 - [ ] Release v0.2.0 : jar + app-image jpackage (217 Mo) + sommes de contrôle SHA-256
 - [ ] Config Chine documentée en tête de README_ZH (miroir ModelScope, BAAI/bge-m3 fp32)
 - [ ] Variante nginx « exposition » (TLS + auth_basic + real_ip) livrée et testée en CI

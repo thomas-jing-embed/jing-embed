@@ -1,5 +1,7 @@
 # Jing-Embed（鲸维）
 
+[![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
+
 面向 DeepSeek / 中国技术栈的本地 Embedding 服务器，单个二进制，数据不出本机。
 
 > **状态：MVP 开发中。** ONNX bge-m3 引擎（默认 int8，约 570 MB，首次启动时一次性下载）
@@ -379,8 +381,9 @@ Jing-Embed 是单个安装包（约 217 MB，模型另计），不需要守护�
 Modelfile，原生支持 MCP，更适合嵌入现有工具链或轻量内网。
 
 **免费吗？**
-完全免费开源（Apache-2.0），无商业授权限制、无隐性收费，可用于个人学习或
-企业内部部署。
+免费且开源（GNU AGPL v3.0）：个人与公司均可免费使用、修改，也可基于它提供
+付费服务。唯一条件：若修改后公开对外提供服务（SaaS），必须公开你的修改。
+需要保密修改？可获取商业许可——见[许可证](#许可证)。
 
 **我的数据上传到哪里？**
 不上传任何外部服务器。分词、推理、向量计算全部在本机完成。除首次启动需下载
@@ -406,4 +409,26 @@ jar 的 DT_NEEDED 验证（2026-12-06）。然后以 `jingembed.execution-provid
 
 ## 许可证
 
-Apache-2.0
+**GNU AGPL v3.0**（AGPL-3.0-only）— 见 [LICENSE](LICENSE)。
+
+简单说：所有人免费——可自由使用、修改、商用（个人或公司均可，包括基于它提供
+付费服务）。唯一的条件：如果你把**修改过**的 Jing-Embed 作为网络服务（公开
+SaaS）运营，必须以同一许可证公开你的修改。原样运行、或在公司内部使用，没有
+任何额外义务。
+
+需要把修改保持私有的公司，可联系我们获取商业许可（双许可模式）。
+
+### 贡献
+
+提交贡献即表示你同意该贡献按 AGPL-3.0-only 许可，并使用 `git commit -s` 签署
+提交（开发者原创证明 DCO）。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+### 商标
+
+「Jing-Embed」「鲸维」不属于代码许可证范围；未经许可，不得将其用于你自己的
+产品或服务的命名与销售。
+
+### 第三方组件
+
+Quarkus、Netty、DJL tokenizers（Apache-2.0）；ONNX Runtime 与 bge-m3 权重
+（MIT）— 详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。

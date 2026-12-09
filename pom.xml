@@ -11,6 +11,21 @@
 
   <name>Jing-Embed</name>
   <description>Serveur d'embeddings local, un seul binaire, pour la stack DeepSeek/Chine. 鲸维</description>
+  <url>https://github.com/thomas-jing-embed/jing-embed</url>
+
+  <licenses>
+    <license>
+      <name>GNU Affero General Public License v3.0 only</name>
+      <url>https://www.gnu.org/licenses/agpl-3.0.html</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <scm>
+    <connection>scm:git:https://github.com/thomas-jing-embed/jing-embed.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/thomas-jing-embed/jing-embed.git</developerConnection>
+    <url>https://github.com/thomas-jing-embed/jing-embed</url>
+  </scm>
 
   <properties>
     <maven.compiler.release>21</maven.compiler.release>

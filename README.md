@@ -1,5 +1,7 @@
 # Jing-Embed (鲸维)
 
+[![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
+
 A **local** embedding server, one binary, for the DeepSeek / Chinese stack.
 
 > **Status: MVP.** ONNX bge-m3 engine (int8 by default, ~570 MB, downloaded once on first
@@ -419,8 +421,11 @@ single install package (~217 MB, model extra), needs no daemon, no Modelfile, an
 natively speaks MCP — better suited to embedding into an existing toolchain or a
 light intranet setup.
 
-**Is it free?** Yes — fully free and open source (Apache-2.0), no commercial
-restrictions, no hidden costs; fine for personal learning or internal company use.
+**Is it free?** Yes — free and open source under the GNU AGPL v3.0: free for
+personal use and for companies, including selling services on top of it. The one
+condition: if you modify Jing-Embed and offer it publicly as a service (SaaS),
+you must publish your changes. Need to keep them private? A commercial license
+is available — see [License](#license).
 
 **Where does my text go?** Nowhere. Tokenization, inference and vector computation
 all happen in your machine's memory. Apart from the one-time download of public
@@ -446,4 +451,29 @@ and quality (evaluation bench) alike.
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+**GNU AGPL v3.0** (AGPL-3.0-only) — [LICENSE](LICENSE).
+
+In plain words: free for everyone — use it, modify it, sell services on top of
+it, for personal projects or companies. The one condition: if you run a
+**modified** Jing-Embed as a network service (a public SaaS), you must publish
+your changes under the same license. Running it unmodified, or using it inside
+your own company, requires nothing extra.
+
+For companies that want to keep their modifications private, a commercial
+license is available on request (dual licensing).
+
+### Contributions
+
+By submitting a contribution you agree to license it under AGPL-3.0-only, and
+you sign off your commits with `git commit -s` (Developer Certificate of Origin).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Trademark
+
+"Jing-Embed" and "鲸维" are not part of the code license. You may not use them
+to brand or sell your own products or services without permission.
+
+### Third-party components
+
+Quarkus, Netty, DJL tokenizers (Apache-2.0); ONNX Runtime and bge-m3 weights
+(MIT) — see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

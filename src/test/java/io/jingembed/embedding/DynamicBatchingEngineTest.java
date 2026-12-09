@@ -166,6 +166,69 @@ class DynamicBatchingEngineTest {
         }
     }
 
+    /** Moteur lent : ~1,2 s par lot, pour charger l'EMA du temps de service (calibrage Retry-After). */
+    static final class SlowEngine implements EmbeddingEngine {
+        final HashEmbeddingEngine inner = new HashEmbeddingEngine(8);
+
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            try {
+                Thread.sleep(1200);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException(e);
+            }
+            return inner.embedBatch(texts);
+        }
+
+        @Override
+        public String name() {
+            return "slow";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
+    @Test
+    void retryAfterDynamiqueEstimeLaVidange() throws Exception {
+        // E503 : un 7 s fixe faisait retenter en pleine vidange (mesuré 2026-12-09 :
+        // 277 rejets à 20 req/s → 90/277 retentées OK seulement). La formule estime la
+        // vidange : (file + en vol) ÷ maxBatch × temps de service récent, bornée [7, 60].
+        DynamicBatchingEngine engine = new DynamicBatchingEngine(new SlowEngine(), 1, 5, 16, 30_000, 1_000_000);
+        try {
+            // Premier lot : charge l'EMA du temps de service (~1,2 s → EMA ≈ 1,04 s).
+            engine.embedBatch(List.of("a"));
+            java.util.ArrayList<CompletableFuture<Object>> futures = new java.util.ArrayList<>();
+            java.util.concurrent.atomic.AtomicReference<InferenceBusyException> captured =
+                    new java.util.concurrent.atomic.AtomicReference<>();
+            for (int i = 0; i < 20; i++) {
+                final String t = "x" + i;
+                futures.add(CompletableFuture.supplyAsync(() -> {
+                    try {
+                        engine.embedBatch(List.of(t));
+                    } catch (InferenceBusyException e) {
+                        captured.compareAndSet(null, e);
+                    }
+                    return null;
+                }));
+            }
+            for (CompletableFuture<Object> f : futures) {
+                f.get(60, TimeUnit.SECONDS);
+            }
+            InferenceBusyException busy = captured.get();
+            assertNotNull(busy, "au moins un rejet attendu (20 soumissions, file 16)");
+            assertEquals(InferenceBusyException.Reason.QUEUE_FULL, busy.reason());
+            // 16 textes × ~1,04 s/batch ≈ 17 s → nettement au-dessus du plancher 7.
+            assertTrue(busy.retryAfterSeconds() > 7 && busy.retryAfterSeconds() <= 60,
+                    "retryAfter dynamique attendu, reçu : " + busy.retryAfterSeconds());
+        } finally {
+            engine.close();
+        }
+    }
+
     @Test
     void engineErrorsPropagateToWholeBatch() throws Exception {
         RecordingEngine rec = new RecordingEngine();

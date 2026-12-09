@@ -55,6 +55,10 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
     private volatile long lastBatchEndNanos;
     private volatile boolean workerAlive;
     private final BatchingMetrics metrics;
+    // Retry-After DYNAMIQUE (E503, 2026-12-09) : estimation du temps de vidange de la file.
+    private final java.util.concurrent.atomic.AtomicInteger queuedTexts = new java.util.concurrent.atomic.AtomicInteger();
+    private volatile int inflightTexts;
+    private volatile double recentBatchSeconds = 1.0;
 
     /** Une requête en attente : ses textes + l'instant d'encodage (jauge d'attente) + la future à compléter. */
     private record Pending(List<String> texts, long enqueuedNanos, CompletableFuture<EmbeddingBatch> future) {
@@ -117,13 +121,16 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         if (queuedChars.get() > queueCharLimit) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("char-limit");
-            throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL, 7, "server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
+                    dynamicRetryAfter(), "server busy, retry shortly");
         }
         if (!queue.offer(new Pending(texts, enqueuedNanos, future))) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("queue-full");
-            throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL, 7, "server busy, retry shortly");
+            throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
+                    dynamicRetryAfter(), "server busy, retry shortly");
         }
+        queuedTexts.addAndGet(texts.size());
         try {
             return future.get(waitNanos, TimeUnit.NANOSECONDS);
         } catch (TimeoutException e) {
@@ -173,7 +180,9 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
                 // 1) Vider la file : tout le travail en attente rejoint le lot (borné à maxBatch textes).
                 Pending p;
                 while (running && texts < maxBatch && (p = queue.poll()) != null) {
+                    queuedTexts.addAndGet(-p.texts.size());
                     if (!batch.isEmpty() && texts + p.texts.size() > maxBatch) {
+                        queuedTexts.addAndGet(p.texts.size()); // restera en spillover : toujours en attente
                         spillover.add(p); // trop gros pour ce lot : au tour suivant (FIFO conservé)
                         break;
                     }
@@ -188,6 +197,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
                     } catch (InterruptedException e) {
                         break;
                     }
+                    queuedTexts.addAndGet(-p.texts.size());
                     if (!p.future.isCancelled()) {
                         metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
                         batch.add(p);
@@ -212,8 +222,10 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
                     if (p == null) {
                         break;
                     }
+                    queuedTexts.addAndGet(-p.texts.size());
                     metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
                     if (texts + p.texts.size() > maxBatch) {
+                        queuedTexts.addAndGet(p.texts.size()); // spillover : toujours en attente
                         spillover.add(p); // trop gros : on laisse la place aux requêtes plus petites
                         continue;
                     }
@@ -262,12 +274,14 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         if (active.isEmpty()) {
             return;
         }
+        inflightTexts = allTexts.size();
         metrics.batchInFlight(allTexts.size());
         long inferenceStart = System.nanoTime();
         EmbeddingBatch result;
         try {
             result = delegate.embedBatch(allTexts);
         } catch (Throwable t) {
+            inflightTexts = 0;
             metrics.overloaded("worker-error");
             metrics.batch(allTexts.size(), 0, System.nanoTime() - inferenceStart, false);
             lastBatchEndNanos = System.nanoTime();
@@ -277,6 +291,10 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
             }
             return;
         }
+        // EMA du temps de service d'un lot (α=0,2) : calibre le Retry-After dynamique
+        // sous charge réelle (un lot de 64 textes ≈ 7-9 s en saturation, mesuré 2026-12-07).
+        recentBatchSeconds = 0.8 * recentBatchSeconds + 0.2 * ((System.nanoTime() - inferenceStart) / 1_000_000_000d);
+        inflightTexts = 0;
         int tokens = 0;
         for (int c : result.tokenCounts()) {
             tokens += c;
@@ -302,6 +320,19 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
     @Override
     public int queueDepth() {
         return queue.size();
+    }
+
+    /**
+     * Retry-After DYNAMIQUE (E503, 2026-12-09) : un 7 s fixe faisait retenter le client
+     * docile en pleine vidange (mesuré : 277 rejets à 20 req/s → 90/277 retentées OK).
+     * Estimation de la vidange : (textes en file + en vol) ÷ maxBatch × temps de service
+     * récent du lot, bornée [7, 60] s — le drain de référence mesuré vaut 31-34 s à 12 req/s.
+     */
+    private int dynamicRetryAfter() {
+        int work = Math.max(0, queuedTexts.get()) + Math.max(0, inflightTexts);
+        double batches = Math.ceil(work / (double) maxBatch);
+        long seconds = Math.round(batches * Math.max(1.0, recentBatchSeconds));
+        return (int) Math.max(7, Math.min(60, seconds));
     }
 
     @Override

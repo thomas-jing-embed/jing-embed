@@ -2,6 +2,8 @@ target/
 __pycache__/
 .m2repo/
 .mvn-home/
+# Config maven locale du poste (pointe le repo local sur .m2repo — la CI n'en a pas besoin)
+.mvn/maven.config
 .models/
 .idea/
 # Le .docx est généré par docs/guide/build_guide.py
@@ -21,6 +23,8 @@ docs/audit-nuit-*/
 # Donnees brutes et outils des passes d'agents (rapports .md suivis, data/tools non)
 docs/passe-jour-2026-12-08/data/
 docs/passe-jour-2026-12-08/tools/
+docs/passe-perfection-2026-12-08/data/
+docs/passe-excellence-2026-12-10/data/
 .bench-lock
 
 # Documents personnels d'accompagnement (jamais publies)

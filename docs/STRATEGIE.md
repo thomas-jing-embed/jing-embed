@@ -28,9 +28,17 @@
   0 authentification : il nous reste MCP natif + REST authentifié + preuve mesurée + Chine ;
   **mcpproxy-go** : le hybrid n'est PAS livré (demande #31 fermée Not planned le 2026-11-24),
   porte d'entrée = upstream MCP (zéro code chez eux) + backend jingembed optionnel.
+- **Vespa** (plateforme de recherche ex-Yahoo, ajoutée à la veille 2026-12-10) : stocke et
+  classe les trois sorties de bge-m3 — notebook officiel « Mother of all embedding models »,
+  fusion `0,4·dense + 0,2·lexicale + 0,4·max_sim` + BM25 (somme pondérée, PAS du RRF) — mais
+  encode en **Python** (FlagEmbedding) dans son exemple canonique ; Docker + cluster JVM,
+  4-6 Go min ; en prod Perplexity/Spotify/Yahoo (100k QPS — revendiqués par vespa.ai) ;
+  MCP = observabilité Cloud, pas embeddings ; aucune offre Chine.
 - Conséquence : personne ne livre aujourd'hui « un seul exécutable sans Python qui sert les
   TROIS sorties de bge-m3 ET parle MCP nativement ». C'est notre delta vérifié — mais il est
-  copiable en quelques semaines.
+  copiable en quelques semaines. Vespa livre l'hybride M3 en plateforme lourde : le delta
+  tient à condition de rester sur « un seul binaire zéro Python + MCP », jamais « premier à
+  auto-héberger l'hybride M3 ».
 
 ## 2. Ce qui change : vitesse et concentration (les 5 déplacements)
 
@@ -57,7 +65,8 @@
    le plan B consigné.
 5. **La veille concurrentielle devient une discipline datée.** À chaque discussion
    stratégique : vérifier les release notes de TEI (sparse ?), Ollama (sparse ? MCP ?),
-   Xinference (MCP ?). Toute affirmation publique porte sa date de vérification, sinon
+   Xinference (MCP ?), Vespa (embedder ONNX natif pour les 3 sorties, sans Python ?). Toute
+   affirmation publique porte sa date de vérification, sinon
    « à vérifier ». Cadence : au minimum à chaque release candidate.
 
 ## 3. Les atouts non copiables (les douves lentes)
@@ -89,6 +98,8 @@
   « Chine + hybride clé en main » → accélérer le pivot brique mcpproxy-go.
 - TEI annonce le sparse dans un service → pareil, mais notre avance « un fichier + MCP »
   tient encore.
+- Vespa livre un embedder ONNX natif servant les 3 sorties M3 sans Python → il devient un
+  rival direct de la brique hybride (veille à chaque release ; ajouté 2026-12-10).
 - Les API gratuites changent de conditions (quota, prix) → l'argument local regagne du poids.
   **ALLUMÉ le 2026-12-07** : SiliconFlow = rate limits + 实名认证, Gitee AI = ¥0,07/M tokens
   en gros lots — corriger le pitch (« privé/sans quota » redevient central, daté).

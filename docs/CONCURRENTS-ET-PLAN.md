@@ -7,7 +7,7 @@ Tous les chiffres sont datés et mesurés : primauté au réel, rien sans mesure
 
 ---
 
-## 1. Le tableau des concurrents (état vérifié au 2026-12-09)
+## 1. Le tableau des concurrents (état vérifié au 2026-12-09, complété Vespa le 2026-12-10)
 
 | Concurrent | Ce que c'est | Leur force | Où on les bat (vérifié) |
 |---|---|---|---|
@@ -18,11 +18,15 @@ Tous les chiffres sont datés et mesurés : primauté au réel, rien sans mesure
 | **fastembed** (Qdrant) | bibliothèque Python | simple | ce n'est **pas un serveur** ; mesuré plus lent (383-901 ms) |
 | **SiliconFlow / Gitee AI** | API cloud bge-m3 | gratuites / très bon marché | les données partent ; quotas + 实名认证 durcis (vérifié 2026-12-07 : rate limits, ¥0,07/M tokens en gros lots) → ils érodent l'argument « local », mais durcissent le nôtre |
 | **local-embed** | notre jumeau Python, 0 étoile | — | install douloureuse, pas de distribution |
+| **Vespa** (recherche/ranking, ex-Yahoo) | couche stockage + classement, pas un moteur d'inférence | scalabilité en prod revendiquée (Perplexity/Spotify/Yahoo, 100k QPS — source vespa.ai) | hybride M3 **oui, en plateforme lourde** : Docker + cluster JVM, 4-6 Go min ; son exemple officiel encode en **Python** ; fusion = somme pondérée (pas RRF) ; MCP = observabilité Cloud ; pas Chine-first (ajouté 2026-12-10) |
 
 **Nos deltas vérifiés (pourquoi on existe) :** un seul binaire sans Python/Docker ; **MCP natif**
 (absent partout ailleurs) ; les **trois sorties bge-m3** dans le moteur (le dense est servi
 aujourd'hui, sparse/ColBERT en v0.3) ; **Chine-first** (ModelScope, Gitee/GitCode, README_ZH) ;
 mesuré **n°1 des serveurs testés** sur notre machine ; sécurité fail-closed + SHA-256 épinglés.
+Depuis l'enquête Vespa (2026-12-10), la carte a deux couches : **rivaux** = les moteurs
+d'inférence (TEI, Ollama, fastembed, Xinference, CrispEmbed) ; **complémentaires** = le
+stockage/ranking (Vespa, Qdrant, Milvus, Weaviate), que nous pouvons alimenter.
 
 ## 2. Où Ollama nous bat (et où il ne nous bat pas)
 
@@ -97,9 +101,54 @@ juridique, code) gagne au hybride.
 mesurés). En **hybride dense+sparse+ColBERT sans Python**, **non** : Ollama est dense-only, TEI
 dense-only pour bge-m3. C'est notre delta — étroit, mais réel. La fenêtre se fermera : d'où le plan.
 
-## 6. Le plan en 7 étapes (pour égaler puis battre — sur NOTRE terrain)
+**Et Vespa ?** Honnêteté d'abord : Vespa (la plateforme de recherche ex-Yahoo) fait déjà
+l'hybride M3 — c'est son exemple officiel (stockage des 3 sorties + classement
+`0,4·dense + 0,2·lexicale + 0,4·max_sim` + BM25). Ce qui nous distingue reste **la forme** :
+chez eux c'est une plateforme lourde (Docker, cluster JVM, 4-6 Go de RAM minimum) et leur
+exemple encode les textes en **Python** (FlagEmbedding). Notre delta « un seul binaire, zéro
+Python » tient donc — mais « premier à auto-héberger l'hybride M3 » serait FAUX, Vespa le
+fait depuis 2024. Et leur fusion officielle est une somme pondérée, pas du RRF : notre
+recette hybride RRF clé en main reste à démontrer.
 
-1. **Mesurer TEI** — boucher le trou de la preuve (quelques jours, pas des mois).
+## 6. Vespa : le poids lourd qui nous avait échappé (enquête du 2026-12-10)
+
+Comment il a pu nous échapper : notre prospection cherchait les **moteurs d'inférence**
+(les alternatives à `POST /v1/embeddings`). Vespa est une **plateforme de recherche** — il
+n'apparaît que si l'on cherche « bge-m3 hybride colbert », c'est-à-dire notre territoire
+v0.3/v0.4. Zéro occurrence de « Vespa » dans nos docs avant cette enquête (vérifié par grep).
+
+Ce qu'il est (faits vérifiés 2026-12-10) :
+
+- Né chez Yahoo (2013), société à Trondheim ; en production chez **Perplexity, Spotify,
+  Yahoo** et 100 000 req/s — chiffres **revendiqués par vespa.ai**, non vérifiés
+  indépendamment ; AWS ISV Accelerate (09/2025) puis AWS AI Competency (30/09/2026),
+  partenariat Voyage AI (MongoDB, 08/2026) : acteur vivant et en croissance.
+- Son notebook officiel « BGE-M3 — The Mother of all embedding models » stocke les trois
+  représentations (dense, lexicale, ColBERT) et les classe avec `0,4·dense + 0,2·lexicale +
+  0,4·max_sim` + BM25. Revendication : « seul moteur de service scalable à gérer les 3
+  représentations M3 » — vraie chez eux.
+- Mais dans cet exemple, **l'inférence se fait en Python** (FlagEmbedding, côté client) :
+  Vespa stocke et classe, il n'infère pas. Déploiement : Docker, 4-6 Go de RAM minimum
+  dédiés, cluster JVM multi-processus. Son serveur MCP public sert l'**observabilité** de
+  Vespa Cloud, pas les embeddings.
+- **Aucune offre ni communauté chinoise** — le créneau Chine d'abord est intact.
+
+Ce que ça change pour nous :
+
+- Le delta « un seul binaire, zéro Python, MCP natif, REST authentifié » **survit tel quel** —
+  à condition de ne jamais le reformuler en « premier à auto-héberger l'hybride M3 » (faux).
+- Carte en deux couches : **rivaux** = moteurs d'inférence (TEI, Ollama, fastembed,
+  Xinference, CrispEmbed) ; **complémentaires** = stockage/ranking (Vespa, Qdrant, Milvus,
+  Weaviate) — nous pouvons les alimenter.
+- **Opportunité d'écosystème** : leur exemple officiel encode en Python ; remplacer cette
+  étape par Jing-Embed (un seul binaire) est un hook crédible, dans l'esprit de l'étape 4
+  du plan. Bonus : Vespa est en Java — ses docs nous seront lisibles.
+
+## 7. Le plan en 7 étapes (pour égaler puis battre — sur NOTRE terrain)
+
+1. **Mesurer TEI (+ documenter Vespa)** — boucher le trou de la preuve (TEI : quelques
+   jours, pas des mois ; Vespa : comparaison documentée — son déploiement Docker tombe sous
+   le même blocage que TEI pour un bench local).
 2. **Livrer v0.3** — sparse + ColBERT + hybride RRF : le delta que personne n'a en un binaire.
 3. **Lancement Chine 2026-12-14** — premiers vrais utilisateurs, premiers retours (le signal,
    pas les stars).
@@ -114,7 +163,7 @@ dense-only pour bge-m3. C'est notre delta — étroit, mais réel. La fenêtre s
 Chaque étape a un risque identifié (consigné dans POSITIONNEMENT.md : la douve est fine, un
 concurrent peut copier MCP + sparse en quelques semaines — le beachhead Chine doit se prendre vite).
 
-## 7. Le verdict franc (l'ambition canalisée)
+## 8. Le verdict franc (l'ambition canalisée)
 
 Vouloir « battre Ollama » tout court, c'est viser l'Everest de la généralité avec les jambes
 d'un alpiniste solo : irréaliste aujourd'hui. **Vouloir être le meilleur serveur d'embeddings
@@ -125,5 +174,6 @@ du 2026-11-30. Le monde viendra après, sur signaux réels.
 
 ---
 
-*Fichier créé le 2026-12-10 (~00h45) pendant la séance licence. À committer avec la prochaine
-fournée de docs, et à relire en regard de STRATEGIE.md à chaque discussion stratégie.*
+*Fichier créé le 2026-12-10 (~00h45) pendant la séance licence ; enquête Vespa ajoutée le
+2026-12-10 (~03h00) et committée avec POSITIONNEMENT.md et STRATEGIE.md. À relire en regard
+de STRATEGIE.md à chaque discussion stratégie.*

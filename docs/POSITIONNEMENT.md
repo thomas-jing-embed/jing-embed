@@ -1,7 +1,7 @@
 # Jing-Embed (鲸维) — positionnement
 
 *Validé par rapport terrain du 2026-11-23 (recherche écosystème chinois, mandarin + anglais).*
-*Compléments concurrents vérifiés le 2026-11-30 (recherche web multi-sources : TEI / Ollama / Xinference — voir section Concurrents).*
+*Compléments concurrents vérifiés le 2026-11-30 (recherche web multi-sources : TEI / Ollama / Xinference — voir section Concurrents) ; Vespa ajouté le 2026-12-10.*
 *Stratégie révisée 2026-11-30 : voir docs/STRATEGIE.md — lu systématiquement à chaque discussion produit/stratégie.*
 
 ## Le pitch (une phrase)
@@ -26,8 +26,9 @@ en une commande — zéro Python, zéro Docker, MCP + OpenAI-compatible, modèle
 | TEI (Rust) | mono-binaire de référence ; sert bge-m3 en **dense seulement** — sparse/ColBERT passent par vLLM ou FlagEmbedding (Python) ; 100 % occidental, pas de MCP (vérifié 2026-11-30) |
 | Xinference | le standard local chinois, lourd (PyTorch) ; pas de serveur MCP natif officiel constaté — l'accès MCP passe par des tiers (vérifié 2026-11-30) |
 | local-embed | jumeau Python 0★, même pitch, install douloureuse — on le bat sur la distribution et l'UX |
+| Vespa | plateforme de recherche/ranking (ex-Yahoo) : stocke et classe les 3 sorties M3 (fusion officielle `0,4·dense + 0,2·lexicale + 0,4·max_sim` + BM25) mais encode en **Python** dans son exemple officiel ; Docker + JVM (4-6 Go min) ; MCP = observabilité Cloud ; aucune offre Chine (ajouté 2026-12-10) |
 
-**Notre delta vérifié (2026-12-08)** : personne ne livre aujourd'hui un seul exécutable sans Python qui sert les **trois sorties** de bge-m3 **et** parle MCP nativement **et** s'authentifie. CrispEmbed (v0.17.21) copie les 3 sorties mais sans MCP ni authentification ; TEI/Ollama/Xinference = dense seul ou MCP absent ; les API cloud = dense seul et les données partent. Honnêteté : Jing-Embed v0.2.0 ne sert QUE le dense en API — sparse/ColBERT/hybride = roadmap.
+**Notre delta vérifié (2026-12-08)** : personne ne livre aujourd'hui un seul exécutable sans Python qui sert les **trois sorties** de bge-m3 **et** parle MCP nativement **et** s'authentifie. CrispEmbed (v0.17.21) copie les 3 sorties mais sans MCP ni authentification ; TEI/Ollama/Xinference = dense seul ou MCP absent ; les API cloud = dense seul et les données partent. Honnêteté : Jing-Embed v0.2.0 ne sert QUE le dense en API — sparse/ColBERT/hybride = roadmap. Vespa (ajouté 2026-12-10) livre bien l'hybride M3 — en plateforme lourde (Docker + JVM, inférence en Python) : le delta reste donc « un seul binaire + MCP + auth » ; ne jamais reformuler en « premier à auto-héberger l'hybride M3 » (faux — Vespa le fait depuis 2024).
 
 ## Stack & livraison
 

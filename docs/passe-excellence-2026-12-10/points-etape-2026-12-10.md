@@ -140,3 +140,61 @@ logs horodatés de la campagne — aucune information n'a été perdue, tout est
 4. **Priorité du jour (11/12)** : finir la campagne TEI (en cours) → introspection sparse →
    build + tests v0.3 (AVANT/APRÈS) → commit de MES fichiers uniquement → tableau comparatif
    publié. Le 14/12 reste la priorité absolue au-dessus de tout.
+
+---
+
+# Point d'étape CP4 — 2026-12-11, 21h15 (fin de journée)
+
+## Fait aujourd'hui (tout daté, tout poussé)
+
+1. **Marche 1 CLOSE et PUBLIÉE** (commits `70d1f9f` + rapport + JSON de preuve sur origin) :
+   campagne TEI v6 complète (09h06-09h33) + rattrapage S1/S3 (11h33-11h52, rejet auto des
+   runs driftés > 50 ms — tous les runs publiés ≤ 31,7 ms). **TEI 1.10.1 mesuré** :
+   S1 186-202 ms p50 (Jing 174-179 ms — écart honnête ~7 %) ; S2 2,9-3,4 s / 4,1-4,9 t/s
+   (Jing 1,85-1,92 s / 7,4-7,9 t/s, ×1,7) ; S3 pire passe 6,8 s (Jing 1,17 s, ×5-6).
+   **Précision : TEI fp32 = ancre torch CLS à cos 0,999999999998** (60 textes). Verdict :
+   **Jing n°1 des 5 moteurs mesurés sur les 3 scénarios** ; TEI n°2 devant Ollama en S1/S2.
+   Réserves publiées (jours différents, WSL2, fp32 vs int8, batch ORT ≤ 8, RSS ~9,8 GiB).
+   5 bugs de campagne diagnostiqués et parés (tous documentés dans tei-analyse-agent.md §5).
+2. **v0.3 implémentée et poussée** (`1ad1d26` + fix `a8bfa21`) : `encoding_format`
+   float|sparse|multivector ; **introspection réelle 2026-12-11** : sparse = [batch, seq, 1]
+   (un poids par token → agrégation ReLU par token_id, spéciaux exclus, plafond 2048, tri
+   croissant) ; colbert = [batch, seq, 1024] (tokens réels, L2/token, lot ≤ 16) ; batching
+   groupé par tête (jamais de lot mixte) ; MCP `embed_sparse` / `similarity_sparse` /
+   `rerank` (≤ 20 docs) ; `scripts/hybrid.mjs` RRF k=60 + MaxSim (selftest OK).
+   **98/98 tests verts** (85 + 13). **Smoke réel sur le modèle int8 : 3 têtes 200**
+   (dense 1024 dims ; sparse 14 entrées croissantes index ≥ 5 ; multivector 16 × 1024).
+   Bug trouvé par le smoke (délégation multi-têtes manquante sur le bean) → corrigé, testé, poussé.
+3. **Coordination inter-sessions** : l'autre session a livré la passe-lancement complète
+   (gates G1-G6 GO sous conditions, checklist Thomas samedi 12/12, pitch honnête, dossier
+   int8 ModelScope). Le README EN m'attendait pour M1 — fait (tableau TEI intégré) ; le ZH
+   et les textes du jour J restent à l'autre session.
+4. **Fausse alerte P0 évitée** (20h03) : le SHA du modèle int8 semblait faux — en réalité
+   c'était une coquille dans MON script d'introspection (139 vs 149) ; le pin du projet est
+   exact (confirmé par l'oid LFS officiel HF). Leçon : vérifier deux fois avant de crier au P0.
+
+## Reste à faire (ordre, le 14/12 prime sur tout)
+
+1. **12/12** : marche 4 — guides Dify/FastGPT/LangChain + démo RAG 5 min ; re-vérification
+   des gates 14/12 (12/12 assets, Latest, CI verte après les pushs d'aujourd'hui).
+2. **13/12** : dernier point jour J (textes prêts, coordination avec l'autre session sur les
+   URLs miroirs si Thomas a fait Gitee/GitCode samedi).
+3. **14/12** : exécution du lancement AVANT tout le reste.
+4. **Après le 14/12** : mesure qualité v0.3 sur paires jugées (bloquée sur les verdicts
+   banc-zh de Thomas), doc README v0.3, GPU (accord de dépense requis).
+
+## Questions / actions pour Thomas (liste numérotée du CP4)
+
+1. **Samedi 12/12 matin : exécuter la checklist de l'autre session**
+   (`docs/passe-lancement/checklist-thomas-samedi-12-12.md`, ~30 min) : Gitee, ModelScope,
+   OSChina, HelloGitHub, GitHub About, note macOS de la release, compte V2EX. C'est LA
+   condition du GO 14/12.
+2. **Poster l'issue mcpproxy-go** (2 min, compte thomas-jing-embed, navigateur) :
+   `docs/passe-excellence-2026-12-10/lancement/issue-mcpproxy-go.md` — texte final prêt.
+3. **Verdicts banc-zh** (26 paires ZH, ~30-50 min) : nécessaire pour la mesure qualité v0.3 —
+   SANS URGENCE, à caser après le 14/12.
+4. **Décision docs internes publiques** : `docs/passe-*/` (dont mes points d'étape et
+   l'intégralité de cette passe) sont visibles dans le repo public. Garder ou retirer avant
+   le 14/12 ? (l'autre session a posé la même question, G5.5 — une seule décision pour tout le monde.)
+
+Aucune question bloquante : demain je continue la marche 4 et les gates sans toi.

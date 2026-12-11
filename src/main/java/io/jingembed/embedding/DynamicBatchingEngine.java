@@ -3,6 +3,7 @@ package io.jingembed.embedding;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CompletableFuture;
@@ -24,9 +25,14 @@ import io.jingembed.metrics.BatchingMetrics;
  * : 16 requêtes concurrentes d'un texte deviennent <em>un</em> run de 16 textes au
  * lieu de 16 runs sérialisés (ou de 503 comme avec un simple sémaphore).</p>
  *
+ * <p>v0.3 : les requêtes sont groupées par TÊTE de sortie ({@link OutputHeads}) — un
+ * lot ne mélange jamais dense et sparse/colbert, sinon l'union des sorties ferait
+ * payer ~128 MiB d'arène au chemin dense-only (régression mesurée et élaguée le
+ * 2026-12-07). Le chemin dense seul (v0.2) est strictement identique à avant.</p>
+ *
  * <p>Protocole du thread ouvrier unique :</p>
  * <ol>
- *   <li>vider la file (jusqu'à {@code maxBatch} textes au total) ;</li>
+ *   <li>vider la file (jusqu'à {@code maxBatch} textes au total, même tête) ;</li>
  *   <li>file vide : bloquer sur la première requête ;</li>
  *   <li>fenêtre courte ({@code windowMillis}) : agréger les arrivées quasi simultanées ;</li>
  *   <li>exécuter, découper le résultat par requête dans l'ordre d'arrivée, compléter
@@ -37,12 +43,13 @@ import io.jingembed.metrics.BatchingMetrics;
  * et délai d'attente par requête ({@code waitMillis}, au-delà → 503 aussi).
  * Les erreurs du moteur sont propagées à toutes les requêtes du lot.</p>
  */
-public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealthSnapshot, AutoCloseable {
+public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, EngineHealthSnapshot, AutoCloseable {
 
     private static final Logger LOG = Logger.getLogger(DynamicBatchingEngine.class);
 
     private final EmbeddingEngine delegate;
     private final int maxBatch;
+    private final int colbertMaxBatch;
     private final long windowNanos;
     private final long waitNanos;
     private final BlockingQueue<Pending> queue;
@@ -60,8 +67,13 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
     private volatile int inflightTexts;
     private volatile double recentBatchSeconds = 1.0;
 
-    /** Une requête en attente : ses textes + l'instant d'encodage (jauge d'attente) + la future à compléter. */
-    private record Pending(List<String> texts, long enqueuedNanos, CompletableFuture<EmbeddingBatch> future) {
+    /**
+     * Une requête en attente : ses textes + sa tête de sortie + l'instant d'encodage +
+     * la future à compléter (dense = EmbeddingBatch, autres têtes = HeadBatch —
+     * transtypage confiné à cette classe).
+     */
+    private record Pending(List<String> texts, OutputHeads head, long enqueuedNanos,
+                           CompletableFuture<Object> future) {
         Pending {
             texts = List.copyOf(texts);
         }
@@ -69,13 +81,21 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
 
     public DynamicBatchingEngine(EmbeddingEngine delegate, int maxBatch, long windowMillis,
                                  int queueCapacity, long waitMillis, long queueCharLimit) {
-        this(delegate, maxBatch, windowMillis, queueCapacity, waitMillis, queueCharLimit, BatchingMetrics.NOOP);
+        this(delegate, maxBatch, maxBatch, windowMillis, queueCapacity, waitMillis, queueCharLimit,
+                BatchingMetrics.NOOP);
     }
 
+    /** Compatibilité : mêmes bornes pour toutes les têtes (colbertMaxBatch = maxBatch). */
     public DynamicBatchingEngine(EmbeddingEngine delegate, int maxBatch, long windowMillis,
+                                 int queueCapacity, long waitMillis, long queueCharLimit, BatchingMetrics metrics) {
+        this(delegate, maxBatch, maxBatch, windowMillis, queueCapacity, waitMillis, queueCharLimit, metrics);
+    }
+
+    public DynamicBatchingEngine(EmbeddingEngine delegate, int maxBatch, int colbertMaxBatch, long windowMillis,
                                  int queueCapacity, long waitMillis, long queueCharLimit, BatchingMetrics metrics) {
         this.delegate = delegate;
         this.maxBatch = maxBatch;
+        this.colbertMaxBatch = colbertMaxBatch;
         this.windowNanos = TimeUnit.MILLISECONDS.toNanos(windowMillis);
         this.waitNanos = TimeUnit.MILLISECONDS.toNanos(waitMillis);
         this.queue = new ArrayBlockingQueue<>(queueCapacity);
@@ -97,9 +117,27 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         return delegate.dimension();
     }
 
+    @Override
+    public Set<OutputHeads> availableHeads() {
+        if (delegate instanceof MultiHeadEmbeddingEngine multi) {
+            return multi.availableHeads();
+        }
+        return Set.of();
+    }
+
     /** Soumet la requête et attend son tour dans un lot — appelable depuis des threads virtuels. */
     @Override
     public EmbeddingBatch embedBatch(List<String> texts) {
+        return (EmbeddingBatch) submit(texts, OutputHeads.DENSE);
+    }
+
+    @Override
+    public HeadBatch embedHeads(List<String> texts, OutputHeads head) {
+        return (HeadBatch) submit(texts, head);
+    }
+
+    @SuppressWarnings("unchecked")
+    private <T> T submit(List<String> texts, OutputHeads head) {
         long chars = 0;
         for (String t : texts) {
             if (t != null) {
@@ -107,7 +145,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
             }
         }
         long enqueuedNanos = System.nanoTime();
-        CompletableFuture<EmbeddingBatch> future = new CompletableFuture<>();
+        CompletableFuture<Object> future = new CompletableFuture<>();
         queuedChars.addAndGet(chars);
         // Admission sous budget en CARACTÈRES (borne de la mémoire en file : le pire cas
         // 64 × 16 k chars par requête a été mesuré à 4,4 Go de commit — 2026-12-07) puis
@@ -124,7 +162,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
             throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
                     dynamicRetryAfter(), "server busy, retry shortly");
         }
-        if (!queue.offer(new Pending(texts, enqueuedNanos, future))) {
+        if (!queue.offer(new Pending(texts, head, enqueuedNanos, future))) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("queue-full");
             throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
@@ -132,7 +170,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         }
         queuedTexts.addAndGet(texts.size());
         try {
-            return future.get(waitNanos, TimeUnit.NANOSECONDS);
+            return (T) future.get(waitNanos, TimeUnit.NANOSECONDS);
         } catch (TimeoutException e) {
             metrics.overloaded("timeout");
             future.cancel(false); // l'ouvrier jettera cet item à l'exécution
@@ -160,28 +198,63 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         return new IllegalStateException("Inference failed: " + cause, cause);
     }
 
+    private int maxBatchFor(OutputHeads head) {
+        return head == OutputHeads.COLBERT ? colbertMaxBatch : maxBatch;
+    }
+
     private void runLoop() {
         List<Pending> batch = new ArrayList<>(maxBatch);
-        // Requêtes trop grosses pour le lot courant : reportées au tour suivant — jamais
-        // ré-enfilées via queue.add (ArrayBlockingQueue.add lève IllegalStateException
-        // si la file s'est re-remplie : l'ouvrier mourait en silence, DoS permanent).
+        // Requêtes d'une AUTRE tête ou trop grosses pour le lot courant : reportées au tour
+        // suivant — jamais ré-enfilées via queue.add (ArrayBlockingQueue.add lève
+        // IllegalStateException si la file s'est re-remplie : l'ouvrier mourrait en silence).
         List<Pending> spillover = new ArrayList<>();
         workerAlive = true;
         metrics.workerAlive(true);
         while (running) {
             batch.clear();
-            batch.addAll(spillover);
-            spillover.clear();
             int texts = 0;
-            for (Pending x : batch) {
-                texts += x.texts.size();
-            }
             try {
-                // 1) Vider la file : tout le travail en attente rejoint le lot (borné à maxBatch textes).
+                OutputHeads batchHead = null;
+                // 0) Ré-intègre le spillover : les éléments de la MÊME tête que le plus ancien
+                //    rejoignent le lot (les autres attendent leur tour — jamais de lot mixte).
+                //    Une requête seule plus grosse que le plafond part ENTIÈRE (le moteur ONNX
+                //    découpe en interne) — jamais de famine.
+                if (!spillover.isEmpty()) {
+                    OutputHeads seed = spillover.get(0).head;
+                    int limit = maxBatchFor(seed);
+                    for (Pending x : new ArrayList<>(spillover)) {
+                        if (x.head != seed) {
+                            continue;
+                        }
+                        if (!batch.isEmpty() && texts + x.texts.size() > limit) {
+                            continue;
+                        }
+                        batch.add(x);
+                        texts += x.texts.size();
+                        spillover.remove(x);
+                    }
+                    if (!batch.isEmpty()) {
+                        batchHead = seed;
+                    }
+                }
+                // 1) Vider la file : tout le travail en attente de la MÊME tête rejoint le lot
+                //    (borné au maxBatch de la tête) — les autres têtes attendent leur tour
+                //    (FIFO global : chaque boucle repart du plus ancien élément de la file).
                 Pending p;
-                while (running && texts < maxBatch && (p = queue.poll()) != null) {
+                while (running && (p = queue.poll()) != null) {
+                    if (batchHead == null) {
+                        batchHead = p.head;
+                    }
+                    int limit = maxBatchFor(batchHead);
                     queuedTexts.addAndGet(-p.texts.size());
-                    if (!batch.isEmpty() && texts + p.texts.size() > maxBatch) {
+                    if (!batch.isEmpty() && p.head != batchHead) {
+                        // Tête différente : on ne mélange JAMAIS les têtes dans un lot (union
+                        // de sorties = ~128 MiB d'arène sur un lot dense, mesuré 2026-12-07).
+                        queuedTexts.addAndGet(p.texts.size());
+                        spillover.add(p);
+                        break;
+                    }
+                    if (!batch.isEmpty() && texts + p.texts.size() > limit) {
                         queuedTexts.addAndGet(p.texts.size()); // restera en spillover : toujours en attente
                         spillover.add(p); // trop gros pour ce lot : au tour suivant (FIFO conservé)
                         break;
@@ -201,15 +274,17 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
                     if (!p.future.isCancelled()) {
                         metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
                         batch.add(p);
+                        batchHead = p.head;
                         texts = p.texts.size();
                     }
                 }
                 if (batch.isEmpty()) {
                     continue;
                 }
-                // 3) Fenêtre : laisser les arrivées quasi simultanées rejoindre le lot.
+                int limit = maxBatchFor(batchHead);
+                // 3) Fenêtre : laisser les arrivées quasi simultanées de la MÊME tête rejoindre le lot.
                 long deadline = System.nanoTime() + windowNanos;
-                while (running && texts < maxBatch) {
+                while (running && texts < limit) {
                     long remaining = deadline - System.nanoTime();
                     if (remaining <= 0) {
                         break;
@@ -223,8 +298,13 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
                         break;
                     }
                     queuedTexts.addAndGet(-p.texts.size());
+                    if (p.head != batchHead) {
+                        queuedTexts.addAndGet(p.texts.size());
+                        spillover.add(p);
+                        continue;
+                    }
                     metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
-                    if (texts + p.texts.size() > maxBatch) {
+                    if (texts + p.texts.size() > limit) {
                         queuedTexts.addAndGet(p.texts.size()); // spillover : toujours en attente
                         spillover.add(p); // trop gros : on laisse la place aux requêtes plus petites
                         continue;
@@ -233,7 +313,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
                     texts += p.texts.size();
                 }
                 // 4) Exécuter et servir chaque requête dans l'ordre d'arrivée.
-                execute(batch);
+                execute(batch, batchHead);
             } catch (Throwable t) {
                 // JAMAIS laisser mourir l'ouvrier : on libère le lot en erreur et on continue.
                 metrics.overloaded("worker-error");
@@ -262,7 +342,7 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         }
     }
 
-    private void execute(List<Pending> batch) {
+    private void execute(List<Pending> batch, OutputHeads head) {
         List<Pending> active = new ArrayList<>(batch.size());
         List<String> allTexts = new ArrayList<>();
         for (Pending p : batch) {
@@ -277,9 +357,18 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
         inflightTexts = allTexts.size();
         metrics.batchInFlight(allTexts.size());
         long inferenceStart = System.nanoTime();
-        EmbeddingBatch result;
         try {
-            result = delegate.embedBatch(allTexts);
+            if (head == OutputHeads.DENSE) {
+                EmbeddingBatch result = delegate.embedBatch(allTexts);
+                completeDense(active, allTexts, result, inferenceStart);
+            } else {
+                if (!(delegate instanceof MultiHeadEmbeddingEngine multi)) {
+                    throw new IllegalArgumentException("Head " + head
+                            + " unavailable — engine without multi-head support");
+                }
+                HeadBatch result = multi.embedHeads(allTexts, head);
+                completeHeads(active, allTexts, result, inferenceStart);
+            }
         } catch (Throwable t) {
             inflightTexts = 0;
             metrics.overloaded("worker-error");
@@ -289,8 +378,11 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
             for (Pending p : active) {
                 p.future.completeExceptionally(t);
             }
-            return;
         }
+    }
+
+    private void completeDense(List<Pending> active, List<String> allTexts, EmbeddingBatch result,
+                               long inferenceStart) {
         // EMA du temps de service d'un lot (α=0,2) : calibre le Retry-After dynamique
         // sous charge réelle (un lot de 64 textes ≈ 7-9 s en saturation, mesuré 2026-12-07).
         recentBatchSeconds = 0.8 * recentBatchSeconds + 0.2 * ((System.nanoTime() - inferenceStart) / 1_000_000_000d);
@@ -309,6 +401,48 @@ public final class DynamicBatchingEngine implements EmbeddingEngine, EngineHealt
                 EmbeddingBatch slice = new EmbeddingBatch(
                         result.vectors().subList(from, from + n),
                         Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                p.future.complete(slice);
+            } catch (Throwable t) {
+                p.future.completeExceptionally(t);
+            }
+            from += n;
+        }
+    }
+
+    private void completeHeads(List<Pending> active, List<String> allTexts, HeadBatch result,
+                               long inferenceStart) {
+        recentBatchSeconds = 0.8 * recentBatchSeconds + 0.2 * ((System.nanoTime() - inferenceStart) / 1_000_000_000d);
+        inflightTexts = 0;
+        int tokens = 0;
+        for (int c : result.tokenCounts()) {
+            tokens += c;
+        }
+        metrics.batch(allTexts.size(), tokens, System.nanoTime() - inferenceStart, true);
+        lastBatchEndNanos = System.nanoTime();
+        metrics.heartbeat();
+        int from = 0;
+        for (Pending p : active) {
+            int n = p.texts.size();
+            try {
+                // Une seule liste est peuplée selon la tête : slicer uniquement celle-là.
+                HeadBatch slice = switch (result.head()) {
+                    case DENSE -> new HeadBatch(
+                            result.head(),
+                            result.dense().subList(from, from + n),
+                            List.of(), List.of(),
+                            Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                    case SPARSE -> new HeadBatch(
+                            result.head(),
+                            List.of(),
+                            result.sparse().subList(from, from + n),
+                            List.of(),
+                            Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                    case COLBERT -> new HeadBatch(
+                            result.head(),
+                            List.of(), List.of(),
+                            result.colbert().subList(from, from + n),
+                            Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                };
                 p.future.complete(slice);
             } catch (Throwable t) {
                 p.future.completeExceptionally(t);

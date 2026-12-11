@@ -18,10 +18,15 @@ import jakarta.ws.rs.core.Response;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 
+import io.jingembed.embedding.ColbertVector;
 import io.jingembed.embedding.DelegatingEmbeddingEngine;
 import io.jingembed.embedding.EmbeddingBatch;
 import io.jingembed.embedding.EmbeddingEngine;
 import io.jingembed.embedding.EngineHealthSnapshot;
+import io.jingembed.embedding.HeadBatch;
+import io.jingembed.embedding.MultiHeadEmbeddingEngine;
+import io.jingembed.embedding.OutputHeads;
+import io.jingembed.embedding.SparseVector;
 import io.jingembed.metrics.HealthEvaluator;
 import io.quarkus.runtime.StartupEvent;
 import io.smallrye.common.annotation.RunOnVirtualThread;
@@ -36,6 +41,10 @@ public class EmbeddingsResource {
 
     @ConfigProperty(name = "jingembed.max-batch", defaultValue = "64")
     int maxBatch;
+
+    // v0.3 : plafond de lot de la tête ColBERT (mémoire d'arène bornée — spec v0.3 §3.3).
+    @ConfigProperty(name = "jingembed.colbert.max-batch", defaultValue = "16")
+    int colbertMaxBatch;
 
     @ConfigProperty(name = "jingembed.max-chars", defaultValue = "16384")
     int maxChars;
@@ -70,9 +79,13 @@ public class EmbeddingsResource {
         if (texts.isEmpty()) {
             throw new BadRequestException("'input' must contain at least one entry");
         }
-        if (texts.size() > maxBatch) {
+        OutputHeads head = request.outputHead();
+        int headMaxBatch = head == OutputHeads.COLBERT ? colbertMaxBatch : maxBatch;
+        if (texts.size() > headMaxBatch) {
+            String key = head == OutputHeads.COLBERT ? "jingembed.colbert.max-batch" : "jingembed.max-batch";
             throw new BadRequestException("Too many entries (" + texts.size()
-                    + ") — maximum is " + maxBatch + " (jingembed.max-batch)");
+                    + ") — maximum is " + headMaxBatch + " for encoding_format "
+                    + request.encodingFormat() + " (" + key + ")");
         }
         for (String text : texts) {
             if (text.length() > maxChars) {
@@ -81,11 +94,48 @@ public class EmbeddingsResource {
             }
         }
 
-        EmbeddingBatch batch = engine.embedBatch(texts);
+        if (head == OutputHeads.DENSE) {
+            EmbeddingBatch batch = engine.embedBatch(texts);
+            List<EmbeddingsResponse.Data> data = new ArrayList<>(texts.size());
+            int tokens = 0;
+            for (int i = 0; i < texts.size(); i++) {
+                data.add(EmbeddingsResponse.Data.dense(i, batch.vectors().get(i)));
+                tokens += batch.tokenCounts()[i];
+            }
+            return new EmbeddingsResponse("list", data, engine.name(),
+                    Map.of("prompt_tokens", tokens, "total_tokens", tokens));
+        }
+        // Têtes sparse/colbert (v0.3) : jamais de repli silencieux vers le dense — le moteur
+        // doit déclarer la tête disponible, sinon 400 explicite nommant les sorties réelles.
+        if (!(engine instanceof MultiHeadEmbeddingEngine multi)) {
+            throw new BadRequestException("encoding_format " + request.encodingFormat()
+                    + " is not supported by this engine (available: float)");
+        }
+        if (!multi.availableHeads().contains(head)) {
+            throw new BadRequestException("encoding_format " + request.encodingFormat()
+                    + " is not available in this model — available heads: "
+                    + multi.availableHeads()
+                    + " (the official fp32 BAAI/bge-m3 serves dense only)");
+        }
+        HeadBatch batch = multi.embedHeads(texts, head);
         List<EmbeddingsResponse.Data> data = new ArrayList<>(texts.size());
         int tokens = 0;
         for (int i = 0; i < texts.size(); i++) {
-            data.add(new EmbeddingsResponse.Data("embedding", i, batch.vectors().get(i)));
+            switch (head) {
+                case SPARSE -> {
+                    SparseVector sv = batch.sparse().get(i);
+                    List<EmbeddingsResponse.SparseEntry> entries = new ArrayList<>(sv.size());
+                    for (int k = 0; k < sv.size(); k++) {
+                        entries.add(new EmbeddingsResponse.SparseEntry(sv.indices()[k], sv.values()[k]));
+                    }
+                    data.add(EmbeddingsResponse.Data.sparse(i, entries));
+                }
+                case COLBERT -> {
+                    ColbertVector cv = batch.colbert().get(i);
+                    data.add(EmbeddingsResponse.Data.colbert(i, cv.tokenVectors(), cv.tokens()));
+                }
+                default -> throw new IllegalStateException("Unreachable head " + head);
+            }
             tokens += batch.tokenCounts()[i];
         }
         return new EmbeddingsResponse("list", data, engine.name(),

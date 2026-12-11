@@ -40,7 +40,7 @@ class ExecutionProviderTests {
             IllegalStateException e = assertThrows(IllegalStateException.class,
                     () -> OnnxEmbeddingEngine.load(dir, "fake/repo", "model.onnx",
                             "tokenizer.json", "https://huggingface.co",
-                            512, 64, 1, "", "cpu", 0, false, "main"));
+                            512, 64, 16, 2048, 1, "", "cpu", 0, false, "main"));
             assertTrue(e.getMessage().contains("Aucune empreinte SHA-256"), e.getMessage());
         } finally {
             // répertoire temporaire : rien à nettoyer
@@ -58,7 +58,7 @@ class ExecutionProviderTests {
             IllegalStateException e = assertThrows(IllegalStateException.class,
                     () -> OnnxEmbeddingEngine.load(dir, "aucun/repo", "model.onnx",
                             "tokenizer.json", "https://huggingface.co",
-                            512, 64, 1, "", "cuda", 0, false, "main"));
+                            512, 64, 16, 2048, 1, "", "cuda", 0, false, "main"));
             assertTrue(e.getMessage().contains("CUDA is unavailable"), e.getMessage());
         } finally {
             try (var paths = Files.list(dir)) {

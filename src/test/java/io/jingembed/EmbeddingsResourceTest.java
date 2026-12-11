@@ -154,6 +154,75 @@ public class EmbeddingsResourceTest {
                 .body("queueCharLimit", equalTo(33554432));
     }
 
+    // ---- v0.3 : encoding_format ----
+
+    @Test
+    void unknownEncodingFormatIsRejected() {
+        given()
+                .contentType("application/json")
+                .body("{\"input\": \"x\", \"encoding_format\": \"base64\"}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.type", equalTo("invalid_request_error"))
+                .body("error.message", equalTo(
+                        "Unknown encoding_format 'base64' — accepted values: float, sparse, multivector"));
+    }
+
+    @Test
+    void sparseHeadUnavailableOnHashEngineIsExplicit400() {
+        // Moteur hash : aucune tête sparse — jamais de repli silencieux vers le dense.
+        given()
+                .contentType("application/json")
+                .body("{\"input\": \"x\", \"encoding_format\": \"sparse\"}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.message", equalTo(
+                        "encoding_format sparse is not supported by this engine (available: float)"));
+    }
+
+    @Test
+    void multivectorHeadUnavailableOnHashEngineIsExplicit400() {
+        given()
+                .contentType("application/json")
+                .body("{\"input\": \"x\", \"encoding_format\": \"multivector\"}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.message", equalTo(
+                        "encoding_format multivector is not supported by this engine (available: float)"));
+    }
+
+    @Test
+    void colbertBatchCapIs16() {
+        // Plafond dédié multivector : 17 entrées → 400 nommant jingembed.colbert.max-batch
+        // (contrôlé AVANT la disponibilité du moteur — 16 ou moins passerait puis 400 moteur).
+        String body = "{\"input\": [" + String.join(",", Collections.nCopies(17, "\"x\""))
+                + "], \"encoding_format\": \"multivector\"}";
+        given()
+                .contentType("application/json")
+                .body(body)
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.message", equalTo(
+                        "Too many entries (17) — maximum is 16 for encoding_format multivector (jingembed.colbert.max-batch)"));
+    }
+
+    @Test
+    void densePathIgnoresUnknownFieldsStill() {
+        // Compatibilité : un client v0.2 qui enverrait déjà encoding_format=float ne casse pas.
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [\"ok\"], \"encoding_format\": \"float\"}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(200)
+                .body("data.size()", equalTo(1))
+                .body("data[0].embedding.size()", equalTo(512));
+    }
+
     @Test
     void readyReturnsOkJson() {
         // /v1/ready : même corps et mêmes conditions que healthz — la sonde de bascule nginx.

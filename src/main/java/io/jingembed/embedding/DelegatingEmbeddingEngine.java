@@ -94,6 +94,15 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
     @ConfigProperty(name = "jingembed.batching.queue-char-limit", defaultValue = "33554432")
     long batchingQueueCharLimit;
 
+    // v0.3 — têtes supplémentaires : plafond de lot ColBERT (mémoire d'arène bornée :
+    // 512×1024×4 o = 2 MiB/doc → 16 docs = 32 MiB d'arène de sortie, calcul spec v0.3 §3.3)
+    // et plafond d'entrées d'un vecteur sparse (charge JSON bornée).
+    @ConfigProperty(name = "jingembed.colbert.max-batch", defaultValue = "16")
+    int colbertMaxBatch;
+
+    @ConfigProperty(name = "jingembed.sparse.max-entries", defaultValue = "2048")
+    int sparseMaxEntries;
+
     @ConfigProperty(name = "jingembed.health.queue-fraction", defaultValue = "0.9")
     double healthQueueFraction;
 
@@ -135,6 +144,12 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
         if (batchingQueueCharLimit < 1) {
             throw new IllegalStateException("jingembed.batching.queue-char-limit must be ≥ 1 (current value: " + batchingQueueCharLimit + ")");
         }
+        if (colbertMaxBatch < 1) {
+            throw new IllegalStateException("jingembed.colbert.max-batch must be ≥ 1 (current value: " + colbertMaxBatch + ")");
+        }
+        if (sparseMaxEntries < 1) {
+            throw new IllegalStateException("jingembed.sparse.max-entries must be ≥ 1 (current value: " + sparseMaxEntries + ")");
+        }
         if (dim < 1) {
             throw new IllegalStateException("jingembed.dim must be ≥ 1 (current value: " + dim + ")");
         }
@@ -164,8 +179,8 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
             // par le dynamic batching quand batching.enabled=true — même chemin de file/503 que
             // l'ONNX, testable en CI sans modèle (healthz enrichie, overloaded_total, chaos worker).
             delegate = batchingEnabled
-                    ? new DynamicBatchingEngine(new HashEmbeddingEngine(dim), maxBatch, batchingWindowMs,
-                            batchingQueueSize, batchingWaitMs, batchingQueueCharLimit, metrics)
+                    ? new DynamicBatchingEngine(new HashEmbeddingEngine(dim), maxBatch, colbertMaxBatch,
+                            batchingWindowMs, batchingQueueSize, batchingWaitMs, batchingQueueCharLimit, metrics)
                     : new HashEmbeddingEngine(dim);
             metrics.bind(delegate instanceof EngineHealthSnapshot s ? s : EngineHealthSnapshot.NO_QUEUE,
                     batchingEnabled ? batchingQueueSize : 0,
@@ -180,10 +195,11 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
         }
         try {
             EmbeddingEngine onnx = OnnxEmbeddingEngine.load(resolveModelDir(), modelRepo, modelFile, extraFiles, baseUrl,
-                    maxTokens, maxBatch, inferenceSlots, expectedSha256, executionProvider, cudaDeviceId, allowUnpinned,
+                    maxTokens, maxBatch, colbertMaxBatch, sparseMaxEntries, inferenceSlots,
+                    expectedSha256, executionProvider, cudaDeviceId, allowUnpinned,
                     modelRevision);
             if (batchingEnabled) {
-                DynamicBatchingEngine dyn = new DynamicBatchingEngine(onnx, maxBatch, batchingWindowMs,
+                DynamicBatchingEngine dyn = new DynamicBatchingEngine(onnx, maxBatch, colbertMaxBatch, batchingWindowMs,
                         batchingQueueSize, batchingWaitMs, batchingQueueCharLimit, metrics);
                 delegate = dyn;
                 metrics.bind(dyn, batchingQueueSize, batchingQueueCharLimit, engineName.toLowerCase(Locale.ROOT));

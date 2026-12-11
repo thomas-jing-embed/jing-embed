@@ -352,4 +352,142 @@ class DynamicBatchingEngineTest {
         assertEquals(1.0, registry.get("jingembed_overloaded_total")
                 .tag("reason", "queue-full").counter().count());
     }
+
+    // ---- v0.3 : groupement par tête ----
+
+    /** Moteur multi-têtes de test : chaque appel enregistre (tête, textes) et s'auto-vérifie
+     *  que ses textes appartiennent bien à sa tête — un lot mixte serait détecté. */
+    static final class MultiHeadRecorder implements MultiHeadEmbeddingEngine {
+
+        record Call(OutputHeads head, List<String> texts) {
+        }
+
+        final List<Call> calls = new CopyOnWriteArrayList<>();
+        final HashEmbeddingEngine inner = new HashEmbeddingEngine(8);
+
+        private void verify(OutputHeads head, List<String> texts) {
+            String prefix = switch (head) {
+                case DENSE -> "dense-";
+                case SPARSE -> "sparse-";
+                case COLBERT -> "colbert-";
+            };
+            for (String t : texts) {
+                if (!t.startsWith(prefix)) {
+                    throw new AssertionError("lot MIXTE : tête " + head + " a reçu « " + t + " »");
+                }
+            }
+        }
+
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            verify(OutputHeads.DENSE, texts);
+            calls.add(new Call(OutputHeads.DENSE, texts));
+            return inner.embedBatch(texts);
+        }
+
+        @Override
+        public HeadBatch embedHeads(List<String> texts, OutputHeads head) {
+            verify(head, texts);
+            calls.add(new Call(head, texts));
+            EmbeddingBatch dense = inner.embedBatch(texts);
+            return switch (head) {
+                case DENSE -> new HeadBatch(head, dense.vectors(), java.util.List.of(), java.util.List.of(), dense.tokenCounts());
+                case SPARSE -> {
+                    java.util.List<SparseVector> sparse = new java.util.ArrayList<>(texts.size());
+                    for (int i = 0; i < texts.size(); i++) {
+                        sparse.add(new SparseVector(new int[]{i + 1}, new float[]{0.5f}));
+                    }
+                    yield new HeadBatch(head, java.util.List.of(), sparse, java.util.List.of(), dense.tokenCounts());
+                }
+                case COLBERT -> {
+                    java.util.List<ColbertVector> colbert = new java.util.ArrayList<>(texts.size());
+                    for (int i = 0; i < texts.size(); i++) {
+                        colbert.add(new ColbertVector(new float[][]{{0.25f, 0.5f, 0.75f, 1f, 0, 0, 0, 0}}));
+                    }
+                    yield new HeadBatch(head, java.util.List.of(), java.util.List.of(), colbert, dense.tokenCounts());
+                }
+            };
+        }
+
+        @Override
+        public java.util.Set<OutputHeads> availableHeads() {
+            return java.util.Set.of(OutputHeads.DENSE, OutputHeads.SPARSE, OutputHeads.COLBERT);
+        }
+
+        @Override
+        public String name() {
+            return "mh-rec";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
+    @Test
+    void multiHeadRequestsAreNeverMixedAndAllServed() throws Exception {
+        MultiHeadRecorder rec = new MultiHeadRecorder();
+        int dense = 6;
+        int sparse = 5;
+        int colbert = 3;
+        int total = dense + sparse + colbert;
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 8, 2, 64, 5_000, 1_000_000)) {
+            java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(8);
+            List<java.util.concurrent.Future<Object>> futures = new java.util.ArrayList<>();
+            try {
+                for (int i = 0; i < dense; i++) {
+                    int j = i;
+                    futures.add(pool.submit(() -> engine.embedBatch(List.of("dense-" + j))));
+                }
+                for (int i = 0; i < sparse; i++) {
+                    int j = i;
+                    futures.add(pool.submit(() -> engine.embedHeads(List.of("sparse-" + j), OutputHeads.SPARSE)));
+                }
+                for (int i = 0; i < colbert; i++) {
+                    int j = i;
+                    futures.add(pool.submit(() -> engine.embedHeads(List.of("colbert-" + j), OutputHeads.COLBERT)));
+                }
+                for (java.util.concurrent.Future<Object> f : futures) {
+                    Object result = f.get(10, TimeUnit.SECONDS);
+                    assertNotNull(result);
+                    if (result instanceof EmbeddingBatch b) {
+                        assertEquals(1, b.vectors().size());
+                    } else if (result instanceof HeadBatch hb) {
+                        assertEquals(1, hb.size());
+                    } else {
+                        throw new AssertionError("type inattendu : " + result.getClass());
+                    }
+                }
+            } finally {
+                pool.shutdown();
+            }
+        }
+        // Toutes les requêtes servies, sans aucun lot mixte (l'auto-vérification du recorder
+        // aurait levé une AssertionError propagée aux futures) et sans perte.
+        int served = 0;
+        for (MultiHeadRecorder.Call c : rec.calls) {
+            served += c.texts().size();
+        }
+        assertEquals(total, served, "chaque texte doit être servi exactement une fois");
+        assertTrue(rec.calls.size() >= 3, "les trois têtes doivent produire des lots séparés (reçu : "
+                + rec.calls.size() + " appels)");
+    }
+
+    @Test
+    void oversizedSingleHeadRequestIsProcessedWhole() throws Exception {
+        // Une requête seule plus grosse que le plafond de sa tête part ENTIÈRE (le moteur
+        // ONNX découpe en interne) — jamais de famine en spillover.
+        MultiHeadRecorder rec = new MultiHeadRecorder();
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 4, 2, 16, 5_000, 1_000_000)) {
+            List<String> many = new java.util.ArrayList<>();
+            for (int i = 0; i < 10; i++) {
+                many.add("colbert-" + i);
+            }
+            HeadBatch hb = engine.embedHeads(many, OutputHeads.COLBERT);
+            assertEquals(10, hb.size());
+            assertEquals(1, rec.calls.size());
+            assertEquals(10, rec.calls.get(0).texts().size());
+        }
+    }
 }

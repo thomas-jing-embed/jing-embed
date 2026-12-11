@@ -5,6 +5,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -30,11 +32,15 @@ import io.jingembed.model.ModelDownloader;
  * dynamiquement (compatible export officiel fp32 et export int8 FlagEmbedding :
  * dense_vecs / sparse_vecs / colbert_vecs).
  *
+ * <p>v0.3 : le moteur sert plusieurs têtes ({@link MultiHeadEmbeddingEngine}), en
+ * n'élaguant QUE la sortie demandée — jamais l'union (le retour à l'union coûterait
+ * ~128 MiB d'arène par lot de 64, mesuré 2026-12-07).</p>
+ *
  * <p>Concurrence : un sémaphore borne le nombre d'inférences simultanées (le
  * parallélisme vient du batching, pas de runs concurrents qui se disputent les
  * cœurs) ; au-delà, {@link InferenceBusyException} (HTTP 503).</p>
  */
-public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable {
+public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, AutoCloseable {
 
     private static final Logger LOG = Logger.getLogger(OnnxEmbeddingEngine.class);
 
@@ -45,14 +51,19 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
     private final int dim;
     private final int maxTokens;
     private final int maxBatch;
+    private final int colbertMaxBatch;
+    private final int sparseMaxEntries;
     private final Semaphore inferenceSlots;
     private final String inputIdsName;
     private final String attentionMaskName;
     private final String outputName;
+    private final Map<OutputHeads, String> headOutputs;
 
     private OnnxEmbeddingEngine(OrtEnvironment env, OrtSession session, HuggingFaceTokenizer tokenizer,
-                                String modelName, int dim, int maxTokens, int maxBatch, int inferenceSlots,
-                                String inputIdsName, String attentionMaskName, String outputName) {
+                                String modelName, int dim, int maxTokens, int maxBatch, int colbertMaxBatch,
+                                int sparseMaxEntries, int inferenceSlots,
+                                String inputIdsName, String attentionMaskName, String outputName,
+                                Map<OutputHeads, String> headOutputs) {
         this.env = env;
         this.session = session;
         this.tokenizer = tokenizer;
@@ -60,16 +71,20 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
         this.dim = dim;
         this.maxTokens = maxTokens;
         this.maxBatch = maxBatch;
+        this.colbertMaxBatch = colbertMaxBatch;
+        this.sparseMaxEntries = sparseMaxEntries;
         this.inferenceSlots = new Semaphore(inferenceSlots);
         this.inputIdsName = inputIdsName;
         this.attentionMaskName = attentionMaskName;
         this.outputName = outputName;
+        this.headOutputs = headOutputs;
     }
 
     /** Charge (télécharge si besoin) le modèle, vérifie son intégrité, prépare et chauffe la session. */
     public static OnnxEmbeddingEngine load(Path modelDir, String repo, String modelFile,
                                            String extraFiles, String baseUrl,
-                                           int maxTokens, int maxBatch, int inferenceSlots,
+                                           int maxTokens, int maxBatch, int colbertMaxBatch,
+                                           int sparseMaxEntries, int inferenceSlots,
                                            String expectedSha256Spec,
                                            String executionProvider, int cudaDeviceId,
                                            boolean allowUnpinned, String revision) throws Exception {
@@ -129,7 +144,7 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
         Files.createDirectories(repoDir);
         ModelDownloader downloader = new ModelDownloader(baseUrl, repo, revision);
 
-        java.util.LinkedHashSet<String> files = new java.util.LinkedHashSet<>();
+        java.util.LinkedHashSet<String> files = new LinkedHashSet<>();
         files.add(modelFile);
         for (String f : extraFiles.split(",")) {
             String name = f.trim();
@@ -199,14 +214,27 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
         }
         LOG.infof("Model outputs: %s — dense output in use: %s", session.getOutputNames(), output);
 
+        // v0.3 : découverte des têtes supplémentaires RÉELLEMENT présentes (jamais présumées).
+        Map<OutputHeads, String> heads = new EnumMap<>(OutputHeads.class);
+        heads.put(OutputHeads.DENSE, output);
+        String sparse = findName(session.getOutputNames(), "sparse_vecs");
+        if (sparse != null) {
+            heads.put(OutputHeads.SPARSE, sparse);
+        }
+        String colbert = findName(session.getOutputNames(), "colbert_vecs");
+        if (colbert != null) {
+            heads.put(OutputHeads.COLBERT, colbert);
+        }
+        LOG.infof("Available heads: %s", heads.keySet());
+
         int dim = inferDim(session, output);
         // Nom canonique : repo + fichier — deux configs différentes ne peuvent pas porter le même id.
         String modelName = repo + "/" + modelFile;
-        LOG.infof("ONNX session created: %s — inputs [%s, %s], output %s [.., %d], batches ≤ %d, %d inference slot(s)",
-                modelName, inputIds, mask, output, dim, maxBatch, inferenceSlots);
+        LOG.infof("ONNX session created: %s — inputs [%s, %s], output %s [.., %d], batches ≤ %d (colbert ≤ %d), %d inference slot(s)",
+                modelName, inputIds, mask, output, dim, maxBatch, colbertMaxBatch, inferenceSlots);
 
         OnnxEmbeddingEngine engine = new OnnxEmbeddingEngine(env, session, tokenizer, modelName, dim, maxTokens,
-                maxBatch, inferenceSlots, inputIds, mask, output);
+                maxBatch, colbertMaxBatch, sparseMaxEntries, inferenceSlots, inputIds, mask, output, heads);
         engine.warmup();
         return engine;
     }
@@ -275,6 +303,51 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
         return dim;
     }
 
+    @Override
+    public Set<OutputHeads> availableHeads() {
+        return Set.copyOf(headOutputs.keySet());
+    }
+
+    /** Un lot déjà tokenisé : ids/masques par texte + comptes de tokens. */
+    private record Tokenized(List<long[]> ids, List<long[]> masks, int[] counts) {
+    }
+
+    private Tokenized tokenizeChunk(List<String> chunk) {
+        int chunkSize = chunk.size();
+        List<long[]> idsList = new ArrayList<>(chunkSize);
+        List<long[]> maskList = new ArrayList<>(chunkSize);
+        int[] counts = new int[chunkSize];
+        int maxLen = 0;
+        for (int i = 0; i < chunkSize; i++) {
+            String text = chunk.get(i);
+            long[] ids;
+            long[] mask;
+            if (text == null || text.isBlank()) {
+                ids = new long[]{0};   // <s> seul : la requête vide reste calculable
+                mask = new long[]{1};
+            } else {
+                // Borne le coût de tokenisation : on ne code jamais un texte bien
+                // plus long que ce que le modèle consommera (maxTokens tronque ensuite).
+                if (text.length() > (long) maxTokens * 8) {
+                    text = text.substring(0, maxTokens * 8);
+                }
+                Encoding encoding = tokenizer.encode(text);
+                ids = encoding.getIds();
+                mask = encoding.getAttentionMask();
+                if (ids.length > maxTokens) {
+                    LOG.debugf("Truncation: %d tokens -> %d (jingembed.max-tokens)", ids.length, maxTokens);
+                    ids = Arrays.copyOf(ids, maxTokens);
+                    mask = Arrays.copyOf(mask, maxTokens);
+                }
+            }
+            idsList.add(ids);
+            maskList.add(mask);
+            counts[i] = ids.length;
+            maxLen = Math.max(maxLen, ids.length);
+        }
+        return new Tokenized(idsList, maskList, counts);
+    }
+
     /**
      * Inférence par lots : découpage en paquets de {@code maxBatch}, padding à la
      * longueur du plus long texte du paquet, UNE exécution du réseau par paquet.
@@ -282,8 +355,22 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
      */
     @Override
     public EmbeddingBatch embedBatch(List<String> texts) {
+        return toDenseBatch(embedHeads(texts, OutputHeads.DENSE));
+    }
+
+    @Override
+    public HeadBatch embedHeads(List<String> texts, OutputHeads head) {
         if (texts.isEmpty()) {
-            return new EmbeddingBatch(List.of(), new int[0]);
+            return switch (head) {
+                case DENSE -> new HeadBatch(head, List.of(), List.of(), List.of(), new int[0]);
+                case SPARSE -> new HeadBatch(head, List.of(), List.of(), List.of(), new int[0]);
+                case COLBERT -> new HeadBatch(head, List.of(), List.of(), List.of(), new int[0]);
+            };
+        }
+        if (!headOutputs.containsKey(head)) {
+            throw new IllegalArgumentException("Head " + head + " is not available in this model — available: "
+                    + headOutputs.keySet() + ". (The official fp32 BAAI/bge-m3 export serves dense only; "
+                    + "sparse/colbert require the 3-head FlagEmbedding export.)");
         }
         boolean acquired = false;
         try {
@@ -296,55 +383,51 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
             throw new InferenceBusyException(InferenceBusyException.Reason.SLOTS_FULL, 1, "server busy, retry shortly");
         }
         try {
-            return doEmbedBatch(texts);
+            return switch (head) {
+                case DENSE -> toHeadBatch(doEmbedDense(texts), head);
+                case SPARSE -> toHeadBatch(doEmbedSparse(texts), head);
+                case COLBERT -> toHeadBatch(doEmbedColbert(texts), head);
+            };
         } finally {
             inferenceSlots.release();
         }
     }
 
-    private EmbeddingBatch doEmbedBatch(List<String> texts) {
+    private static HeadBatch toHeadBatch(Object payload, OutputHeads head) {
+        if (payload instanceof EmbeddingBatch b) {
+            return new HeadBatch(head, b.vectors(), List.of(), List.of(), b.tokenCounts());
+        }
+        if (payload instanceof SparseRun r) {
+            return new HeadBatch(head, List.of(), r.sparse(), List.of(), r.counts());
+        }
+        if (payload instanceof ColbertRun r) {
+            return new HeadBatch(head, List.of(), List.of(), r.colbert(), r.counts());
+        }
+        throw new IllegalStateException("Unexpected payload " + payload.getClass());
+    }
+
+    private static EmbeddingBatch toDenseBatch(HeadBatch hb) {
+        return new EmbeddingBatch(hb.dense(), hb.tokenCounts());
+    }
+
+    private record SparseRun(List<SparseVector> sparse, int[] counts) {
+    }
+
+    private record ColbertRun(List<ColbertVector> colbert, int[] counts) {
+    }
+
+    private EmbeddingBatch doEmbedDense(List<String> texts) {
         int n = texts.size();
         List<float[]> vectors = new ArrayList<>(n);
         int[] counts = new int[n];
-
         for (int from = 0; from < n; from += maxBatch) {
             int to = Math.min(n, from + maxBatch);
             List<String> chunk = texts.subList(from, to);
-            int chunkSize = chunk.size();
+            Tokenized tok = tokenizeChunk(chunk);
+            System.arraycopy(tok.counts(), 0, counts, from, tok.counts().length);
 
-            List<long[]> idsList = new ArrayList<>(chunkSize);
-            List<long[]> maskList = new ArrayList<>(chunkSize);
-            int maxLen = 0;
-            for (int i = 0; i < chunkSize; i++) {
-                String text = chunk.get(i);
-                long[] ids;
-                long[] mask;
-                if (text == null || text.isBlank()) {
-                    ids = new long[]{0};   // <s> seul : la requête vide reste calculable
-                    mask = new long[]{1};
-                } else {
-                    // Borne le coût de tokenisation : on ne code jamais un texte bien
-                    // plus long que ce que le modèle consommera (maxTokens tronque ensuite).
-                    if (text.length() > (long) maxTokens * 8) {
-                        text = text.substring(0, maxTokens * 8);
-                    }
-                    Encoding encoding = tokenizer.encode(text);
-                    ids = encoding.getIds();
-                    mask = encoding.getAttentionMask();
-                    if (ids.length > maxTokens) {
-                        LOG.debugf("Truncation: %d tokens -> %d (jingembed.max-tokens)", ids.length, maxTokens);
-                        ids = Arrays.copyOf(ids, maxTokens);
-                        mask = Arrays.copyOf(mask, maxTokens);
-                    }
-                }
-                idsList.add(ids);
-                maskList.add(mask);
-                counts[from + i] = ids.length;
-                maxLen = Math.max(maxLen, ids.length);
-            }
-
-            long[][] idsMatrix = BatchMath.pad(idsList, maxLen, 1L);   // 1 = pad_token_id
-            long[][] maskMatrix = BatchMath.pad(maskList, maxLen, 0L);
+            long[][] idsMatrix = BatchMath.pad(tok.ids(), maxLen(tok), 1L);   // 1 = pad_token_id
+            long[][] maskMatrix = BatchMath.pad(tok.masks(), maxLen(tok), 0L);
 
             try (OnnxTensor idsTensor = OnnxTensor.createTensor(env, idsMatrix);
                  OnnxTensor maskTensor = OnnxTensor.createTensor(env, maskMatrix);
@@ -363,16 +446,16 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
                 long[] shape = tensor.getInfo().getShape();
                 FloatBuffer buf = tensor.getFloatBuffer();
                 float[][] rows;
-                if (shape != null && shape.length == 3 && shape[0] == chunkSize && shape[2] == dim) {
+                if (shape != null && shape.length == 3 && shape[0] == chunk.size() && shape[2] == dim) {
                     // États cachés [n, seq, dim] : pooling CLS (premier token de chaque ligne).
-                    rows = BatchMath.readClsRows(buf, chunkSize, (int) shape[1], dim);
-                } else if (shape != null && shape.length == 2 && shape[0] == chunkSize && shape[1] == dim) {
+                    rows = BatchMath.readClsRows(buf, chunk.size(), (int) shape[1], dim);
+                } else if (shape != null && shape.length == 2 && shape[0] == chunk.size() && shape[1] == dim) {
                     // Vecteurs déjà poolés [n, dim] (dense_vecs des exports FlagEmbedding).
-                    rows = BatchMath.readPooledRows(buf, chunkSize, dim);
+                    rows = BatchMath.readPooledRows(buf, chunk.size(), dim);
                 } else {
                     throw new IllegalStateException("Forme de sortie inattendue " + Arrays.toString(shape)
-                            + " pour '" + outputName + "' — attendu [" + chunkSize + ", seq, " + dim
-                            + "] or [" + chunkSize + ", " + dim + "]");
+                            + " pour '" + outputName + "' — attendu [" + chunk.size() + ", seq, " + dim
+                            + "] or [" + chunk.size() + ", " + dim + "]");
                 }
                 for (float[] row : rows) {
                     // Normalisation L2 : no-op pour dense_vecs (déjà normalisé), nécessaire pour
@@ -386,6 +469,172 @@ public final class OnnxEmbeddingEngine implements EmbeddingEngine, AutoCloseable
             }
         }
         return new EmbeddingBatch(vectors, counts);
+    }
+
+    private SparseRun doEmbedSparse(List<String> texts) {
+        String out = headOutputs.get(OutputHeads.SPARSE);
+        int n = texts.size();
+        List<SparseVector> sparse = new ArrayList<>(n);
+        int[] counts = new int[n];
+        for (int from = 0; from < n; from += maxBatch) {
+            int to = Math.min(n, from + maxBatch);
+            List<String> chunk = texts.subList(from, to);
+            Tokenized tok = tokenizeChunk(chunk);
+            System.arraycopy(tok.counts(), 0, counts, from, tok.counts().length);
+            int maxLen = maxLen(tok);
+
+            long[][] idsMatrix = BatchMath.pad(tok.ids(), maxLen, 1L);
+            long[][] maskMatrix = BatchMath.pad(tok.masks(), maxLen, 0L);
+
+            try (OnnxTensor idsTensor = OnnxTensor.createTensor(env, idsMatrix);
+                 OnnxTensor maskTensor = OnnxTensor.createTensor(env, maskMatrix);
+                 OrtSession.Result result = session.run(
+                         Map.of(inputIdsName, idsTensor, attentionMaskName, maskTensor),
+                         Set.of(out))) {
+                Object value = result.get(out).orElseThrow(() -> new IllegalStateException(
+                        "Output '" + out + "' missing from the result — model outputs: "
+                                + session.getOutputNames()));
+                if (!(value instanceof OnnxTensor tensor)) {
+                    throw new IllegalStateException("Unexpected sparse output: " + value.getClass());
+                }
+                long[] shape = tensor.getInfo().getShape();
+                FloatBuffer buf = tensor.getFloatBuffer();
+                // Forme MESURÉE par introspection (2026-12-11, export gpahal int8) :
+                // [batch, seq, 1] — un poids lexical par position de token, à agréger par token_id.
+                if (shape == null || shape.length != 3 || shape[0] != chunk.size() || shape[2] != 1) {
+                    throw new IllegalStateException("Forme sparse inattendue " + Arrays.toString(shape)
+                            + " pour '" + out + "' — attendu [" + chunk.size() + ", seq, 1] "
+                            + "(introspection 2026-12-11)");
+                }
+                int seq = (int) shape[1];
+                for (int i = 0; i < chunk.size(); i++) {
+                    sparse.add(readSparseRow(buf, i, seq, tok.ids().get(i), tok.masks().get(i)));
+                }
+            } catch (IllegalStateException e) {
+                throw e;
+            } catch (Exception e) {
+                throw new IllegalStateException("ONNX sparse inference failed: " + e.getMessage(), e);
+            }
+        }
+        return new SparseRun(sparse, counts);
+    }
+
+    /**
+     * Lit la ligne sparse [seq, 1] (forme mesurée 2026-12-11) : un poids par position de
+     * token RÉEL, ReLU (ceinture — le graphe le fait déjà), agrégation par token_id
+     * (somme des poids des occurrences répétées), exclusion des tokens spéciaux XLM-R
+     * (0=cls, 1=pad, 2=sep, 3=unk), plafond des {@code sparseMaxEntries} poids les plus
+     * forts, tri par index croissant.
+     */
+    private SparseVector readSparseRow(FloatBuffer buf, int row, int seq, long[] ids, long[] mask) {
+        java.util.HashMap<Integer, Float> agg = new java.util.HashMap<>();
+        for (int t = 0; t < seq; t++) {
+            if (t >= mask.length || mask[t] != 1) {
+                continue;
+            }
+            int tokenId = (int) ids[t];
+            if (tokenId <= 3) {
+                continue; // tokens spéciaux XLM-R
+            }
+            float v = buf.get(row * seq + t);
+            if (v > 0) {
+                agg.merge(tokenId, v, Float::sum);
+            }
+        }
+        int keep = Math.min(sparseMaxEntries, agg.size());
+        if (keep == 0) {
+            return new SparseVector(new int[0], new float[0]);
+        }
+        // 1) Garde les `keep` poids les plus forts (tri par valeur décroissante).
+        var entries = new java.util.ArrayList<>(agg.entrySet());
+        entries.sort(java.util.Map.Entry.<Integer, Float>comparingByValue().reversed());
+        // 2) Tri final par index croissant (contrat de SparseVector).
+        var kept = new java.util.ArrayList<>(entries.subList(0, keep));
+        kept.sort(java.util.Map.Entry.comparingByKey());
+        int[] indices = new int[keep];
+        float[] values = new float[keep];
+        for (int k = 0; k < keep; k++) {
+            indices[k] = kept.get(k).getKey();
+            values[k] = kept.get(k).getValue();
+        }
+        return new SparseVector(indices, values);
+    }
+
+    private ColbertRun doEmbedColbert(List<String> texts) {
+        String out = headOutputs.get(OutputHeads.COLBERT);
+        int n = texts.size();
+        List<ColbertVector> colbert = new ArrayList<>(n);
+        int[] counts = new int[n];
+        for (int from = 0; from < n; from += colbertMaxBatch) {
+            int to = Math.min(n, from + colbertMaxBatch);
+            List<String> chunk = texts.subList(from, to);
+            Tokenized tok = tokenizeChunk(chunk);
+            System.arraycopy(tok.counts(), 0, counts, from, tok.counts().length);
+            int maxLen = maxLen(tok);
+
+            long[][] idsMatrix = BatchMath.pad(tok.ids(), maxLen, 1L);
+            long[][] maskMatrix = BatchMath.pad(tok.masks(), maxLen, 0L);
+
+            try (OnnxTensor idsTensor = OnnxTensor.createTensor(env, idsMatrix);
+                 OnnxTensor maskTensor = OnnxTensor.createTensor(env, maskMatrix);
+                 OrtSession.Result result = session.run(
+                         Map.of(inputIdsName, idsTensor, attentionMaskName, maskTensor),
+                         Set.of(out))) {
+                Object value = result.get(out).orElseThrow(() -> new IllegalStateException(
+                        "Output '" + out + "' missing from the result — model outputs: "
+                                + session.getOutputNames()));
+                if (!(value instanceof OnnxTensor tensor)) {
+                    throw new IllegalStateException("Unexpected colbert output: " + value.getClass());
+                }
+                long[] shape = tensor.getInfo().getShape();
+                FloatBuffer buf = tensor.getFloatBuffer();
+                // Forme MESURÉE (axe-memoire-analyse §1.6, 2026-12-07) : [batch, seq, 1024] f32.
+                if (shape == null || shape.length != 3 || shape[0] != chunk.size()) {
+                    throw new IllegalStateException("Forme colbert inattendue " + Arrays.toString(shape)
+                            + " pour '" + out + "' — attendu [" + chunk.size() + ", seq, " + dim + "]");
+                }
+                int seq = (int) shape[1];
+                for (int i = 0; i < chunk.size(); i++) {
+                    colbert.add(readColbertRow(buf, i, seq, tok.masks().get(i)));
+                }
+            } catch (IllegalStateException e) {
+                throw e;
+            } catch (Exception e) {
+                throw new IllegalStateException("ONNX colbert inference failed: " + e.getMessage(), e);
+            }
+        }
+        return new ColbertRun(colbert, counts);
+    }
+
+    /** Lit les vecteurs des tokens RÉELS seulement (masque == 1), normalisés L2 par token. */
+    private ColbertVector readColbertRow(FloatBuffer buf, int row, int seq, long[] mask) {
+        int real = 0;
+        for (int t = 0; t < seq; t++) {
+            if (t < mask.length && mask[t] == 1) {
+                real++;
+            }
+        }
+        float[][] vectors = new float[real][dim];
+        int w = 0;
+        for (int t = 0; t < seq; t++) {
+            if (t < mask.length && mask[t] == 1) {
+                int base = (row * seq + t) * dim;
+                float[] v = new float[dim];
+                for (int k = 0; k < dim; k++) {
+                    v[k] = buf.get(base + k);
+                }
+                vectors[w++] = Vectors.l2Normalize(v);
+            }
+        }
+        return new ColbertVector(vectors);
+    }
+
+    private static int maxLen(Tokenized tok) {
+        int max = 0;
+        for (long[] ids : tok.ids()) {
+            max = Math.max(max, ids.length);
+        }
+        return max;
     }
 
     @Override

@@ -323,20 +323,30 @@ Windows, CPU only; S1 = open-loop 3 req/s, S2 = closed-loop 16c × 512, S3 = ope
 | Server (version, precision) | S1 solo p50 | S2 throughput / p50 / p99 | S3 p50 (worst pass) | Rejected |
 |---|---|---|---|---|
 | **Jing-Embed int8** (bge-m3, int8) | **174-179 ms** | **7.4-7.9 texts/s** / 1.85-1.92 s / 2.2-2.8 s | **1.17 s** | **0** |
+| TEI 1.10.1 (bge-m3 fp32, CPU Docker) | 186-202 ms | 4.1-4.9 texts/s / 2.9-3.4 s / 3.4-6.1 s | 6.8 s | 0 |
 | Ollama 0.40.21 (bge-m3 F16) | 273-280 ms | 2.7-4.2 texts/s / 3.4-3.8 s / 4.3-63.7 s | 12.6 s | 0 |
 | fastembed 0.9.1 (bge-m3 fp32) | 383-901 ms | 4.7-5.2 texts/s / 2.6-2.9 s / 3.9-4.3 s | 5.1 s | 0 |
 | torch 2.15 fp32 (sentence-transformers) | 14-30 s (saturated) | 1.9-2.0 texts/s / 6.8-7.4 s / 10.0-10.7 s | 52.0 s | 0 |
-| TEI 1.10.x | not measured (Docker/WSL2 blocked by the local sandbox — dated, documented) | — | — | — |
 
-Precision notes (60-text corpus FR/EN/ZH, 2026-12-09): fastembed-CLS ↔ torch-CLS =
-cos 1.000000 (official recipe reproduced); Ollama F16 ↔ fp32 = 0.99999. **Jing int8
-serves the pinned export's dedicated `dense_vecs` output — cos ≈ 0.983 vs the official
-fp32 CLS space** (same order as CrispEmbed Q8_0, measured 2026-12-08): never mix the
-two spaces in one index. Honest ranking: **on this machine, at this date, Jing-Embed
-is the fastest of the measured servers on all three scenarios** (dynamic batching vs
+TEI measured 2026-12-11 (same machine, same protocol — Jing/Ollama/fastembed/torch cells
+are the 2026-12-09 campaign; days differ, documented). TEI image pinned
+`cpu-1.10.1` (2026-12-02), model BAAI/bge-m3 fp32 revision `5617a9f6…`, pooling cls.
+Fairness reserves: TEI runs in Docker Desktop/WSL2 (its only Windows path), serves fp32
+(~2.3 GB weights vs our int8 ~570 MB), and its CPU ORT backend caps the hardware batch at
+8 sequences (TEI's own logs) vs our 64 — see
+`docs/passe-excellence-2026-12-10/tei-analyse-agent.md`.
+
+Precision notes (60-text corpus FR/EN/ZH, 2026-12-09, + TEI 2026-12-11):
+fastembed-CLS ↔ torch-CLS = cos 1.000000 (official recipe reproduced);
+**TEI fp32 ↔ torch-CLS = cos 0.999999999998** (chain validated); Ollama F16 ↔ fp32 =
+0.99999. **Jing int8 serves the pinned export's dedicated `dense_vecs` output — cos ≈
+0.983 vs the official fp32 CLS space** (same order as CrispEmbed Q8_0, measured
+2026-12-08): never mix the two spaces in one index. Honest ranking: **on this machine,
+at these dates, Jing-Embed is the fastest of the 5 measured servers on all three
+scenarios** (TEI included since 2026-12-11; dynamic batching vs TEI's ORT batch cap of 8,
 Ollama's FIFO queue and no in-process batching at all) — « fastest in the world » is
-still not demonstrable from a single machine: TEI remains to be measured, and external
-reproduction with this protocol is invited.
+still not demonstrable from a single machine: external reproduction with this protocol
+is invited.
 
 Concurrent requests are merged into **dynamic batches** (one network pass for N waiting
 requests, `jingembed.batching.*`, on by default). Without it, the same load was rejected

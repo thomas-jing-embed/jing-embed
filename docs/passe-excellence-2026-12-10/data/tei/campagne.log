@@ -1,0 +1,278 @@
+﻿[2026-12-10T13:19:24.1608879+01:00] verrou acquis (16704)
+[2026-12-10T13:19:26.9396923+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-10T13:19:28.4974686+01:00] moteur docker OK (29.0.1)
+[2026-12-10T13:19:28.5011682+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-10T13:21:03.8894469+01:00] image presente
+[2026-12-10T13:21:05.3529153+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-10T14:11:06.7370500+01:00] EXCEPTION: modele non charge en 50 min
+[2026-12-10T14:11:08.9070333+01:00] conteneur arrete
+[2026-12-10T14:11:08.9374385+01:00] verrou libere
+[2026-12-10T14:11:08.9530498+01:00] STATUT FINAL: CAMPAGNE-FAILED: timeout-modele
+[2026-12-10T17:12:29.9314751+01:00] verrou acquis (23176)
+[2026-12-10T17:12:32.3743486+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-10T17:12:33.7191230+01:00] moteur docker OK (29.0.1)
+[2026-12-10T17:12:33.7372124+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-10T17:12:34.9356826+01:00] image presente
+[2026-12-10T17:12:34.9489631+01:00] telechargement config.json ...
+[2026-12-10T17:12:35.6298975+01:00] config.json OK (687 octets)
+[2026-12-10T17:12:35.6319914+01:00] telechargement config_sentence_transformers.json ...
+[2026-12-10T17:12:35.8796963+01:00] config_sentence_transformers.json OK (123 octets)
+[2026-12-10T17:12:35.8839667+01:00] telechargement sentence_bert_config.json ...
+[2026-12-10T17:12:36.1612073+01:00] sentence_bert_config.json OK (54 octets)
+[2026-12-10T17:12:36.1669701+01:00] telechargement tokenizer.json ...
+[2026-12-10T17:12:47.1336826+01:00] tokenizer.json OK (17098108 octets)
+[2026-12-10T17:12:47.1403325+01:00] telechargement tokenizer_config.json ...
+[2026-12-10T17:12:47.4338146+01:00] tokenizer_config.json OK (444 octets)
+[2026-12-10T17:12:47.4403734+01:00] telechargement 1_Pooling/config.json ...
+[2026-12-10T17:12:47.8570498+01:00] 1_Pooling/config.json OK (191 octets)
+[2026-12-10T17:12:47.8625284+01:00] telechargement onnx/model.onnx ...
+[2026-12-10T17:12:48.9013099+01:00] onnx/model.onnx OK (724923 octets)
+[2026-12-10T17:12:48.9079098+01:00] telechargement onnx/model.onnx_data ...
+[2026-12-10T17:34:03.4741156+01:00] onnx/model.onnx_data OK (2266820608 octets)
+[2026-12-10T17:34:03.4782359+01:00] modele pre-telecharge sur l hote
+[2026-12-10T17:34:04.5855592+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-10T17:46:22.1949345+01:00] EXCEPTION: modele non charge en 12 min
+[2026-12-10T17:46:22.3437680+01:00] conteneur arrete
+[2026-12-10T17:46:22.3590952+01:00] verrou libere
+[2026-12-10T17:46:22.3617811+01:00] STATUT FINAL: CAMPAGNE-FAILED: timeout-modele
+[2026-12-10T21:31:45.1984424+01:00] verrou acquis (16976)
+[2026-12-10T21:31:47.5557779+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-10T21:31:47.5667282+01:00] .wslconfig modifie (memory=12GB)  wsl --shutdown pour appliquer
+[2026-12-10T21:33:17.5822847+01:00] demarrage Docker Desktop...
+[2026-12-10T21:36:44.1929794+01:00] moteur docker OK (29.0.1)
+[2026-12-10T21:36:44.2075872+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-10T21:36:46.7260589+01:00] image presente
+[2026-12-10T21:36:46.7822555+01:00] telechargement config.json ...
+[2026-12-10T21:36:47.4211089+01:00] config.json OK (687 octets)
+[2026-12-10T21:36:47.4293000+01:00] telechargement config_sentence_transformers.json ...
+[2026-12-10T21:36:47.7649422+01:00] config_sentence_transformers.json OK (123 octets)
+[2026-12-10T21:36:47.7730382+01:00] telechargement sentence_bert_config.json ...
+[2026-12-10T21:36:48.0416293+01:00] sentence_bert_config.json OK (54 octets)
+[2026-12-10T21:36:48.0481594+01:00] telechargement tokenizer.json ...
+[2026-12-10T21:36:48.7606451+01:00] tokenizer.json OK (17098108 octets)
+[2026-12-10T21:36:48.7680545+01:00] telechargement tokenizer_config.json ...
+[2026-12-10T21:36:49.0490126+01:00] tokenizer_config.json OK (444 octets)
+[2026-12-10T21:36:49.0588443+01:00] telechargement 1_Pooling/config.json ...
+[2026-12-10T21:36:49.3251408+01:00] 1_Pooling/config.json OK (191 octets)
+[2026-12-10T21:36:49.3358125+01:00] onnx/model.onnx deja en cache (724923 octets)
+[2026-12-10T21:36:49.3510793+01:00] onnx/model.onnx_data deja en cache (2266820608 octets)
+[2026-12-10T21:36:49.3552882+01:00] modele pre-telecharge sur l hote
+[2026-12-10T21:36:50.1523216+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-10T21:36:50.5300213+01:00] attente modele... t+0s
+[2026-12-10T21:44:08.9007694+01:00] modele pret apres 7.3 min
+[2026-12-10T21:44:09.3890183+01:00] EXCEPTION: Le serveur distant a retourné une erreur : (404) Introuvable.
+[2026-12-10T21:44:16.6904449+01:00] conteneur arrete
+[2026-12-10T21:44:16.7566008+01:00] verrou libere
+[2026-12-10T21:44:16.7629523+01:00] STATUT FINAL: CAMPAGNE-NON-EXECUTEE
+[2026-12-10T21:56:59.2627860+01:00] verrou acquis (20408)
+[2026-12-10T21:57:01.7848939+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-10T21:57:02.8269910+01:00] moteur docker OK (29.0.1)
+[2026-12-10T21:57:02.8320045+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-10T21:57:04.1053985+01:00] image presente
+[2026-12-10T21:57:04.1315729+01:00] telechargement config.json ...
+[2026-12-10T21:57:04.4980030+01:00] config.json OK (687 octets)
+[2026-12-10T21:57:04.5030512+01:00] telechargement config_sentence_transformers.json ...
+[2026-12-10T21:57:04.7652946+01:00] config_sentence_transformers.json OK (123 octets)
+[2026-12-10T21:57:04.7708123+01:00] telechargement sentence_bert_config.json ...
+[2026-12-10T21:57:05.2053285+01:00] sentence_bert_config.json OK (54 octets)
+[2026-12-10T21:57:05.2079729+01:00] telechargement tokenizer.json ...
+[2026-12-10T21:57:05.7948616+01:00] tokenizer.json OK (17098108 octets)
+[2026-12-10T21:57:05.7948616+01:00] telechargement tokenizer_config.json ...
+[2026-12-10T21:57:06.0291357+01:00] tokenizer_config.json OK (444 octets)
+[2026-12-10T21:57:06.0328163+01:00] telechargement 1_Pooling/config.json ...
+[2026-12-10T21:57:06.3520471+01:00] 1_Pooling/config.json OK (191 octets)
+[2026-12-10T21:57:06.3624212+01:00] onnx/model.onnx deja en cache (724923 octets)
+[2026-12-10T21:57:06.3713526+01:00] onnx/model.onnx_data deja en cache (2266820608 octets)
+[2026-12-10T21:57:06.3741114+01:00] modele pre-telecharge sur l hote
+[2026-12-10T21:57:07.2901077+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-10T21:57:07.6345808+01:00] attente modele... t+0s
+[2026-12-10T22:04:44.9440977+01:00] modele pret apres 7.6 min
+[2026-12-10T22:04:45.5752002+01:00] EXCEPTION: Le serveur distant a retourné une erreur : (404) Introuvable.
+[2026-12-10T22:04:50.6176186+01:00] conteneur arrete
+[2026-12-10T22:04:50.6740150+01:00] verrou libere
+[2026-12-10T22:04:50.6809943+01:00] STATUT FINAL: CAMPAGNE-FAILED: Le serveur distant a retourné une erreur : (404) Introuvable.
+[2026-12-10T22:20:28.8140135+01:00] verrou acquis (6664)
+[2026-12-10T22:20:31.1466122+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-10T22:20:32.3197518+01:00] moteur docker OK (29.0.1)
+[2026-12-10T22:20:32.3230021+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-10T22:20:34.2570602+01:00] image presente
+[2026-12-10T22:20:34.2940896+01:00] telechargement config.json ...
+[2026-12-10T22:20:34.6408162+01:00] config.json OK (687 octets)
+[2026-12-10T22:20:34.6502545+01:00] telechargement config_sentence_transformers.json ...
+[2026-12-10T22:20:34.8851579+01:00] config_sentence_transformers.json OK (123 octets)
+[2026-12-10T22:20:34.8944527+01:00] telechargement sentence_bert_config.json ...
+[2026-12-10T22:20:35.3978303+01:00] sentence_bert_config.json OK (54 octets)
+[2026-12-10T22:20:35.4003959+01:00] telechargement tokenizer.json ...
+[2026-12-10T22:20:35.9523366+01:00] tokenizer.json OK (17098108 octets)
+[2026-12-10T22:20:35.9574225+01:00] telechargement tokenizer_config.json ...
+[2026-12-10T22:20:36.4305971+01:00] tokenizer_config.json OK (444 octets)
+[2026-12-10T22:20:36.4374334+01:00] telechargement 1_Pooling/config.json ...
+[2026-12-10T22:20:36.8343619+01:00] 1_Pooling/config.json OK (191 octets)
+[2026-12-10T22:20:36.8405606+01:00] onnx/model.onnx deja en cache (724923 octets)
+[2026-12-10T22:20:36.8494814+01:00] onnx/model.onnx_data deja en cache (2266820608 octets)
+[2026-12-10T22:20:36.8530013+01:00] modele pre-telecharge sur l hote
+[2026-12-10T22:20:37.6889584+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-10T22:20:37.9083521+01:00] attente modele... t+0s
+[2026-12-10T22:28:34.5128588+01:00] modele pret apres 7.9 min
+[2026-12-10T22:28:45.2560932+01:00] smoke tentative 1/12 : code 404  attente 5 s
+[2026-12-10T22:28:50.4010329+01:00] smoke tentative 2/12 : code 404  attente 5 s
+[2026-12-10T22:28:55.5393981+01:00] smoke tentative 3/12 : code 404  attente 5 s
+[2026-12-10T22:29:00.7355096+01:00] smoke tentative 4/12 : code 404  attente 5 s
+[2026-12-10T22:29:05.8871381+01:00] smoke tentative 5/12 : code 404  attente 5 s
+[2026-12-10T22:29:11.0399552+01:00] smoke tentative 6/12 : code 404  attente 5 s
+[2026-12-10T22:29:16.1801238+01:00] smoke tentative 7/12 : code 404  attente 5 s
+[2026-12-10T22:29:21.4317173+01:00] smoke tentative 8/12 : code 404  attente 5 s
+[2026-12-10T22:29:26.5627037+01:00] smoke tentative 9/12 : code 404  attente 5 s
+[2026-12-10T22:29:31.7106414+01:00] smoke tentative 10/12 : code 404  attente 5 s
+[2026-12-10T22:29:36.8471098+01:00] smoke tentative 11/12 : code 404  attente 5 s
+[2026-12-10T22:29:41.9875755+01:00] smoke tentative 12/12 : code 404  attente 5 s
+[2026-12-10T22:29:47.0322989+01:00] EXCEPTION: smoke /v1/embeddings toujours indisponible
+[2026-12-10T22:29:54.8566146+01:00] conteneur arrete
+[2026-12-10T22:29:54.9503407+01:00] verrou libere
+[2026-12-10T22:29:54.9580204+01:00] STATUT FINAL: CAMPAGNE-FAILED: smoke-404
+[2026-12-10T22:56:33.9008564+01:00] verrou acquis (9052)
+[2026-12-10T22:56:36.3800098+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-10T22:56:37.6242263+01:00] moteur docker OK (29.0.1)
+[2026-12-10T22:56:37.6269138+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-10T22:56:38.8892064+01:00] image presente
+[2026-12-10T22:56:38.9228733+01:00] telechargement config.json ...
+[2026-12-10T22:56:39.2576729+01:00] config.json OK (687 octets)
+[2026-12-10T22:56:39.2576729+01:00] telechargement config_sentence_transformers.json ...
+[2026-12-10T22:56:39.5053324+01:00] config_sentence_transformers.json OK (123 octets)
+[2026-12-10T22:56:39.5053324+01:00] telechargement sentence_bert_config.json ...
+[2026-12-10T22:56:39.8703416+01:00] sentence_bert_config.json OK (54 octets)
+[2026-12-10T22:56:39.8759557+01:00] telechargement tokenizer.json ...
+[2026-12-10T22:56:40.2370517+01:00] tokenizer.json OK (17098108 octets)
+[2026-12-10T22:56:40.2418355+01:00] telechargement tokenizer_config.json ...
+[2026-12-10T22:56:40.4802634+01:00] tokenizer_config.json OK (444 octets)
+[2026-12-10T22:56:40.4838819+01:00] telechargement 1_Pooling/config.json ...
+[2026-12-10T22:56:40.8051665+01:00] 1_Pooling/config.json OK (191 octets)
+[2026-12-10T22:56:40.8138129+01:00] onnx/model.onnx deja en cache (724923 octets)
+[2026-12-10T22:56:40.8201797+01:00] onnx/model.onnx_data deja en cache (2266820608 octets)
+[2026-12-10T22:56:40.8201797+01:00] modele pre-telecharge sur l hote
+[2026-12-10T22:56:41.9179433+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-10T22:56:42.2031874+01:00] attente modele... t+0s
+[2026-12-10T23:12:14.8107629+01:00] EXCEPTION: modele non charge en 15 min
+[2026-12-10T23:12:26.7700601+01:00] conteneur arrete
+[2026-12-10T23:12:26.8823039+01:00] verrou libere
+[2026-12-10T23:12:26.8871537+01:00] STATUT FINAL: CAMPAGNE-FAILED: timeout-modele
+[2026-12-10T23:43:28.4809565+01:00] verrou acquis (20056)
+[2026-12-10T23:43:30.7251092+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-10T23:43:31.9840500+01:00] moteur docker OK (29.0.1)
+[2026-12-10T23:43:31.9878351+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-10T23:43:33.2610609+01:00] image presente
+[2026-12-10T23:43:33.2907673+01:00] telechargement config.json ...
+[2026-12-10T23:43:33.7398004+01:00] config.json OK (687 octets)
+[2026-12-10T23:43:33.7477681+01:00] telechargement config_sentence_transformers.json ...
+[2026-12-10T23:43:34.0057499+01:00] config_sentence_transformers.json OK (123 octets)
+[2026-12-10T23:43:34.0106064+01:00] telechargement sentence_bert_config.json ...
+[2026-12-10T23:43:34.2436954+01:00] sentence_bert_config.json OK (54 octets)
+[2026-12-10T23:43:34.2507044+01:00] telechargement tokenizer.json ...
+[2026-12-10T23:43:34.5982942+01:00] tokenizer.json OK (17098108 octets)
+[2026-12-10T23:43:34.6003748+01:00] telechargement tokenizer_config.json ...
+[2026-12-10T23:43:35.0421906+01:00] tokenizer_config.json OK (444 octets)
+[2026-12-10T23:43:35.0504329+01:00] telechargement 1_Pooling/config.json ...
+[2026-12-10T23:43:35.2800334+01:00] 1_Pooling/config.json OK (191 octets)
+[2026-12-10T23:43:35.2839923+01:00] onnx/model.onnx deja en cache (724923 octets)
+[2026-12-10T23:43:35.2917970+01:00] onnx/model.onnx_data deja en cache (2266820608 octets)
+[2026-12-10T23:43:35.2958880+01:00] modele pre-telecharge sur l hote
+[2026-12-10T23:43:36.3190232+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-10T23:43:36.5943444+01:00] attente modele (essai 1/2)... t+0s
+[2026-12-10T23:53:01.9023747+01:00] modele pret apres 9.4 min
+[2026-12-10T23:53:12.4726019+01:00] smoke tentative 1/12 : code 404  attente 5 s
+[2026-12-10T23:53:17.6175444+01:00] smoke tentative 2/12 : code 404  attente 5 s
+[2026-12-10T23:53:22.7688180+01:00] smoke tentative 3/12 : code 404  attente 5 s
+[2026-12-10T23:53:28.2303505+01:00] smoke tentative 4/12 : code 404  attente 5 s
+[2026-12-10T23:53:33.3795908+01:00] smoke tentative 5/12 : code 404  attente 5 s
+[2026-12-10T23:53:38.5288793+01:00] smoke tentative 6/12 : code 404  attente 5 s
+[2026-12-10T23:53:43.6793903+01:00] smoke tentative 7/12 : code 404  attente 5 s
+[2026-12-10T23:53:48.8168726+01:00] smoke tentative 8/12 : code 404  attente 5 s
+[2026-12-10T23:53:53.9668529+01:00] smoke tentative 9/12 : code 404  attente 5 s
+[2026-12-10T23:53:59.2022816+01:00] smoke tentative 10/12 : code 404  attente 5 s
+[2026-12-10T23:54:04.5854039+01:00] smoke tentative 11/12 : code 404  attente 5 s
+[2026-12-10T23:54:10.0007794+01:00] smoke tentative 12/12 : code 404  attente 5 s
+[2026-12-10T23:54:15.0185351+01:00] EXCEPTION: smoke /v1/embeddings toujours indisponible
+[2026-12-10T23:54:21.3429355+01:00] conteneur arrete
+[2026-12-10T23:54:21.3829400+01:00] verrou libere
+[2026-12-10T23:54:21.3932474+01:00] STATUT FINAL: CAMPAGNE-FAILED: smoke-404
+[2026-12-11T08:43:12.0603943+01:00] verrou acquis (24908)
+[2026-12-11T08:43:14.0355375+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-11T08:43:14.9961653+01:00] demarrage Docker Desktop...
+[2026-12-11T08:43:37.9169216+01:00] moteur docker OK (29.0.1)
+[2026-12-11T08:43:37.9293990+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-11T08:43:39.5103731+01:00] image presente
+[2026-12-11T08:43:39.5343687+01:00] telechargement config.json ...
+[2026-12-11T08:43:39.9206615+01:00] config.json OK (687 octets)
+[2026-12-11T08:43:39.9284985+01:00] telechargement config_sentence_transformers.json ...
+[2026-12-11T08:43:40.2068132+01:00] config_sentence_transformers.json OK (123 octets)
+[2026-12-11T08:43:40.2127488+01:00] telechargement sentence_bert_config.json ...
+[2026-12-11T08:43:40.4992854+01:00] sentence_bert_config.json OK (54 octets)
+[2026-12-11T08:43:40.5075924+01:00] telechargement tokenizer.json ...
+[2026-12-11T08:43:40.8996469+01:00] tokenizer.json OK (17098108 octets)
+[2026-12-11T08:43:40.9092507+01:00] telechargement tokenizer_config.json ...
+[2026-12-11T08:43:41.2305528+01:00] tokenizer_config.json OK (444 octets)
+[2026-12-11T08:43:41.2382685+01:00] telechargement 1_Pooling/config.json ...
+[2026-12-11T08:43:41.5561117+01:00] 1_Pooling/config.json OK (191 octets)
+[2026-12-11T08:43:41.5692511+01:00] onnx/model.onnx deja en cache (724923 octets)
+[2026-12-11T08:43:41.5825192+01:00] onnx/model.onnx_data deja en cache (2266820608 octets)
+[2026-12-11T08:43:41.5857907+01:00] modele pre-telecharge sur l hote
+[2026-12-11T08:43:42.5593397+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-11T08:43:42.8821032+01:00] attente modele (essai 1/2)... t+0s
+[2026-12-11T08:58:28.8502119+01:00] modele pret apres 14.8 min
+[2026-12-11T08:58:59.9895465+01:00] smoke: dim=1024 tokens=5 (attendu 1024) apres 1 tentative(s)
+[2026-12-11T08:59:00.0390317+01:00] chauffe (open-loop 3 req/s x 50)...
+[2026-12-11T08:59:06.9086215+01:00] matrice s1 rep 1/3 ...
+[2026-12-11T08:59:07.6387067+01:00] matrice s1 rep 2/3 ...
+[2026-12-11T08:59:07.9024122+01:00] matrice s1 rep 3/3 ...
+[2026-12-11T08:59:08.1392691+01:00] matrice s3 rep 1/3 ...
+[2026-12-11T08:59:08.7613827+01:00] matrice s3 rep 2/3 ...
+[2026-12-11T08:59:08.9698783+01:00] matrice s3 rep 3/3 ...
+[2026-12-11T08:59:09.1397177+01:00] matrice s2 rep 1/3 (16c x 512 + docker stats)...
+[2026-12-11T08:59:16.6103045+01:00] matrice s2 rep 2/3 (16c x 512 + docker stats)...
+[2026-12-11T08:59:18.2493358+01:00] matrice s2 rep 3/3 (16c x 512 + docker stats)...
+[2026-12-11T08:59:19.5620523+01:00] matrice terminee (9 runs)
+[2026-12-11T08:59:19.5695832+01:00] corpus 60 textes (precision)...
+[2026-12-11T08:59:20.7256353+01:00] logs captures
+[2026-12-11T08:59:39.5235050+01:00] conteneur arrete
+[2026-12-11T08:59:39.9929752+01:00] verrou libere
+[2026-12-11T08:59:40.0163155+01:00] STATUT FINAL: CAMPAGNE-OK
+[2026-12-11T09:06:46.6960634+01:00] verrou acquis (11308)
+[2026-12-11T09:06:51.0056085+01:00] machine: AMD Ryzen 5 7520U with Radeon Graphics          / 15.3 Go RAM
+[2026-12-11T09:06:52.6438811+01:00] moteur docker OK (29.0.1)
+[2026-12-11T09:06:52.6466856+01:00] docker pull ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1 ...
+[2026-12-11T09:06:54.9660440+01:00] image presente
+[2026-12-11T09:06:54.9963836+01:00] telechargement config.json ...
+[2026-12-11T09:06:55.5603423+01:00] config.json OK (687 octets)
+[2026-12-11T09:06:55.5653425+01:00] telechargement config_sentence_transformers.json ...
+[2026-12-11T09:06:55.8852606+01:00] config_sentence_transformers.json OK (123 octets)
+[2026-12-11T09:06:55.8884651+01:00] telechargement sentence_bert_config.json ...
+[2026-12-11T09:06:56.2001065+01:00] sentence_bert_config.json OK (54 octets)
+[2026-12-11T09:06:56.2073217+01:00] telechargement tokenizer.json ...
+[2026-12-11T09:06:57.1245715+01:00] tokenizer.json OK (17098108 octets)
+[2026-12-11T09:06:57.1307955+01:00] telechargement tokenizer_config.json ...
+[2026-12-11T09:06:57.4865105+01:00] tokenizer_config.json OK (444 octets)
+[2026-12-11T09:06:57.4910414+01:00] telechargement 1_Pooling/config.json ...
+[2026-12-11T09:06:57.8918706+01:00] 1_Pooling/config.json OK (191 octets)
+[2026-12-11T09:06:57.8993735+01:00] onnx/model.onnx deja en cache (724923 octets)
+[2026-12-11T09:06:57.9061328+01:00] onnx/model.onnx_data deja en cache (2266820608 octets)
+[2026-12-11T09:06:57.9114678+01:00] modele pre-telecharge sur l hote
+[2026-12-11T09:06:58.9135367+01:00] conteneur demarre (tei-bge-m3)
+[2026-12-11T09:06:59.1700550+01:00] attente modele (essai 1/2)... t+0s
+[2026-12-11T09:19:33.1199784+01:00] modele pret apres 12.6 min
+[2026-12-11T09:20:10.1664511+01:00] smoke: dim=1024 tokens=5 (attendu 1024) apres 1 tentative(s)
+[2026-12-11T09:20:10.2548739+01:00] chauffe (open-loop 3 req/s x 50)...
+[2026-12-11T09:21:00.8434607+01:00] matrice s1 rep 1/3 ...
+[2026-12-11T09:21:44.5490784+01:00] matrice s1 rep 2/3 ...
+[2026-12-11T09:22:29.0925762+01:00] matrice s1 rep 3/3 ...
+[2026-12-11T09:23:58.5027855+01:00] matrice s3 rep 1/3 ...
+[2026-12-11T09:25:39.3017477+01:00] matrice s3 rep 2/3 ...
+[2026-12-11T09:27:06.9268214+01:00] matrice s3 rep 3/3 ...
+[2026-12-11T09:27:48.1975887+01:00] matrice s2 rep 1/3 (16c x 512 + docker stats)...
+[2026-12-11T09:29:41.1426292+01:00] matrice s2 rep 2/3 (16c x 512 + docker stats)...
+[2026-12-11T09:31:16.5487197+01:00] matrice s2 rep 3/3 (16c x 512 + docker stats)...
+[2026-12-11T09:32:59.8599673+01:00] matrice terminee (9 runs)
+[2026-12-11T09:32:59.8629699+01:00] corpus 60 textes (precision)...
+[2026-12-11T09:33:18.7713285+01:00] logs captures
+[2026-12-11T09:33:23.0242650+01:00] conteneur arrete
+[2026-12-11T09:33:23.0375173+01:00] verrou libere
+[2026-12-11T09:33:23.0405725+01:00] STATUT FINAL: CAMPAGNE-OK

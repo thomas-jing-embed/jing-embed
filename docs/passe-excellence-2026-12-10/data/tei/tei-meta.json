@@ -1,0 +1,11 @@
+﻿{
+    "generatedAt":  "2026-12-11T09:06:46.7133426+01:00",
+    "hostname":  "THOMAS",
+    "cpu":  "AMD Ryzen 5 7520U with Radeon Graphics         ",
+    "ramGB":  15.3,
+    "gitCommit":  "75b19f7523de277d778b42af87e2d7ab69805592",
+    "disk":  "Erreur : 5 : Accès refusé.",
+    "image":  "ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1",
+    "model":  "BAAI/bge-m3",
+    "revision":  "5617a9f61b028005a4858fdac845db406aefb181"
+}

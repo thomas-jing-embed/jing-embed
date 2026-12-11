@@ -4,6 +4,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
@@ -23,7 +24,7 @@ import io.jingembed.model.ModelConfig;
  * vers un moteur sans valeur sémantique. La configuration est validée au démarrage.
  */
 @ApplicationScoped
-public class DelegatingEmbeddingEngine implements EmbeddingEngine {
+public class DelegatingEmbeddingEngine implements MultiHeadEmbeddingEngine {
 
     private static final Logger LOG = Logger.getLogger(DelegatingEmbeddingEngine.class);
 
@@ -261,5 +262,21 @@ public class DelegatingEmbeddingEngine implements EmbeddingEngine {
     @Override
     public EmbeddingBatch embedBatch(List<String> texts) {
         return delegate.embedBatch(texts);
+    }
+
+    @Override
+    public Set<OutputHeads> availableHeads() {
+        if (delegate instanceof MultiHeadEmbeddingEngine multi) {
+            return multi.availableHeads();
+        }
+        return Set.of();
+    }
+
+    @Override
+    public HeadBatch embedHeads(List<String> texts, OutputHeads head) {
+        if (delegate instanceof MultiHeadEmbeddingEngine multi) {
+            return multi.embedHeads(texts, head);
+        }
+        throw new IllegalArgumentException("Head " + head + " unavailable — engine without multi-head support");
     }
 }

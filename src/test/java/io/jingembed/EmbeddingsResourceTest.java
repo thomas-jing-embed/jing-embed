@@ -179,7 +179,8 @@ public class EmbeddingsResourceTest {
                 .then()
                 .statusCode(400)
                 .body("error.message", equalTo(
-                        "encoding_format sparse is not supported by this engine (available: float)"));
+                        "encoding_format sparse is not available in this model — available heads: [] "
+                                + "(the official fp32 BAAI/bge-m3 serves dense only)"));
     }
 
     @Test
@@ -191,7 +192,8 @@ public class EmbeddingsResourceTest {
                 .then()
                 .statusCode(400)
                 .body("error.message", equalTo(
-                        "encoding_format multivector is not supported by this engine (available: float)"));
+                        "encoding_format multivector is not available in this model — available heads: [] "
+                                + "(the official fp32 BAAI/bge-m3 serves dense only)"));
     }
 
     @Test

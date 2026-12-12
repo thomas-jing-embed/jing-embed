@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const destDir = process.argv[2] || 'docs/passe-excellence-2026-12-10/data/introspection';
 const files = [
-  { name: 'model_quantized.onnx', sha256: '16de7ea1146ca427e13938ec3e9abfdcaff0e6ac76434cd693ac35d761250bcb' },
+  { name: 'model_quantized.onnx', sha256: '16de7ea1146ca427e14938ec3e9abfdcaff0e6ac76434cd693ac35d761250bcb' },
   { name: 'tokenizer.json', sha256: '249df0778f236f6ece390de0de746838ef25b9d6954b68c2ee71249e0a9d8fd4' },
   { name: 'sentencepiece.bpe.model', sha256: 'cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865' },
 ];

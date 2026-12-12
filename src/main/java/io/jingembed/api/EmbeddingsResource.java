@@ -102,8 +102,11 @@ public class EmbeddingsResource {
                 data.add(EmbeddingsResponse.Data.dense(i, batch.vectors().get(i)));
                 tokens += batch.tokenCounts()[i];
             }
+            // usage.truncated : vrai si AU MOINS un texte a été tronqué à max-tokens —
+            // le défaut silencieux d'agent-26 est corrigé ici (jamais de troncature muette).
             return new EmbeddingsResponse("list", data, engine.name(),
-                    Map.of("prompt_tokens", tokens, "total_tokens", tokens));
+                    Map.of("prompt_tokens", tokens, "total_tokens", tokens,
+                            "truncated", batch.anyTruncated()));
         }
         // Têtes sparse/colbert (v0.3) : jamais de repli silencieux vers le dense — le moteur
         // doit déclarer la tête disponible, sinon 400 explicite nommant les sorties réelles.
@@ -139,7 +142,8 @@ public class EmbeddingsResource {
             tokens += batch.tokenCounts()[i];
         }
         return new EmbeddingsResponse("list", data, engine.name(),
-                Map.of("prompt_tokens", tokens, "total_tokens", tokens));
+                Map.of("prompt_tokens", tokens, "total_tokens", tokens,
+                        "truncated", batch.anyTruncated()));
     }
 
     @GET

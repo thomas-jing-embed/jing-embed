@@ -9,7 +9,13 @@ import java.util.Objects;
  * du 2026-12-07 et ses ~128 MiB d'arène par lot de 64 mesurés).
  */
 public record HeadBatch(OutputHeads head, List<float[]> dense, List<SparseVector> sparse,
-                        List<ColbertVector> colbert, int[] tokenCounts) {
+                        List<ColbertVector> colbert, int[] tokenCounts, boolean[] truncated) {
+
+    /** Constructeur de compatibilité : aucune entrée tronquée. */
+    public HeadBatch(OutputHeads head, List<float[]> dense, List<SparseVector> sparse,
+                     List<ColbertVector> colbert, int[] tokenCounts) {
+        this(head, dense, sparse, colbert, tokenCounts, new boolean[tokenCounts.length]);
+    }
 
     public HeadBatch {
         Objects.requireNonNull(head, "head");
@@ -17,6 +23,17 @@ public record HeadBatch(OutputHeads head, List<float[]> dense, List<SparseVector
         sparse = List.copyOf(Objects.requireNonNull(sparse, "sparse"));
         colbert = List.copyOf(Objects.requireNonNull(colbert, "colbert"));
         tokenCounts = Objects.requireNonNull(tokenCounts, "tokenCounts").clone();
+        truncated = Objects.requireNonNull(truncated, "truncated").clone();
+    }
+
+    /** Vrai si au moins une entrée du lot a été tronquée. */
+    public boolean anyTruncated() {
+        for (boolean t : truncated) {
+            if (t) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Nombre d'entrées du lot (selon la tête). */

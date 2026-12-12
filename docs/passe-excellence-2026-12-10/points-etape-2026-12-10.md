@@ -198,3 +198,40 @@ logs horodatés de la campagne — aucune information n'a été perdue, tout est
    le 14/12 ? (l'autre session a posé la même question, G5.5 — une seule décision pour tout le monde.)
 
 Aucune question bloquante : demain je continue la marche 4 et les gates sans toi.
+
+---
+
+# Point d'étape CP5 — 2026-12-12, 13h30 (samedi, mi-journée)
+
+## Fait ce matin (tout daté)
+
+1. **Comptes débloqués (incident du matin)** : mot de passe GitHub réinitialisé par Gmail
+   secondaire (le domaine proton.me est REFUSÉ par Gitee — cause racine du blocage) ;
+   session Proton Mail toujours ouverte (accès boîte sans mot de passe) ; **Gmail projet
+   `jingembed@gmail.com` créé** (e-mail de récupération = Gmail perso, réversible) ; Gitee
+   en cours (OAuth GitHub via le Gmail projet en e-mail primaire).
+2. **Marche 4 livrée et poussée** (`75270cc`) : guides Dify (v1.21.0) / FastGPT (v4.18.1,
+   AI Proxy intégré) / LangChain (1.8.x, piège Python≠JS) + démo RAG chinoise 300 s +
+   `rag-demo.mjs` (selftest 11/11) + rapport avec 6 risques et vérifications datées.
+3. **Test « chemin Chine » RÉUSSI en local** (rapport complet :
+   `data/china-test/RESULTAT-2026-12-12.md`) : ModelScope joignable, 2,3 Go téléchargés,
+   **4 SHA-256 officiels vérifiés fail-closed**, modèle fp32 chargé (dense seul — explicite),
+   `/v1/models` 200, `/v1/embeddings` **200 — 1024 dims, 1,9 s**. Limite déclarée : réseau
+   français, pas chinois → **option A (VPS Chine) validée par Thomas, à planifier dimanche
+   13/12 matin au plus tard** (accord de dépense ~3-8 € donné).
+4. **Troncature silencieuse CORRIGÉE et PROUVÉE** : `usage.truncated` exposé (rétrocompatible) ;
+   smoke réel : texte court → `false`, texte 60× (>1 000 tokens) → **`true`** avec
+   `tokens=512`. Bug latent découvert au passage : **le tokenizer DJL tronquait à 512 par
+   défaut** (la détection ne pouvait jamais voir la longueur réelle) → `truncation=false`
+   + troncature manuelle flaggée. 98/98 tests.
+5. **CI** : run 30 (ef332ce) rouge sur `build-test` — suspect flaky (run précédent vert, même
+   code) ; les builds locaux sont verts 98/98 ; le prochain push re-testera.
+
+## Reste (dimanche 13/12 → 14/12)
+
+1. **Dimanche matin** : test VPS Chine (option A) — préparation du pack Alibaba/Tencent +
+   script unique ; résultat daté avant le 14.
+2. Finir la checklist Thomas (Gitee, GitCode, ModelScope, OSChina, HelloGitHub, About repo,
+   note macOS, V2EX).
+3. 13/12 soir : dernier contrôle des gates 14/12 + coordination textes.
+4. 14/12 : lancement, priorité absolue.

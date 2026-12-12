@@ -400,7 +400,8 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
             try {
                 EmbeddingBatch slice = new EmbeddingBatch(
                         result.vectors().subList(from, from + n),
-                        Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                        Arrays.copyOfRange(result.tokenCounts(), from, from + n),
+                        Arrays.copyOfRange(result.truncated(), from, from + n));
                 p.future.complete(slice);
             } catch (Throwable t) {
                 p.future.completeExceptionally(t);
@@ -430,18 +431,21 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
                             result.head(),
                             result.dense().subList(from, from + n),
                             List.of(), List.of(),
-                            Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                            Arrays.copyOfRange(result.tokenCounts(), from, from + n),
+                            Arrays.copyOfRange(result.truncated(), from, from + n));
                     case SPARSE -> new HeadBatch(
                             result.head(),
                             List.of(),
                             result.sparse().subList(from, from + n),
                             List.of(),
-                            Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                            Arrays.copyOfRange(result.tokenCounts(), from, from + n),
+                            Arrays.copyOfRange(result.truncated(), from, from + n));
                     case COLBERT -> new HeadBatch(
                             result.head(),
                             List.of(), List.of(),
                             result.colbert().subList(from, from + n),
-                            Arrays.copyOfRange(result.tokenCounts(), from, from + n));
+                            Arrays.copyOfRange(result.tokenCounts(), from, from + n),
+                            Arrays.copyOfRange(result.truncated(), from, from + n));
                 };
                 p.future.complete(slice);
             } catch (Throwable t) {

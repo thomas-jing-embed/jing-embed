@@ -17,7 +17,7 @@ public record EmbeddingsResponse(
         String object,
         List<Data> data,
         String model,
-        Map<String, Integer> usage) {
+        Map<String, Object> usage) {
 
     /** Une entrée de la liste {@code data} : dense OU sparse OU colbert (jamais deux à la fois). */
     @JsonInclude(JsonInclude.Include.NON_NULL)

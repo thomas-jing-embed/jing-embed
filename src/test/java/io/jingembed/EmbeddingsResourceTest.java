@@ -59,6 +59,7 @@ public class EmbeddingsResourceTest {
     @Test
     void usageCountsRealTokens() {
         // Moteur hash : comptage = nombre de mots. "DeepSeek 鲸" = 2, "hello world" = 2, "un seul texte" = 3.
+        // usage.truncated (v0.2.2) : faux quand rien n'est tronqué — jamais de troncature muette.
         given()
                 .contentType("application/json")
                 .body("{\"input\": [\"DeepSeek 鲸\", \"hello world\", \"un seul texte\"]}")
@@ -67,7 +68,8 @@ public class EmbeddingsResourceTest {
                 .statusCode(200)
                 .body("data.size()", equalTo(3))
                 .body("usage.prompt_tokens", equalTo(7))
-                .body("usage.total_tokens", equalTo(7));
+                .body("usage.total_tokens", equalTo(7))
+                .body("usage.truncated", equalTo(false));
     }
 
     @Test

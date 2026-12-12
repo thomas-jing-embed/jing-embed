@@ -190,7 +190,11 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
             throw e;
         }
 
-        HuggingFaceTokenizer tokenizer = HuggingFaceTokenizer.newInstance(tokenizerPath);
+        // IMPORTANT (bug mesuré 2026-12-12) : par défaut DJL tronque à maxLength=512 AVANT
+        // qu'on puisse mesurer la longueur réelle — impossible de signaler la troncature.
+        // On désactive la troncature interne et on tronque nous-mêmes (flag usage.truncated).
+        HuggingFaceTokenizer tokenizer = HuggingFaceTokenizer.newInstance(tokenizerPath,
+                Map.of("truncation", "false"));
 
         String inputIds = requireName(session.getInputNames(), "input_ids", "inputs");
         String mask = requireName(session.getInputNames(), "attention_mask", "inputs");
@@ -308,8 +312,8 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
         return Set.copyOf(headOutputs.keySet());
     }
 
-    /** Un lot déjà tokenisé : ids/masques par texte + comptes de tokens. */
-    private record Tokenized(List<long[]> ids, List<long[]> masks, int[] counts) {
+    /** Un lot déjà tokenisé : ids/masques par texte + comptes de tokens + drapeaux de troncature. */
+    private record Tokenized(List<long[]> ids, List<long[]> masks, int[] counts, boolean[] truncated) {
     }
 
     private Tokenized tokenizeChunk(List<String> chunk) {
@@ -317,6 +321,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
         List<long[]> idsList = new ArrayList<>(chunkSize);
         List<long[]> maskList = new ArrayList<>(chunkSize);
         int[] counts = new int[chunkSize];
+        boolean[] truncated = new boolean[chunkSize];
         int maxLen = 0;
         for (int i = 0; i < chunkSize; i++) {
             String text = chunk.get(i);
@@ -336,6 +341,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
                 mask = encoding.getAttentionMask();
                 if (ids.length > maxTokens) {
                     LOG.debugf("Truncation: %d tokens -> %d (jingembed.max-tokens)", ids.length, maxTokens);
+                    truncated[i] = true; // signalé au client via usage.truncated — jamais en silence
                     ids = Arrays.copyOf(ids, maxTokens);
                     mask = Arrays.copyOf(mask, maxTokens);
                 }
@@ -345,7 +351,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
             counts[i] = ids.length;
             maxLen = Math.max(maxLen, ids.length);
         }
-        return new Tokenized(idsList, maskList, counts);
+        return new Tokenized(idsList, maskList, counts, truncated);
     }
 
     /**
@@ -395,36 +401,38 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
 
     private static HeadBatch toHeadBatch(Object payload, OutputHeads head) {
         if (payload instanceof EmbeddingBatch b) {
-            return new HeadBatch(head, b.vectors(), List.of(), List.of(), b.tokenCounts());
+            return new HeadBatch(head, b.vectors(), List.of(), List.of(), b.tokenCounts(), b.truncated());
         }
         if (payload instanceof SparseRun r) {
-            return new HeadBatch(head, List.of(), r.sparse(), List.of(), r.counts());
+            return new HeadBatch(head, List.of(), r.sparse(), List.of(), r.counts(), r.truncated());
         }
         if (payload instanceof ColbertRun r) {
-            return new HeadBatch(head, List.of(), List.of(), r.colbert(), r.counts());
+            return new HeadBatch(head, List.of(), List.of(), r.colbert(), r.counts(), r.truncated());
         }
         throw new IllegalStateException("Unexpected payload " + payload.getClass());
     }
 
     private static EmbeddingBatch toDenseBatch(HeadBatch hb) {
-        return new EmbeddingBatch(hb.dense(), hb.tokenCounts());
+        return new EmbeddingBatch(hb.dense(), hb.tokenCounts(), hb.truncated());
     }
 
-    private record SparseRun(List<SparseVector> sparse, int[] counts) {
+    private record SparseRun(List<SparseVector> sparse, int[] counts, boolean[] truncated) {
     }
 
-    private record ColbertRun(List<ColbertVector> colbert, int[] counts) {
+    private record ColbertRun(List<ColbertVector> colbert, int[] counts, boolean[] truncated) {
     }
 
     private EmbeddingBatch doEmbedDense(List<String> texts) {
         int n = texts.size();
         List<float[]> vectors = new ArrayList<>(n);
         int[] counts = new int[n];
+        boolean[] truncatedAll = new boolean[n];
         for (int from = 0; from < n; from += maxBatch) {
             int to = Math.min(n, from + maxBatch);
             List<String> chunk = texts.subList(from, to);
             Tokenized tok = tokenizeChunk(chunk);
             System.arraycopy(tok.counts(), 0, counts, from, tok.counts().length);
+            System.arraycopy(tok.truncated(), 0, truncatedAll, from, tok.truncated().length);
 
             long[][] idsMatrix = BatchMath.pad(tok.ids(), maxLen(tok), 1L);   // 1 = pad_token_id
             long[][] maskMatrix = BatchMath.pad(tok.masks(), maxLen(tok), 0L);
@@ -468,7 +476,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
                 throw new IllegalStateException("ONNX inference failed: " + e.getMessage(), e);
             }
         }
-        return new EmbeddingBatch(vectors, counts);
+        return new EmbeddingBatch(vectors, counts, truncatedAll);
     }
 
     private SparseRun doEmbedSparse(List<String> texts) {
@@ -476,11 +484,13 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
         int n = texts.size();
         List<SparseVector> sparse = new ArrayList<>(n);
         int[] counts = new int[n];
+        boolean[] truncatedAll = new boolean[n];
         for (int from = 0; from < n; from += maxBatch) {
             int to = Math.min(n, from + maxBatch);
             List<String> chunk = texts.subList(from, to);
             Tokenized tok = tokenizeChunk(chunk);
             System.arraycopy(tok.counts(), 0, counts, from, tok.counts().length);
+            System.arraycopy(tok.truncated(), 0, truncatedAll, from, tok.truncated().length);
             int maxLen = maxLen(tok);
 
             long[][] idsMatrix = BatchMath.pad(tok.ids(), maxLen, 1L);
@@ -516,7 +526,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
                 throw new IllegalStateException("ONNX sparse inference failed: " + e.getMessage(), e);
             }
         }
-        return new SparseRun(sparse, counts);
+        return new SparseRun(sparse, counts, truncatedAll);
     }
 
     /**
@@ -565,11 +575,13 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
         int n = texts.size();
         List<ColbertVector> colbert = new ArrayList<>(n);
         int[] counts = new int[n];
+        boolean[] truncatedAll = new boolean[n];
         for (int from = 0; from < n; from += colbertMaxBatch) {
             int to = Math.min(n, from + colbertMaxBatch);
             List<String> chunk = texts.subList(from, to);
             Tokenized tok = tokenizeChunk(chunk);
             System.arraycopy(tok.counts(), 0, counts, from, tok.counts().length);
+            System.arraycopy(tok.truncated(), 0, truncatedAll, from, tok.truncated().length);
             int maxLen = maxLen(tok);
 
             long[][] idsMatrix = BatchMath.pad(tok.ids(), maxLen, 1L);
@@ -603,7 +615,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
                 throw new IllegalStateException("ONNX colbert inference failed: " + e.getMessage(), e);
             }
         }
-        return new ColbertRun(colbert, counts);
+        return new ColbertRun(colbert, counts, truncatedAll);
     }
 
     /** Lit les vecteurs des tokens RÉELS seulement (masque == 1), normalisés L2 par token. */

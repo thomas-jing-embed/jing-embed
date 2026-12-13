@@ -1,0 +1,60 @@
+﻿{
+    "generatedAt":  "2026-12-13T00:33:58.7537547+01:00",
+    "mode":  "dense",
+    "artifact":  "quarkus-app",
+    "artifactPath":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "96672968ca92d7336ec7102b01268191ca197f403e16e05439d80ce837c2fbcd",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "port":  8858,
+    "url":  "http://127.0.0.1:8858/v1/embeddings",
+    "gitCommit":  "2febb549bd5ba542a47d3361da1a965e59ca35cb",
+    "hostname":  "THOMAS",
+    "repo":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie",
+    "runs":  [
+                 {
+                     "scenario":  "s1",
+                     "rep":  1,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-nuit-excellence-2026-12-13\\flash\\data\\dense-quarkus-app\\jing-quarkus-app-s1-rep1.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  153.8729,
+                     "p99":  367.577633,
+                     "goodput":  3.013179390533947,
+                     "drift":  16.13,
+                     "peakWorkingSet":  4716093440,
+                     "peakPrivate":  9115267072
+                 },
+                 {
+                     "scenario":  "s1",
+                     "rep":  2,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-nuit-excellence-2026-12-13\\flash\\data\\dense-quarkus-app\\jing-quarkus-app-s1-rep2.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  133.689733,
+                     "p99":  206.490467,
+                     "goodput":  3.015887802499641,
+                     "drift":  15.3,
+                     "peakWorkingSet":  4728315904,
+                     "peakPrivate":  9121116160
+                 },
+                 {
+                     "scenario":  "s1",
+                     "rep":  3,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-nuit-excellence-2026-12-13\\flash\\data\\dense-quarkus-app\\jing-quarkus-app-s1-rep3.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  135.8046,
+                     "p99":  232.447,
+                     "goodput":  3.0133687047909,
+                     "drift":  14.92,
+                     "peakWorkingSet":  4729495552,
+                     "peakPrivate":  9122111488
+                 }
+             ],
+    "finishedAt":  "2026-12-13T00:36:14.4522153+01:00",
+    "durationSeconds":  271.6
+}

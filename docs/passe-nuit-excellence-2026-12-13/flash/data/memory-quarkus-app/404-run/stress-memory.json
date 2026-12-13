@@ -1,0 +1,870 @@
+{
+  "generatedAt": "2026-12-13T00:16:02.549Z",
+  "baseUrl": "http://127.0.0.1:8858/v1/embeddings",
+  "lengths": {
+    "short": 99,
+    "long": 4000,
+    "huge": 16384
+  },
+  "scenarios": {
+    "A-colbert-arena": {
+      "count": 3,
+      "statuses": {
+        "404": 3
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [],
+      "causes": [],
+      "errors": []
+    },
+    "B-colbert-cap": {
+      "count": 1,
+      "statuses": {
+        "404": 1
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [],
+      "causes": [],
+      "errors": []
+    },
+    "C-sparse-load": {
+      "count": 4,
+      "statuses": {
+        "404": 4
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [],
+      "causes": [],
+      "errors": []
+    },
+    "D-queue-chars": {
+      "count": 64,
+      "statuses": {
+        "404": 64
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [],
+      "causes": [],
+      "errors": []
+    },
+    "E-dense-control": {
+      "count": 16,
+      "statuses": {
+        "404": 16
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [],
+      "causes": [],
+      "errors": []
+    }
+  },
+  "samples": [
+    {
+      "label": "colbert-arena",
+      "status": 404,
+      "ms": 85.1,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "colbert-arena",
+      "status": 404,
+      "ms": 9.3,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "colbert-arena",
+      "status": 404,
+      "ms": 7.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "colbert-cap-17",
+      "status": 404,
+      "ms": 5.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "sparse-load",
+      "status": 404,
+      "ms": 11.5,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "sparse-load",
+      "status": 404,
+      "ms": 10.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "sparse-load",
+      "status": 404,
+      "ms": 9.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "sparse-load",
+      "status": 404,
+      "ms": 9.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 487.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 632.9,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 624.9,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 620.7,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 617.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 612,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 607.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 595.7,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 603.1,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 592.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 587.7,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 584.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 580.5,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 571.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 576.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 567.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 563.7,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 559.1,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 555.3,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 551.9,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 548.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 544.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 540.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 535,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 530.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 523.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 518.7,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 514.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 504.1,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 510.3,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 500.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 481.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 496.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 487.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 492.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 478.7,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 474.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 458.9,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 470.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 466.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 456.7,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 452.5,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 442.5,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 448.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 438.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 432.5,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 428.1,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 419.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 415,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 399.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 406.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 394.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 387.7,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 382.3,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 376.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 369.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 364.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 357.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 350.1,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 343,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 338.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 333.5,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 329.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 404,
+      "ms": 323.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 18.1,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 20.1,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 20.5,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 22.9,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 20.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 22,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 21.8,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 22.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 22.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 22.4,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 23.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 26,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 25.2,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 27.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 27.6,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 404,
+      "ms": 27.9,
+      "bytes": 53,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    }
+  ]
+}

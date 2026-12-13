@@ -1,0 +1,6 @@
+﻿BUILD AVANT — 2026-12-13T00:05:33.1239812+01:00
+commit=2febb549bd5ba542a47d3361da1a965e59ca35cb
+mvn clean package : EXIT 0
+surefire files=18 tests=98 failures=0 errors=0 skipped=0
+jar=113595 o
+quarkus-app=101928510 o

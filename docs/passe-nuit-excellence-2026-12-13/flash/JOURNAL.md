@@ -1,0 +1,22 @@
+﻿# Journal de bord — session FLASH (mesure & production)
+
+- 2026-12-13 00:03 Paris — démarrage. HEAD `2febb54` = origin/main; arbre de travail: fichiers d'autres sessions intacts (README_ZH, STRATEGIE, LANCEMENT-CHINE, passe-lancement/, cursus/, nginx-expose.conf, formation-maths/, docx).
+- Aucun verrou `.bench-lock`, aucun processus java, port 8858 libre. Session Pro: dossier `pro/` encore absent.
+- Baseline tests constatée (surefire du 2026-12-12): 98 tests, 0 échec.
+- 00:04 — build+tests AVANT sur l'état exact à taguer (HEAD 2febb54): `mvn -B -ntp -Dmaven.repo.local=.m2repo clean package`.
+- 00:05 — build+tests AVANT: **98/98, 0 échec** (surefire 18 fichiers), jar quarkus-app 101 928 510 o + uber-jar 101 683 775 o (sha256 9b42910a…).
+- 00:07 — tag annoté **v0.2.2** créé sur 2febb54 (tagger Thomas Jing) puis **poussé** (`[new tag] v0.2.2`) → CI réveillée.
+- 00:26 — smoke v0.2.2 sur l'artefact quarkus-app : **27/27 PASS** (health, dense 1024, usage.truncated false puis true sur 4000 car., sparse croissant, ColBERT rows=tokens=511 sur texte tronque, lots 16 OK/17 400, dense 64 OK/65 400, format inconnu 400). Demarrage a froid du serveur : 126,6 s (2e mesure).
+- 00:27 — matrice dense S1/S2/S3 x3 en cours (artefact quarkus-app, port 8858, instrument scripts/bench.js v2 inchange).
+- 00:27 — premiere campagne dense lancee en job d'arriere-plan : **figee** a 00:26:38 (arbre de processus suspendu a la fin du tour). Java orphelin 4,5 Go + verrou restant. Tues a 00:36 (PIDs 21280/20212 verifies), verrou orphelin purge.
+- 00:31-00:45 — campagne dense RECOUPEE en tranches avant-plan (<=10 min/appel, plafond mesure) : S1/S2/S3 x3, artefact quarkus-app.
+- 00:45-01:13 — tetes v0.3 : sparse short (3 reps), sparse long (503 wait_timeout en open-loop 3 req/s -> bascule en sequentiel 30 req), ColBERT short (3 reps), ColBERT long (sequentiel 30 req).
+- 01:13-01:16 — stress memoire v1 : URL doublee (404) -> archive, corrigee.
+- 01:16-01:26 — stress memoire v2 : resultats partiels (A/C/D/E), E contamine par le drain des gros lots.
+- 01:26 — relance de la SEULE jambe macOS (token proprietaire ; le compte gh par defaut n'a pas les droits admin). Mise en file du runner macOS.
+- ~01:26-06:41 — **SUSPENSION DE SESSION (~5h15)** : aucun travail execute. La fenetre macOS termine a 05:42:40Z (queue runner saturee ~4h).
+- 06:41-06:48 — campagne memclean : idle 4,40 Go WS / 8,69 Go private ; ColBERT 16 textes longs = 200, 103 730 299 o JSON ; sparse 64 longs = 503 wait_timeout 60,09 s ; file 64 x 1,05 Mo = 64/64 rejets (32 queue_full RA60 + 32 wait_timeout RA15).
+- ~06:48-11:04 — **SUSPENSION DE SESSION (~4h16)** : S6 (temoin de recuperation) fige puis echoue apres 15 330 663 ms -> resultat S6 declare INVALIDE.
+- 11:05 — etat : release v0.2.2 **12/12 assets** (macOS arrive a 05:42:40Z), CI run 49038366576 **attempt 3 success**, mais **corps de release vide**. Corps EN/ZH redige avec les mesures du jour et publie (9 426 caracteres).
+- 11:18-11:41 — re-run TEI tente (S1, 3 reps). Docker OK ; modele (2,27 Go) hache et monte ; conteneur demarre a 11:19 ; **/health muet apres 20 min** -> campagne echouee, conteneur arrete, verrou libere. Diagnostic 90 s : conteneur vivant, 2,49 GiB/10 GiB, 8,5 % CPU, /health = connexion fermee. Rappel : la meme image avait charge en 7,3-9 min les 10-11/12. Script parametre (-WaitMinutes, defaut 20) pour une relance a 40 min.
+- 11:45 — rapports 01/02/03 + 00-synthese ecrits ; corps de release v0.2.2 deja publie (12/12, Latest).

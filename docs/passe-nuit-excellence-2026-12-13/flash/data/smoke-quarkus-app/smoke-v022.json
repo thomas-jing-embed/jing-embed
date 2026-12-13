@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-12-12T23:26:08.197Z",
+  "baseUrl": "http://127.0.0.1:8858",
+  "results": {
+    "dense-short": {
+      "status": 200,
+      "ms": 390.9,
+      "bytes": 12937
+    },
+    "dense-long": {
+      "status": 200,
+      "ms": 2491.9,
+      "bytes": 12900,
+      "usage": {
+        "prompt_tokens": 512,
+        "truncated": true,
+        "total_tokens": 512
+      },
+      "textChars": 4000
+    },
+    "sparse-short": {
+      "status": 200,
+      "ms": 140.9,
+      "bytes": 1001,
+      "entries": 24,
+      "usage": {
+        "prompt_tokens": 29,
+        "truncated": false,
+        "total_tokens": 29
+      }
+    },
+    "sparse-long": {
+      "status": 200,
+      "ms": 2228.9,
+      "bytes": 1590,
+      "entries": 42,
+      "usage": {
+        "prompt_tokens": 512,
+        "truncated": true,
+        "total_tokens": 512
+      }
+    },
+    "colbert-short": {
+      "status": 200,
+      "ms": 168.7,
+      "bytes": 356027,
+      "tokens": 28,
+      "rows": 28,
+      "usage": {
+        "prompt_tokens": 29,
+        "truncated": false,
+        "total_tokens": 29
+      }
+    },
+    "colbert-long": {
+      "status": 200,
+      "ms": 2534.9,
+      "bytes": 6483281,
+      "tokens": 511,
+      "rows": 511,
+      "usage": {
+        "prompt_tokens": 512,
+        "truncated": true,
+        "total_tokens": 512
+      },
+      "textChars": 4000
+    },
+    "colbert-16": {
+      "status": 200,
+      "ms": 1913.7,
+      "bytes": 5694250
+    },
+    "colbert-17": {
+      "status": 400,
+      "bytes": 179,
+      "body": {
+        "error": {
+          "message": "Too many entries (17) — maximum is 16 for encoding_format multivector (jingembed.colbert.max-batch)",
+          "code": "invalid_input",
+          "type": "invalid_request_error"
+        }
+      }
+    },
+    "dense-64": {
+      "status": 200,
+      "ms": 6320.1,
+      "bytes": 818828
+    },
+    "dense-65": {
+      "status": 400,
+      "bytes": 164,
+      "body": {
+        "error": {
+          "message": "Too many entries (65) — maximum is 64 for encoding_format null (jingembed.max-batch)",
+          "code": "invalid_input",
+          "type": "invalid_request_error"
+        }
+      }
+    },
+    "bad-format": {
+      "status": 400,
+      "body": {
+        "error": {
+          "message": "Unknown encoding_format 'base64' — accepted values: float, sparse, multivector",
+          "code": "invalid_input",
+          "type": "invalid_request_error"
+        }
+      }
+    }
+  },
+  "failures": 0,
+  "pass": true
+}

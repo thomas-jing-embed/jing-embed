@@ -1,0 +1,88 @@
+﻿{
+    "generatedAt":  "2026-12-13T06:43:57.4348329+01:00",
+    "mode":  "memclean",
+    "artifact":  "quarkus-app",
+    "artifactPath":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "96672968ca92d7336ec7102b01268191ca197f403e16e05439d80ce837c2fbcd",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "port":  8858,
+    "url":  "http://127.0.0.1:8858/v1/embeddings",
+    "gitCommit":  "2febb549bd5ba542a47d3361da1a965e59ca35cb",
+    "hostname":  "THOMAS",
+    "repo":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie",
+    "idleWorkingSetBytes":  4615909376,
+    "idlePrivateBytes":  9107103744,
+    "rssPeakWorkingSet":  7392358400,
+    "rssPeakPrivate":  9167196160,
+    "afterWorkingSetBytes":  5080567808,
+    "steps":  {
+                  "S1-dense-control-avant":  {
+                                                 "label":  "S1-dense-control",
+                                                 "statuses":  {
+                                                                  "200":  8
+                                                              },
+                                                 "msP50":  10250.4,
+                                                 "msMax":  13676.9
+                                             },
+                  "S2-colbert-arena-16long":  {
+                                                  "label":  "S2-colbert-arena",
+                                                  "status":  200,
+                                                  "msTotal":  36461,
+                                                  "msBody":  35584.1,
+                                                  "msParse":  806.8,
+                                                  "bytes":  103730299,
+                                                  "retryAfter":  null,
+                                                  "cause":  null,
+                                                  "error":  null,
+                                                  "tokens":  511,
+                                                  "rows":  511,
+                                                  "entries":  null,
+                                                  "embeddingLen":  null,
+                                                  "truncated":  true
+                                              },
+                  "S3-sparse-64long":  {
+                                           "label":  "S3-sparse-64long",
+                                           "status":  503,
+                                           "msTotal":  60092.4,
+                                           "msBody":  60092.3,
+                                           "msParse":  0,
+                                           "bytes":  115,
+                                           "retryAfter":  "15",
+                                           "cause":  "wait_timeout",
+                                           "error":  null
+                                       },
+                  "S4-dense-control-apres-sparse":  {
+                                                        "label":  "S4-dense-control",
+                                                        "statuses":  {
+                                                                         "503":  8
+                                                                     },
+                                                        "msP50":  60059.9,
+                                                        "msMax":  60062.4
+                                                    },
+                  "S5-queue-64x16k":  {
+                                          "count":  64,
+                                          "statuses":  {
+                                                           "503":  64
+                                                       },
+                                          "causes":  {
+                                                         "wait_timeout":  32,
+                                                         "queue_full":  32
+                                                     },
+                                          "retryAfter":  {
+                                                             "15":  32,
+                                                             "60":  32
+                                                         }
+                                      },
+                  "S6-dense-control-recuperation":  {
+                                                        "label":  "S6-dense-control",
+                                                        "statuses":  {
+                                                                         "0":  8
+                                                                     },
+                                                        "msP50":  15330663.3,
+                                                        "msMax":  15330665.4
+                                                    }
+              },
+    "finishedAt":  "2026-12-13T11:04:49.0254414+01:00",
+    "durationSeconds":  15793.2
+}

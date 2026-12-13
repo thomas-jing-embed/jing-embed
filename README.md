@@ -224,11 +224,14 @@ java -Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m \
 
 ### JVM flags (measured)
 
-These defaults cap the JVM footprint for small machines (8–16 GB RAM). Measured
-2026-11-30: the heap really uses ~200 MB, while native memory (ONNX model + runtime)
-is the bulk (~1.1 GB cold, ~1.3 GB under a full 64-text batch). Without flags the
-JVM reserves 25 % of physical RAM for the heap (3.8 GB on a 16 GB machine — pure
-waste). The jpackage app-image ships these same flags; pass your own to override.
+These defaults cap the **JVM** footprint (heap, direct buffers, metaspace) — they do
+**not** bound the native ONNX Runtime arena. Measured 2026-12-13 on the shipped v0.2.2
+artifact (Windows, after model load): WorkingSet **4.40 GB idle / 7.05 GB peak** under a
+ColBERT + queue stress, private commit **8.69-8.74 GB**. Earlier internal figures
+(~1.1-1.3 GB cold, 1.27 GB RSS) are **not reproduced** on this machine and were measured
+differently — do not size on them. Plan **≥ 8 GB RAM per instance**. Without flags the
+JVM reserves 25 % of physical RAM for the heap (3.8 GB on a 16 GB machine — pure waste);
+the jpackage app-image ships these same flags; pass your own to override.
 
 ## Endpoints
 
@@ -239,12 +242,23 @@ waste). The jpackage app-image ships these same flags; pass your own to override
 - `GET /v1/ready` — same JSON body and conditions as `healthz`; the nginx failover probe (200/503)
 - `GET /q/health/live`, `GET /q/health/ready` — SmallRye Health (liveness = worker alive; readiness = worker + queue + stall heartbeat)
 - `GET /q/metrics` — Prometheus scrape (custom `jingembed_*` meters + JVM/process/HTTP/MCP binders); requires the shared token when `allow-remote=true`
-- MCP Streamable HTTP: `/mcp` (tools: `embed`, `similarity`)
+- MCP Streamable HTTP: `/mcp` (tools: `embed`, `similarity`, `embed_sparse`, `similarity_sparse`, `rerank`)
 
 Batches: all inputs of one request are processed in a **single inference pass**
 (up to `jingembed.max-batch`, default 64 — larger batches are rejected with HTTP 400,
 never split), and `usage` reports **real token counts**.
 Inputs are validated: no blank entries, no texts over `jingembed.max-chars` (default 16K).
+
+`encoding_format` (v0.2.2): `float` (default — v0.2-identical), `sparse` (lexical weights
+as ascending vocabulary-index → non-negative weight pairs; 42 entries measured on a
+512-token text, 2026-12-13; the documented cap is 2,048), `multivector` (ColBERT: one
+L2-normalized 1024-dim vector per real token, `tokens` field = token count; batch capped at
+`jingembed.colbert.max-batch`, default 16). The heads present depend on the loaded model:
+the default int8 export serves all three; the official fp32 (`BAAI/bge-m3`, the ModelScope
+path) serves dense only — a missing head is an explicit HTTP 400, never a silent fallback.
+
+Truncation is explicit: inputs longer than `jingembed.max-tokens` (default 512) are
+truncated and `usage.truncated` is `true` (false otherwise — never silent).
 
 Example:
 
@@ -277,7 +291,8 @@ Tail latency (p95/p99), measured 2026-12-06 with `scripts/bench.js`, 512 request
 
 The tail is deliberately flat (p99 ≈ max): the bounded queue serves first-in-first-out,
 so under saturation everyone waits roughly the same — fairness over raw latency, nobody
-starved. RSS stayed at ~1.27 GB under load.
+starved. Memory is reported above (2026-12-13): 4.40 GB WorkingSet idle / 7.05 GB peak,
+private commit 8.69-8.74 GB — the earlier "1.27 GB RSS" is not reproduced; do not quote it.
 
 Honesty notes: the 0-rejected runs above are closed-loop (bounded concurrency, queue
 capacity 256 never reached) — open-loop saturation is measured with
@@ -298,10 +313,12 @@ Night campaign 2026-12-07 (same machine, 3-rep protocol, raw JSONs in the repo a
 - **fp32 (BAAI)**: ×1.5-1.65 slower than int8; the 60 s queue budget starts rejecting
   (p99 59.9-60.2 s). Quality int8-vs-fp32: mean |Δcos| 0.008-0.015 over 111 judged pairs —
   « transparent quantization » is NOT confirmed (5 verdict flips near the threshold).
-- **Memory worst case** (64 requests × 16,384 chars): private commit peak **4.43 GB**
-  (×3.8 idle) at 64 concurrent — 62/64 rejected 503 by the 60 s budget, server alive.
-  The batching queue is now char-bounded by default (`jingembed.batching.queue-char-limit`
-  = 2^25 ≈ 64 MiB of queued text).
+- **Memory worst case** (64 requests × 16,384 chars): the batching queue is char-bounded by
+  default (`jingembed.batching.queue-char-limit` = 2^25 ≈ 64 MiB of queued text); the
+  2026-12-07 method measured a 4.43 GB private commit peak (62/64 rejected 503 by the 60 s
+  budget, server alive). **Method caveat (2026-12-13):** the v0.2.2 measurement reports
+  8.69-8.74 GB private commit at idle and a 7.05 GB WorkingSet peak — the two methods
+  disagree; do not compare them until reconciled. Size for **≥ 8 GB RAM per instance**.
 - **2 instances on one machine ≈ 1.0× throughput** (0.80-0.95 vs solo, measured) — the
   8-core CPU saturates from one instance; multi-instance is for **isolation/HA, not speed**.
 
@@ -336,6 +353,28 @@ Fairness reserves: TEI runs in Docker Desktop/WSL2 (its only Windows path), serv
 8 sequences (TEI's own logs) vs our 64 — see
 `docs/passe-excellence-2026-12-10/tei-analyse-agent.md`.
 
+v0.2.2 re-measure (2026-12-13, shipped `quarkus-app` + shipped JVM flags, port 8858, same
+`scripts/bench.js` v2, 3 reps, warmup 50, drift ≤ 28.4 ms): **S1 133.7-153.9 ms p50,
+S2 8.80-8.83 texts/s (512/512 OK ×3), S3 157.9-186.3 ms p50 (180/180 OK ×3), 0 rejected
+over 2,436 measured requests.** The artifact and JVM-launch profile differ from the
+2026-12-09 cells (uber-jar, flags not recorded then), so these numbers are **not
+substituted** into the 5-engine table above; they are paired with a **same-day TEI cell**
+below. Raw JSONs: `docs/passe-nuit-excellence-2026-12-13/flash/data/dense-quarkus-app/`.
+
+**Same-day comparison (2026-12-13, both re-measured):** same machine, same
+`scripts/bench.js` v2 protocol (3 reps, warmup 50, drift ≤ 33.6 ms), 0 rejected:
+
+| Server (2026-12-13) | S1 p50 | S2 throughput | S3 p50 (worst pass) |
+|---|---|---|---|
+| **Jing-Embed v0.2.2 int8** | **133.7-153.9 ms** | **8.80-8.83 texts/s** | **157.9-186.3 ms** |
+| TEI 1.10.1 fp32 (CPU Docker) | 197.9-225.3 ms | 4.08-4.42 texts/s | 6,078-7,578 ms |
+
+This removes the "different days" reserve for this pair (the 5-engine table above keeps its
+2026-12-09/11 dates). Remaining reserve: the two campaigns ran ~14 h apart on the same
+calendar day (Jing 00:31-01:13, TEI 15:08-15:18), so time-of-day load still differs; TEI
+loads in 9 min 24 s here and its CPU ORT backend still caps the hardware batch at
+8 sequences. Raw TEI JSONs: `docs/passe-nuit-excellence-2026-12-13/flash/data/tei/`.
+
 Precision notes (60-text corpus FR/EN/ZH, 2026-12-09, + TEI 2026-12-11):
 fastembed-CLS ↔ torch-CLS = cos 1.000000 (official recipe reproduced);
 **TEI fp32 ↔ torch-CLS = cos 0.999999999998** (chain validated); Ollama F16 ↔ fp32 =
@@ -360,6 +399,13 @@ with the queue — fairness over raw latency. Reproduce with `scripts/bench.js`.
 - Checklist (FR): [docs/LANCEMENT-CHINE.md](docs/LANCEMENT-CHINE.md) — Gitee/GitCode mirrors,
   HelloGitHub, OSCHINA, V2EX
 - Model weights are already on ModelScope (`BAAI/bge-m3`, verified 2026-11-23)
+- **ModelScope path proven locally, dated 2026-12-12**
+  (`docs/passe-excellence-2026-12-10/data/china-test/RESULTAT-2026-12-12.md`): pinned
+  revision + 4 pinned SHA-256, fail-closed, ~2.3 GB download, serves 1024-dim embeddings.
+  **Not yet tested from a mainland network** — feedback welcome. On the reference machine
+  fp32 ≈ 1.9 s per embedding and warmup ≈ 191 s (documented, not a bug); the official fp32
+  export serves **dense only** (sparse/ColBERT = int8 3-head export, HuggingFace-only for
+  now).
 
 ## Security
 
@@ -379,9 +425,11 @@ with the queue — fairness over raw latency. Reproduce with `scripts/bench.js`.
   body); a 503 **without** it = the nginx rate-limiter — the client discriminator for
   scale-out decisions (STRATEGIE §6).
 - **Hardened HTTP**: body size limit (4 MB), input validation (no blank entries, no token
-  arrays, batch and length limits), gzip, `X-Content-Type-Options: nosniff`,
-  `Cache-Control: no-store`, CORS restricted to a local allow-list, and MCP
-  DNS-rebinding protection with Origin validation (MCP endpoint).
+  arrays, batch and length limits), per-head batch caps (`jingembed.colbert.max-batch`
+  default 16 → ≈ 32 MiB output arena per chunk; 17 entries → HTTP 400), sparse entries
+  capped per text, MCP `rerank` capped at 20 documents, gzip,
+  `X-Content-Type-Options: nosniff`, `Cache-Control: no-store`, CORS restricted to a local
+  allow-list, and MCP DNS-rebinding protection with Origin validation (MCP endpoint).
 - **No telemetry, ever**: user texts are never logged; errors return an OpenAI-shaped
   `{"error": {...}}` body with technical details kept server-side.
 
@@ -400,17 +448,15 @@ the measured worst case (`proxy_read_timeout 65s` vs `jingembed.batching.wait-ms
 
 ## Roadmap (honest status)
 
-- **v0.2 — now.** Dense embeddings only (bge-m3 `dense_vecs`), OpenAI-compatible
-  REST + native MCP, measured on CPU. Nothing below has a promised date.
-
-- **Sparse & ColBERT — internal only, not yet in the API.** The bge-m3 ONNX
-  export produces three outputs (`dense_vecs`, `sparse_vecs`, `colbert_vecs`).
-  Jing-Embed's engine already *sees* them (the startup log lists the model's
-  outputs) but currently consumes **only the dense output**, and **no REST or
-  MCP endpoint exposes sparse or ColBERT vectors today**. Real remaining work:
-  API design (sparse payload format), serving both outputs, then a reference
-  hybrid-retrieval recipe (RRF dense+sparse, ColBERT rerank). This is the
-  strategic priority (see positioning doc), not a checkbox yet.
+- **v0.2.2 — shipped (2026-12-13).** Dense (unchanged), plus `sparse` and `multivector`
+  served on demand via `encoding_format`, three extra MCP tools (`embed_sparse`,
+  `similarity_sparse`, `rerank`) and the RRF hybrid recipe `scripts/hybrid.mjs`.
+  **Measured 2026-12-13** (same machine, 3 reps, warmup 50): sparse p50 135-138 ms on
+  ~29-token texts / 2,250-2,265 ms on 512-token texts (payload 1,001 B / 1,590 B);
+  ColBERT p50 141-147 ms / 2,477-2,868 ms (payload 356,027 B / 6,483,281 B) — details in
+  `docs/passe-nuit-excellence-2026-12-13/flash/01-performance-flash.md`. **Still unmeasured:**
+  hybrid retrieval quality (26-group ZH protocol ready, verdicts pending) — no quality claim
+  until measured. Reference recipe: RRF k=60 (dense+sparse) → top-K → ColBERT MaxSim rerank.
 
 - **GPU (CUDA).** Experimental build exists (`-P gpu`), fail-fast, but **not
   benchmarked**: no speed or quality claim until measured.

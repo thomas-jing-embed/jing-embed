@@ -1,0 +1,18 @@
+﻿{
+    "generatedAt":  "2026-12-13T00:26:07.6202795+01:00",
+    "mode":  "smoke",
+    "artifact":  "quarkus-app",
+    "artifactPath":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "96672968ca92d7336ec7102b01268191ca197f403e16e05439d80ce837c2fbcd",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "port":  8858,
+    "url":  "http://127.0.0.1:8858/v1/embeddings",
+    "gitCommit":  "2febb549bd5ba542a47d3361da1a965e59ca35cb",
+    "hostname":  "THOMAS",
+    "repo":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie",
+    "rssPeakWorkingSet":  4760944640,
+    "rssPeakPrivate":  9108672512,
+    "finishedAt":  "2026-12-13T00:26:25.0929676+01:00",
+    "durationSeconds":  144.7
+}

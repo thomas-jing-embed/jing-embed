@@ -1,0 +1,881 @@
+{
+  "generatedAt": "2026-12-13T00:18:42.571Z",
+  "baseUrl": "http://127.0.0.1:8858",
+  "lengths": {
+    "short": 99,
+    "long": 4000,
+    "huge": 16384
+  },
+  "scenarios": {
+    "A-colbert-arena": {
+      "count": 3,
+      "statuses": {
+        "200": 3
+      },
+      "ok": 3,
+      "okP50": 36027.2,
+      "okP95": 36127.5,
+      "okMax": 36127.5,
+      "retryAfter": [],
+      "causes": [],
+      "errors": []
+    },
+    "B-colbert-cap": {
+      "count": 1,
+      "statuses": {
+        "400": 1
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [],
+      "causes": [],
+      "errors": []
+    },
+    "C-sparse-load": {
+      "count": 4,
+      "statuses": {
+        "503": 4
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [
+        "15"
+      ],
+      "causes": [
+        "wait_timeout"
+      ],
+      "errors": []
+    },
+    "D-queue-chars": {
+      "count": 64,
+      "statuses": {
+        "503": 64
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [
+        "60",
+        "15"
+      ],
+      "causes": [
+        "queue_full",
+        "wait_timeout"
+      ],
+      "errors": []
+    },
+    "E-dense-control": {
+      "count": 16,
+      "statuses": {
+        "503": 16
+      },
+      "ok": 0,
+      "okP50": null,
+      "okP95": null,
+      "okMax": null,
+      "retryAfter": [
+        "15"
+      ],
+      "causes": [
+        "wait_timeout"
+      ],
+      "errors": []
+    }
+  },
+  "samples": [
+    {
+      "label": "colbert-arena",
+      "status": 200,
+      "ms": 36127.5,
+      "bytes": 103730299,
+      "tokens": 511,
+      "rows": 511
+    },
+    {
+      "label": "colbert-arena",
+      "status": 200,
+      "ms": 34924.2,
+      "bytes": 103730299,
+      "tokens": 511,
+      "rows": 511
+    },
+    {
+      "label": "colbert-arena",
+      "status": 200,
+      "ms": 36027.2,
+      "bytes": 103730299,
+      "tokens": 511,
+      "rows": 511
+    },
+    {
+      "label": "colbert-cap-17",
+      "status": 400,
+      "ms": 62.4,
+      "bytes": 179,
+      "retryAfter": null,
+      "cause": null,
+      "error": null
+    },
+    {
+      "label": "sparse-load",
+      "status": 503,
+      "ms": 60043.6,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "sparse-load",
+      "status": 503,
+      "ms": 60040.2,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "sparse-load",
+      "status": 503,
+      "ms": 60063.3,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "sparse-load",
+      "status": 503,
+      "ms": 60038.2,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 762.2,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 889.8,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 777.3,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 860.2,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 792.8,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 748.8,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 760.9,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 841.2,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 739.3,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 723.7,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 878.8,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 715.7,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 710.7,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 689.9,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 678.8,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 645.2,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 702,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 656.6,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 671.1,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 639.3,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 630.1,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 601,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 585.1,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 616.3,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 597.8,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 581.5,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 628.7,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 565.3,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 575.3,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 548,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 559.3,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 540.7,
+      "bytes": 113,
+      "retryAfter": "60",
+      "cause": "queue_full",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60771.3,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60787.8,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60798.6,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60776.2,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60769.2,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60715,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60683.8,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60715.7,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60779.8,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60753.2,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60798,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60723.3,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60664.8,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60693.7,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60622.3,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60817.5,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60754.7,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60808.8,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60693.8,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60744.2,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60690.3,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60732.6,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60673.2,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60761.7,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60569.5,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60703.8,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60589.7,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60702.5,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60686.9,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60630.8,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60664.6,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "queue-64x16k",
+      "status": 503,
+      "ms": 60597.2,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60040.6,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60038.4,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60051.9,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60052.5,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60053.1,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60051.6,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60057.7,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60053.3,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60052.7,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60057.5,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60057.4,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60056.6,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60059.7,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60060.5,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60060.9,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    {
+      "label": "dense-control",
+      "status": 503,
+      "ms": 60065.5,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    }
+  ]
+}

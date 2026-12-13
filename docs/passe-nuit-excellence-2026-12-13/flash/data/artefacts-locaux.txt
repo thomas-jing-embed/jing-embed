@@ -1,0 +1,5 @@
+﻿ARTEFACTS LOCAUX 2026-12-13T00:06:34.7050453+01:00
+commit=2febb549bd5ba542a47d3361da1a965e59ca35cb
+uber-jar=target/jing-embed-0.2.0-SNAPSHOT-runner.jar size=101683775 sha256=9b42910ae25f3a6e891b16510e6a97876efdbb2ee62e99f9836ab48661e2ea22
+quarkus-run.jar=target/quarkus-app/quarkus-run.jar size=703 sha256=96672968ca92d7336ec7102b01268191ca197f403e16e05439d80ce837c2fbcd
+quarkus-app total=101928510

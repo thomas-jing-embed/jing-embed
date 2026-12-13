@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-13T05:44:14.409Z",
+  "baseUrl": "http://127.0.0.1:8858",
+  "steps": {
+    "S1-dense-control-avant": {
+      "label": "S1-dense-control",
+      "statuses": {
+        "200": 8
+      },
+      "msP50": 10250.4,
+      "msMax": 13676.9
+    },
+    "S2-colbert-arena-16long": {
+      "label": "S2-colbert-arena",
+      "status": 200,
+      "msTotal": 36461,
+      "msBody": 35584.1,
+      "msParse": 806.8,
+      "bytes": 103730299,
+      "retryAfter": null,
+      "cause": null,
+      "error": null,
+      "tokens": 511,
+      "rows": 511,
+      "entries": null,
+      "embeddingLen": null,
+      "truncated": true
+    },
+    "S3-sparse-64long": {
+      "label": "S3-sparse-64long",
+      "status": 503,
+      "msTotal": 60092.4,
+      "msBody": 60092.3,
+      "msParse": 0,
+      "bytes": 115,
+      "retryAfter": "15",
+      "cause": "wait_timeout",
+      "error": null
+    },
+    "S4-dense-control-apres-sparse": {
+      "label": "S4-dense-control",
+      "statuses": {
+        "503": 8
+      },
+      "msP50": 60059.9,
+      "msMax": 60062.4
+    },
+    "S5-queue-64x16k": {
+      "count": 64,
+      "statuses": {
+        "503": 64
+      },
+      "causes": {
+        "wait_timeout": 32,
+        "queue_full": 32
+      },
+      "retryAfter": {
+        "15": 32,
+        "60": 32
+      }
+    },
+    "S6-dense-control-recuperation": {
+      "label": "S6-dense-control",
+      "statuses": {
+        "0": 8
+      },
+      "msP50": 15330663.3,
+      "msMax": 15330665.4
+    }
+  }
+}

@@ -1,0 +1,60 @@
+﻿{
+    "generatedAt":  "2026-12-13T15:46:22.8555131+01:00",
+    "mode":  "dense",
+    "artifact":  "uberjar",
+    "artifactPath":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\jing-embed-0.2.0-SNAPSHOT-runner.jar",
+    "artifactSha256":  "9b42910ae25f3a6e891b16510e6a97876efdbb2ee62e99f9836ab48661e2ea22",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\jing-embed-0.2.0-SNAPSHOT-runner.jar",
+    "port":  8858,
+    "url":  "http://127.0.0.1:8858/v1/embeddings",
+    "gitCommit":  "4c4d4f1a8c87142181d295a36044552bfaa42e2a",
+    "hostname":  "THOMAS",
+    "repo":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie",
+    "runs":  [
+                 {
+                     "scenario":  "s1",
+                     "rep":  1,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-nuit-excellence-2026-12-13\\flash\\data\\dense-uberjar\\jing-uberjar-s1-rep1.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  154.574867,
+                     "p99":  292.895533,
+                     "goodput":  3.0153377415728406,
+                     "drift":  16.37,
+                     "peakWorkingSet":  4731600896,
+                     "peakPrivate":  9112907776
+                 },
+                 {
+                     "scenario":  "s1",
+                     "rep":  2,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-nuit-excellence-2026-12-13\\flash\\data\\dense-uberjar\\jing-uberjar-s1-rep2.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  147.1332,
+                     "p99":  307.802933,
+                     "goodput":  3.0135551518864947,
+                     "drift":  32.34,
+                     "peakWorkingSet":  4734345216,
+                     "peakPrivate":  9114427392
+                 },
+                 {
+                     "scenario":  "s1",
+                     "rep":  3,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-nuit-excellence-2026-12-13\\flash\\data\\dense-uberjar\\jing-uberjar-s1-rep3.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  147.276267,
+                     "p99":  267.155933,
+                     "goodput":  3.0145352675995047,
+                     "drift":  15.92,
+                     "peakWorkingSet":  4741160960,
+                     "peakPrivate":  9115357184
+                 }
+             ],
+    "finishedAt":  "2026-12-13T15:48:39.5707448+01:00",
+    "durationSeconds":  265.2
+}

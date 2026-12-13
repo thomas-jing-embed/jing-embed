@@ -26,3 +26,6 @@
 - 15:20 — conteneur TEI arrete et supprime ; plus aucun java ; verrou absent.
 - 15:42 — README : comparatif **meme jour** ajoute (les deux cellules 2026-12-13) ; corps de la release v0.2.2 mis a jour (10 320 caracteres, TEI meme jour + MCP 5 outils).
 - 15:45 — commit **9054fdd** (README + rapports nuit flash/pro + passe du jour, 136 fichiers) pousse sur origin/main (= 9054fdd).
+- 15:44-15:48 — controle **uber-jar S1** (meme flags, 3 reps) : p50 154,6/147,1/147,3 ms, 0 rejet -> identique a quarkus-app ; **packaging exclu** comme cause de l'ecart 12-09 (flags/etat machine).
+- 15:51 — audit memoire : apres prechauffe 16c64, **WS 4,72 Go / private 9,11 Go** ; jcmd VM.native_memory refuse par le sandbox (attach Access denied) -> attribution JVM/ORT reportee, README deja qualifie.
+- 15:52 — CI : run du commit 9054fdd rouge sur **429 Maven Central** (infra) ; commit 4c4d4f1 vert ; relance de la jambe echouee demandee.

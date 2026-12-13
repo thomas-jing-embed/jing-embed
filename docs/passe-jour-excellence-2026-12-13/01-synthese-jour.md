@@ -15,8 +15,10 @@ v0.2.2 inchangée** (même commit `2febb54`, 12/12 assets, Latest).
 | 5 | **TEI re-mesuré le même jour** : S1/S2/S3 ×3, 0 rejet, conteneur prêt en 9 min 24 s | `flash/data/tei/` (9 JSON + meta) |
 | 6 | **Smoke MCP 14/14** : 5 outils listés et appelés sur l'artefact v0.2.2 (`embed`, `similarity`, `embed_sparse`, `similarity_sparse`, `rerank`) | `data/mcp-smoke.json` |
 | 7 | **Hybride RRF** : `scripts/hybrid.mjs --selftest` = SELFTEST-OK ; grep secrets fort = 0 hit | sorties console |
-| 8 | **Commit + push** `9054fdd` : README + rapports nuit (flash+pro) + passe du jour ; 136 fichiers, 28 094 insertions | `origin/main` = `9054fdd` |
+| 8 | **Commit + push** `9054fdd` : README + rapports nuit (flash+pro) + passe du jour ; 136 fichiers, 28 094 insertions | `origin/main` = `4c4d4f1` |
 | 9 | **Corps de la release v0.2.2 mis à jour** : comparatif TEI même-jour + smoke MCP 5 outils (10 320 caractères) | release GitHub |
+| 10 | **Contrôle uber-jar S1** : 147,1-154,6 ms p50 — identique à `quarkus-app` (133,7-153,9 ms) → **le packaging n'explique pas l'écart 12-09** ; ce sont les flags/l'état machine | `flash/data/dense-uberjar/` (uberjar) |
+| 11 | **Audit mémoire** : compteurs après préchauffe **4,72 Go WS / 9,11 Go private** ; `jcmd` (NMT) refusé par le sandbox (attach Access denied) — attribution JVM vs ORT encore à faire ; le README est déjà honnête et qualifié | `data/audit-process.txt` |
 
 ## 2. Résultat majeur : comparatif **même jour** (2026-12-13)
 
@@ -34,7 +36,14 @@ Même machine (Ryzen 5 7520U, 16 Go), même `scripts/bench.js` v2, 3 reps, warmu
 - **Réserve résiduelle** : les deux campagnes sont à ~14 h d'écart le même jour (Jing la
   nuit, TEI l'après-midi) ; TEI = fp32 dans Docker/WSL2, batch matériel plafonné à 8
   séquences ; l'artefact Jing du 13/12 (quarkus-app + flags jpackage) diffère des cellules
-  du 12-09 (uber-jar, flags non consignés) — **contrôle uber-jar non exécuté aujourd'hui**.
+  du 12-09 (uber-jar, flags non consignés).
+- **Contrôle uber-jar (S1)** : 147,1 / 147,3 / 154,6 ms p50 — **identique** à quarkus-app
+  (133,7-153,9). Le packaging est donc **exclu** comme cause de l'écart 12-09 vs 13-12 ;
+  restent les flags JVM non consignés le 12-09 et l'état machine de l'époque (serveur
+  étranger au repos, ~4,5 Go WS). Le contrôle S2/S3 complet reste optionnel.
+- **CI** : le run du commit `9054fdd` a échoué sur un **429 Maven Central** (ONNX Runtime),
+  infra ; le commit suivant `4c4d4f1` est **vert** (1 min 53 s) ; relance de la jambe en
+  échec demandée. Aucun échec de test produit.
 
 ## 3. État de vérification par axe
 

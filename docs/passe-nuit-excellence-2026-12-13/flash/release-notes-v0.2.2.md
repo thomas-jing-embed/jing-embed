@@ -26,7 +26,9 @@ One binary, native MCP, OpenAI-compatible endpoints — now with the three bge-m
   (sparse dot product — **unbounded score**, not a cosine), `rerank` (ColBERT MaxSim of a
   query against ≤ 20 documents, optional `top_k`). All three follow the same guards:
   length limits, explicit errors when the loaded model has no such head (never a silent
-  dense fallback), `overloaded` + `retryAfterSeconds` under saturation.
+  dense fallback), `overloaded` + `retryAfterSeconds` under saturation. **All five MCP
+  tools were smoke-tested on the shipped artifact on 2026-12-13 — 14/14 checks**
+  (`embed`, `similarity`, `embed_sparse`, `similarity_sparse`, `rerank`).
 - **Hybrid retrieval recipe shipped**: `scripts/hybrid.mjs` — zero-dependency Node script,
   RRF k=60 (dense + sparse) then optional ColBERT rerank; `--selftest` verifies the math
   offline with a hand-computed example.
@@ -74,9 +76,21 @@ TEI 1.10.1**: Jing int8 S1 174-179 ms vs TEI 186-202 ms (≈ +7 %, honest close 
 7.4-7.9 vs 4.1-4.9 texts/s, S3 1.17 s vs 6.8 s. Fairness reserves published with the
 table (TEI = fp32 in Docker/WSL2, ~9.8 GiB RSS, ORT batch cap 8 vs our 64; dates differ).
 The v0.2.2 re-measure above (S1 133.7-153.9 ms, S2 8.80-8.83 texts/s, S3 157.9-186.3 ms)
-is a **different artifact and JVM-launch profile** than the 2026-12-09 cells — it is not
-substituted into the table without a same-day TEI cell, and « fastest in the world » is
-still not claimed from one machine.
+is a **different artifact and JVM-launch profile** than the 2026-12-09 cells, so it is not
+substituted into that 5-engine table. It is now paired with a **same-day TEI 1.10.1 cell**
+(both re-measured on 2026-12-13, same machine and `bench.js` v2 protocol, 3 reps, warmup 50,
+0 rejected):
+
+| 2026-12-13 | S1 p50 | S2 throughput | S3 p50 (worst pass) |
+|---|---|---|---|
+| **Jing-Embed v0.2.2 int8** | **133.7-153.9 ms** | **8.80-8.83 texts/s** | **157.9-186.3 ms** |
+| TEI 1.10.1 fp32 (CPU Docker) | 197.9-225.3 ms | 4.08-4.42 texts/s | 6,078-7,578 ms |
+
+Residual reserve: the two campaigns ran ~14 h apart on the same calendar day (Jing night,
+TEI afternoon), so time-of-day load still differs; TEI's CPU ORT backend still caps the
+hardware batch at 8 sequences. « Fastest in the world » is still not claimed from one
+machine — raw JSONs are in the repo under
+`docs/passe-nuit-excellence-2026-12-13/flash/data/{dense-quarkus-app,tei}/`.
 
 ## Honest limits of this release
 

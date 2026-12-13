@@ -22,3 +22,7 @@
   vérifier → conteneur chargé détruit. Script corrigé ; conteneur relancé à 13:15.
 - En attente : matrice TEI S1/S2/S3 ×3, contrôle uber-jar, audit mémoire, commit/push,
   rapport du jour.
+- 15:08-15:18 — **matrice TEI même jour** sur conteneur pret (SkipContainer) : S1 p50 197,9/225,3/216,6 ms ; S2 4,42/4,37/4,08 t/s (p50 3,2-3,4 s) ; S3 p50 6,6/6,1/7,6 s ; **0 rejet**, drift ≤ 33,6 ms. Face à Jing 13/12 : ~1,4-1,7x en S1, ~2,0-2,2x en S2, ~33-48x en S3.
+- 15:20 — conteneur TEI arrete et supprime ; plus aucun java ; verrou absent.
+- 15:42 — README : comparatif **meme jour** ajoute (les deux cellules 2026-12-13) ; corps de la release v0.2.2 mis a jour (10 320 caracteres, TEI meme jour + MCP 5 outils).
+- 15:45 — commit **9054fdd** (README + rapports nuit flash/pro + passe du jour, 136 fichiers) pousse sur origin/main (= 9054fdd).

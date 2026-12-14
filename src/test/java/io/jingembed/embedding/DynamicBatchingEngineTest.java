@@ -192,6 +192,62 @@ class DynamicBatchingEngineTest {
         }
     }
 
+    /** Moteur lent multi-têtes : ~1,2 s par lot, pour tester le Retry-After par tête (C-A5). */
+    static final class SlowMultiHeadEngine implements MultiHeadEmbeddingEngine {
+        final HashEmbeddingEngine inner = new HashEmbeddingEngine(8);
+
+        private void sleep() {
+            try {
+                Thread.sleep(1200);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException(e);
+            }
+        }
+
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            sleep();
+            return inner.embedBatch(texts);
+        }
+
+        @Override
+        public HeadBatch embedHeads(List<String> texts, OutputHeads head) {
+            sleep();
+            EmbeddingBatch dense = inner.embedBatch(texts);
+            if (head == OutputHeads.DENSE) {
+                return new HeadBatch(head, dense.vectors(), List.of(), List.of(), dense.tokenCounts());
+            }
+            if (head == OutputHeads.SPARSE) {
+                List<SparseVector> sparse = new CopyOnWriteArrayList<>();
+                for (int i = 0; i < texts.size(); i++) {
+                    sparse.add(new SparseVector(new int[]{1}, new float[]{1f}));
+                }
+                return new HeadBatch(head, List.of(), sparse, List.of(), dense.tokenCounts());
+            }
+            List<ColbertVector> colbert = new CopyOnWriteArrayList<>();
+            for (int i = 0; i < texts.size(); i++) {
+                colbert.add(new ColbertVector(new float[][]{{1f, 0f, 0f, 0f, 0f, 0f, 0f, 0f}}));
+            }
+            return new HeadBatch(head, List.of(), List.of(), colbert, dense.tokenCounts());
+        }
+
+        @Override
+        public java.util.Set<OutputHeads> availableHeads() {
+            return java.util.Set.of(OutputHeads.DENSE, OutputHeads.SPARSE, OutputHeads.COLBERT);
+        }
+
+        @Override
+        public String name() {
+            return "slow-mh";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
     @Test
     void retryAfterDynamiqueEstimeLaVidange() throws Exception {
         // E503 : un 7 s fixe faisait retenter en pleine vidange (mesuré 2026-12-09 :
@@ -224,6 +280,52 @@ class DynamicBatchingEngineTest {
             // 16 textes × ~1,04 s/batch ≈ 17 s → nettement au-dessus du plancher 7.
             assertTrue(busy.retryAfterSeconds() > 7 && busy.retryAfterSeconds() <= 60,
                     "retryAfter dynamique attendu, reçu : " + busy.retryAfterSeconds());
+        } finally {
+            engine.close();
+        }
+    }
+
+    @Test
+    void retryAfterColbertUsesTheColbertBatchCap() throws Exception {
+        // C-A5 : le Retry-After d'un rejet doit diviser par le plafond de LA tête rejetée
+        // (ici ColBERT = 1 texte/lot), jamais par maxBatch dense (64) — sinon il retombe
+        // au plancher 7 s alors que la file ColBERT demande ~11 lots.
+        SlowMultiHeadEngine slow = new SlowMultiHeadEngine();
+        DynamicBatchingEngine engine = new DynamicBatchingEngine(slow, 64, 1, 5, 10, 30_000, 1_000_000,
+                io.jingembed.metrics.BatchingMetrics.NOOP);
+        try {
+            // Charge l'EMA du temps de service (~1,2 s → ≈ 1,04 s).
+            engine.embedHeads(List.of("warm"), OutputHeads.COLBERT);
+
+            int n = 14; // 1 en vol + 10 en file (capacité 10) + rejets attendus
+            CountDownLatch start = new CountDownLatch(1);
+            CountDownLatch rejected = new CountDownLatch(1);
+            java.util.concurrent.atomic.AtomicReference<InferenceBusyException> captured =
+                    new java.util.concurrent.atomic.AtomicReference<>();
+            List<Thread> threads = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                final String t = "colbert-" + i;
+                Thread th = Thread.ofVirtual().start(() -> {
+                    try {
+                        start.await();
+                        engine.embedHeads(List.of(t), OutputHeads.COLBERT);
+                    } catch (InferenceBusyException e) {
+                        if (e.reason() == InferenceBusyException.Reason.QUEUE_FULL
+                                && captured.compareAndSet(null, e)) {
+                            rejected.countDown();
+                        }
+                    } catch (Throwable ignored) {
+                        // fermeture ultérieure du moteur : sans intérêt pour ce test
+                    }
+                });
+                threads.add(th);
+            }
+            start.countDown();
+            assertTrue(rejected.await(5, TimeUnit.SECONDS), "au moins un rejet QUEUE_FULL attendu");
+            InferenceBusyException busy = captured.get();
+            // File 10 + en vol 1 = 10-11 textes ; plafond ColBERT = 1 → 10-11 lots × 1,04 s.
+            assertTrue(busy.retryAfterSeconds() >= 10 && busy.retryAfterSeconds() <= 60,
+                    "Retry-After par tête ColBERT attendu ≥ 10, reçu : " + busy.retryAfterSeconds());
         } finally {
             engine.close();
         }

@@ -160,13 +160,13 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
             queuedChars.addAndGet(-chars);
             metrics.overloaded("char-limit");
             throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
-                    dynamicRetryAfter(), "server busy, retry shortly");
+                    dynamicRetryAfter(head), "server busy, retry shortly");
         }
         if (!queue.offer(new Pending(texts, head, enqueuedNanos, future))) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("queue-full");
             throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
-                    dynamicRetryAfter(), "server busy, retry shortly");
+                    dynamicRetryAfter(head), "server busy, retry shortly");
         }
         queuedTexts.addAndGet(texts.size());
         try {
@@ -466,9 +466,9 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
      * Estimation de la vidange : (textes en file + en vol) ÷ maxBatch × temps de service
      * récent du lot, bornée [7, 60] s — le drain de référence mesuré vaut 31-34 s à 12 req/s.
      */
-    private int dynamicRetryAfter() {
+    private int dynamicRetryAfter(OutputHeads head) {
         int work = Math.max(0, queuedTexts.get()) + Math.max(0, inflightTexts);
-        double batches = Math.ceil(work / (double) maxBatch);
+        double batches = Math.ceil(work / (double) maxBatchFor(head));
         long seconds = Math.round(batches * Math.max(1.0, recentBatchSeconds));
         return (int) Math.max(7, Math.min(60, seconds));
     }

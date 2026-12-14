@@ -126,8 +126,11 @@ export JINGEMBED_MODEL_ALLOW_UNPINNED=true
 ```
 
 > The default int8 model (`gpahal/bge-m3-onnx-int8`) is hosted on HuggingFace only
-> (verified 2026-12-07: absent from ModelScope). In mainland China, use the fp32
-> `BAAI/bge-m3` + ModelScope configuration above. In production, drop
+> (verified 2026-12-07: absent from ModelScope). Community mirrors such as
+> `hf-mirror.com` are **not accepted** by the download-host allowlist
+> (`huggingface.co` / `modelscope.cn` only), so int8 in mainland China requires access
+> to HuggingFace (VPN); without VPN, use the fp32 `BAAI/bge-m3` + ModelScope
+> configuration above. In production, drop
 > `JINGEMBED_MODEL_ALLOW_UNPINNED` and pin the fingerprints instead via
 > `JINGEMBED_MODEL_EXPECTED_SHA256` (same `file=sha256` format).
 

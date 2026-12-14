@@ -56,6 +56,16 @@ public record EmbeddingsRequest(Object input, String model,
         throw new BadRequestException("'input' must be a string or a list of strings");
     }
 
+    /** Longueur maximale de l'écho d'une valeur invalide dans un message 400 (C-C6). */
+    private static final int ECHO_MAX_CHARS = 64;
+
+    /** Tronque l'écho d'un champ invalide : borne la taille du message quelle que soit l'entrée. */
+    private static String echo(String value) {
+        return value.length() <= ECHO_MAX_CHARS
+                ? value
+                : value.substring(0, ECHO_MAX_CHARS) + "…(tronqué)";
+    }
+
     /** Tête de sortie demandée : {@code float} (défaut) → dense, {@code sparse}, {@code multivector} → ColBERT. */
     public OutputHeads outputHead() {
         if (encodingFormat == null || encodingFormat.isBlank() || "float".equalsIgnoreCase(encodingFormat)) {
@@ -67,7 +77,7 @@ public record EmbeddingsRequest(Object input, String model,
         if ("multivector".equalsIgnoreCase(encodingFormat)) {
             return OutputHeads.COLBERT;
         }
-        throw new BadRequestException("Unknown encoding_format '" + encodingFormat
+        throw new BadRequestException("Unknown encoding_format '" + echo(encodingFormat)
                 + "' — accepted values: float, sparse, multivector");
     }
 }

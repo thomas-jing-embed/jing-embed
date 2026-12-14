@@ -187,6 +187,22 @@ public class EmbeddingsResourceTest {
     }
 
     @Test
+    void oversizedEncodingFormatEchoIsTruncatedInMessage() {
+        // C-C6 : un encoding_format invalide très long ne doit pas être ré-émis en entier
+        // (l'écho non borné permettait des messages de plusieurs Mo).
+        String big = "x".repeat(200);
+        given()
+                .contentType("application/json")
+                .body("{\"input\": \"x\", \"encoding_format\": \"" + big + "\"}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.message", equalTo(
+                        "Unknown encoding_format '" + "x".repeat(64) + "…(tronqué)"
+                                + "' — accepted values: float, sparse, multivector"));
+    }
+
+    @Test
     void sparseHeadUnavailableOnHashEngineIsExplicit400() {
         // Moteur hash : aucune tête sparse — jamais de repli silencieux vers le dense.
         given()

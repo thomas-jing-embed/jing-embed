@@ -47,14 +47,30 @@ public class EmbeddingsResourceTest {
     }
 
     @Test
-    void embeddingsAcceptScalarEntries() {
+    void embeddingsRejectScalarEntries() {
+        // Q1/C-C2 (variante proposée) : plus de stringification silencieuse des scalaires.
         given()
                 .contentType("application/json")
                 .body("{\"input\": [42, true]}")
                 .when().post("/v1/embeddings")
                 .then()
-                .statusCode(200)
-                .body("data.size()", equalTo(2));
+                .statusCode(400)
+                .body("error.type", equalTo("invalid_request_error"))
+                .body("error.message", equalTo(
+                        "'input' entries must be strings (OpenAI token arrays are not supported)"));
+    }
+
+    @Test
+    void tokenArrayEntriesAreRejected() {
+        // {"input":[1,2,3]} est un token array OpenAI légitime : refusé, jamais 3 vecteurs de
+        // « 1 », « 2 », « 3 » (résultat faux muet d'avant Q1/C-C2).
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [1, 2, 3]}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.type", equalTo("invalid_request_error"));
     }
 
     @Test

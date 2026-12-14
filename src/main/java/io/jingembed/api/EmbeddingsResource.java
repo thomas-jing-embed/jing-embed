@@ -36,6 +36,9 @@ public class EmbeddingsResource {
 
     private static final Logger LOG = Logger.getLogger(EmbeddingsResource.class);
 
+    /** C-C4 : timestamp du modèle, stable d'un appel à l'autre (OpenAI : created ≠ maintenant). */
+    private final long modelCreated = System.currentTimeMillis() / 1000;
+
     @Inject
     EmbeddingEngine engine;
 
@@ -155,7 +158,7 @@ public class EmbeddingsResource {
                 "data", List.of(Map.of(
                         "id", engine.name(),
                         "object", "model",
-                        "created", System.currentTimeMillis() / 1000,
+                        "created", modelCreated,
                         "owned_by", "jing-embed",
                         "type", "embedding")));
     }

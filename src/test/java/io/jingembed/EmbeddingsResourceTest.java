@@ -3,6 +3,7 @@ package io.jingembed;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.greaterThan;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -147,6 +148,20 @@ public class EmbeddingsResourceTest {
                 // Timestamp Unix réel (compatibilité OpenAI) — pas de « 1970 ».
                 .body("data[0].created", greaterThan(1000000000))
                 .body("data[0].id", equalTo("hash-512"));
+    }
+
+    @Test
+    void modelsCreatedIsStableAcrossCalls() throws Exception {
+        // C-C4 : OpenAI expose un created stable (timestamp du modèle) ; « maintenant »
+        // à chaque appel casse les caches clients. 1,1 s d'écart pour traverser une seconde.
+        long first = given().when().get("/v1/models")
+                .then().statusCode(200)
+                .extract().jsonPath().getLong("data[0].created");
+        Thread.sleep(1100);
+        long second = given().when().get("/v1/models")
+                .then().statusCode(200)
+                .extract().jsonPath().getLong("data[0].created");
+        assertEquals(first, second, "created doit être constant d'un appel à l'autre");
     }
 
     @Test

@@ -85,7 +85,7 @@ public class EmbeddingsResource {
             String key = head == OutputHeads.COLBERT ? "jingembed.colbert.max-batch" : "jingembed.max-batch";
             throw new BadRequestException("Too many entries (" + texts.size()
                     + ") — maximum is " + headMaxBatch + " for encoding_format "
-                    + request.encodingFormat() + " (" + key + ")");
+                    + (request.encodingFormat() == null ? "float" : request.encodingFormat()) + " (" + key + ")");
         }
         for (String text : texts) {
             if (text.length() > maxChars) {

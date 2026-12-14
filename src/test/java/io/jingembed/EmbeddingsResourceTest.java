@@ -114,6 +114,21 @@ public class EmbeddingsResourceTest {
     }
 
     @Test
+    void oversizedBatchWithoutEncodingFormatNamesFloatInMessage() {
+        // C-C1 : encoding_format absent (défaut float) ne doit jamais s'afficher « null »
+        // dans le message 400 — le défaut réel est « float ».
+        String body = "{\"input\": [" + String.join(",", Collections.nCopies(65, "\"x\"")) + "]}";
+        given()
+                .contentType("application/json")
+                .body(body)
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.message", equalTo(
+                        "Too many entries (65) — maximum is 64 for encoding_format float (jingembed.max-batch)"));
+    }
+
+    @Test
     void oversizedTextIsRejected() {
         String huge = "\"" + "a".repeat(16385) + "\"";
         given()

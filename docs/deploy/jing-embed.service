@@ -18,7 +18,7 @@
 
 [Unit]
 Description=Jing-Embed — serveur d'embeddings local (bge-m3 + MCP)
-Documentation=https://github.com/jing-embed/jing-embed
+Documentation=https://github.com/thomas-jing-embed/jing-embed
 After=network-online.target
 Wants=network-online.target
 

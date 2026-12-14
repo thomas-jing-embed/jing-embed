@@ -34,10 +34,10 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <!-- Quarkus 3.40.1.2 : dernière 3.x stable, et version exacte sur laquelle
-         quarkus-mcp-server-http 2.1.0 est construit et testé (pas Quarkus 4.x).
+         quarkus-mcp-server-http 2.1.1 est construit et testé (pas Quarkus 4.x).
          NB : en 3.40, l'artefact REST Jackson est quarkus-rest-jackson (ex-resteasy-reactive-jackson). -->
     <quarkus.version>3.40.1.2</quarkus.version>
-    <mcp.version>2.1.0</mcp.version>
+    <mcp.version>2.1.1</mcp.version>
     <ort.version>1.32.0</ort.version>
     <!-- Artifact ONNX Runtime : onnxruntime (CPU, défaut) ou onnxruntime_gpu (profil "gpu",
          CUDA EP : ~399 Mo, Windows/Linux x64 uniquement). Le build GPU exige, EN PLUS du binaire :

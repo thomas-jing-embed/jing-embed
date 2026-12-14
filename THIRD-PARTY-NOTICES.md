@@ -11,7 +11,7 @@ is no conflict between the project license and its dependencies.
 | Component | Version | License | Role |
 |---|---|---|---|
 | Quarkus | 3.40.1.2 | Apache-2.0 | Application framework (REST, config, health, metrics) |
-| quarkus-mcp-server-http (Quarkiverse MCP) | 2.1.0 | Apache-2.0 | MCP Streamable HTTP server |
+| quarkus-mcp-server-http (Quarkiverse MCP) | 2.1.1 | Apache-2.0 | MCP Streamable HTTP server |
 | Netty | 4.1.142.Final | Apache-2.0 | Network transport (HTTP/2) |
 | DJL tokenizers (`ai.djl.huggingface:tokenizers`) | 0.40.0 | Apache-2.0 | bge-m3 / XLM-RoBERTa tokenization |
 | ONNX Runtime (`com.microsoft.onnxruntime`) | 1.32.0 | MIT | Inference engine (CPU; optional CUDA variant) |

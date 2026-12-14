@@ -68,7 +68,7 @@ public class EmbeddingMcpTools {
                     "retryAfterSeconds", e.retryAfterSeconds()));
         } catch (Exception e) {
             // Message générique côté client (aligné ErrorMappers : les détails restent au log).
-            LOG.errorf("MCP tool embed failed: %s", e.getMessage());
+            LOG.errorf(e, "MCP tool embed failed");
             return json(Map.of("error", "internal error"));
         }
     }
@@ -93,7 +93,7 @@ public class EmbeddingMcpTools {
                     "retryAfterSeconds", e.retryAfterSeconds()));
         } catch (Exception e) {
             // Message générique côté client (aligné ErrorMappers : les détails restent au log).
-            LOG.errorf("MCP tool similarity failed: %s", e.getMessage());
+            LOG.errorf(e, "MCP tool similarity failed");
             return json(Map.of("error", "internal error"));
         }
     }
@@ -124,7 +124,7 @@ public class EmbeddingMcpTools {
             // Tête absente du modèle : erreur explicite, jamais de repli dense silencieux.
             return json(Map.of("error", "sparse head unavailable: " + e.getMessage()));
         } catch (Exception e) {
-            LOG.errorf("MCP tool embed_sparse failed: %s", e.getMessage());
+            LOG.errorf(e, "MCP tool embed_sparse failed");
             return json(Map.of("error", "internal error"));
         }
     }
@@ -150,7 +150,7 @@ public class EmbeddingMcpTools {
         } catch (IllegalArgumentException e) {
             return json(Map.of("error", "sparse head unavailable: " + e.getMessage()));
         } catch (Exception e) {
-            LOG.errorf("MCP tool similarity_sparse failed: %s", e.getMessage());
+            LOG.errorf(e, "MCP tool similarity_sparse failed");
             return json(Map.of("error", "internal error"));
         }
     }
@@ -193,7 +193,7 @@ public class EmbeddingMcpTools {
         } catch (IllegalArgumentException e) {
             return json(Map.of("error", "colbert head unavailable: " + e.getMessage()));
         } catch (Exception e) {
-            LOG.errorf("MCP tool rerank failed: %s", e.getMessage());
+            LOG.errorf(e, "MCP tool rerank failed");
             return json(Map.of("error", "internal error"));
         }
     }

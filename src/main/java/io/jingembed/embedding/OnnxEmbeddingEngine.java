@@ -312,6 +312,27 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
         return Set.copyOf(headOutputs.keySet());
     }
 
+    /** Seuil du pré-découpage (C-C3) : au-delà de 8 caractères par token autorisé, on coupe. */
+    static final int PRE_TRUNC_CHARS_PER_TOKEN = 8;
+
+    /** Résultat du pré-découpage : texte borné + drapeau honnête de troncature. */
+    record PreTruncation(String text, boolean truncated) {
+    }
+
+    /**
+     * Pré-découpage pur (testable sans modèle) : borne le coût de tokenisation à
+     * {@code maxTokens × PRE_TRUNC_CHARS_PER_TOKEN} caractères. Le drapeau vaut vrai dès que
+     * l'entrée est coupée — le texte servi est alors tronqué et {@code usage.truncated} doit le
+     * dire, même si le fragment coupé tokenise ensuite en ≤ {@code maxTokens} tokens (C-C3).
+     */
+    static PreTruncation preTruncate(String text, int maxTokens) {
+        int limit = maxTokens * PRE_TRUNC_CHARS_PER_TOKEN;
+        if (text.length() > limit) {
+            return new PreTruncation(text.substring(0, limit), true);
+        }
+        return new PreTruncation(text, false);
+    }
+
     /** Un lot déjà tokenisé : ids/masques par texte + comptes de tokens + drapeaux de troncature. */
     private record Tokenized(List<long[]> ids, List<long[]> masks, int[] counts, boolean[] truncated) {
     }
@@ -333,8 +354,11 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
             } else {
                 // Borne le coût de tokenisation : on ne code jamais un texte bien
                 // plus long que ce que le modèle consommera (maxTokens tronque ensuite).
-                if (text.length() > (long) maxTokens * 8) {
-                    text = text.substring(0, maxTokens * 8);
+                // C-C3 : la coupe est un signal de troncature (jamais muette).
+                PreTruncation pre = preTruncate(text, maxTokens);
+                text = pre.text();
+                if (pre.truncated()) {
+                    truncated[i] = true;
                 }
                 Encoding encoding = tokenizer.encode(text);
                 ids = encoding.getIds();

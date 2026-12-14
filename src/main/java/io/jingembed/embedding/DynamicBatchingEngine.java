@@ -73,7 +73,7 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
      * transtypage confiné à cette classe).
      */
     private record Pending(List<String> texts, OutputHeads head, long enqueuedNanos,
-                           CompletableFuture<Object> future) {
+                           CompletableFuture<Object> future, long chars) {
         Pending {
             texts = List.copyOf(texts);
         }
@@ -146,23 +146,27 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
         }
         long enqueuedNanos = System.nanoTime();
         CompletableFuture<Object> future = new CompletableFuture<>();
-        queuedChars.addAndGet(chars);
         // Admission sous budget en CARACTÈRES (borne de la mémoire en file : le pire cas
         // 64 × 16 k chars par requête a été mesuré à 4,4 Go de commit — 2026-12-07) puis
         // sous capacité de la file ; sinon 503 immédiat (jamais d'exception de file pleine).
-        // Mêmes rejets qu'avant — seule la cause comptée (reason) diffère.
+        // C-A3 : admission ATOMIQUE — l'ajout et le test de limite sont une seule opération
+        // atomique (accumulateAndGet), rollback si dépassement (remplace le check-then-act).
+        // Invariant de comptabilité (C-A1) : tout caractère en file (queue ou spillover) est
+        // compté exactement une fois ; le décompte est fait par l'OUVRIER quand l'item sort
+        // de la file (exécuté ou écarté) ; le client ne décompte plus sur le chemin timeout ;
+        // file vide ⇒ compteur 0.
         if (!running) {
-            queuedChars.addAndGet(-chars);
             metrics.overloaded("not-running");
             throw new InferenceBusyException(InferenceBusyException.Reason.SHUTTING_DOWN, 120, "server shutting down");
         }
-        if (queuedChars.get() > queueCharLimit) {
+        long after = queuedChars.accumulateAndGet(chars, (cur, add) -> cur + add);
+        if (after > queueCharLimit) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("char-limit");
             throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
                     dynamicRetryAfter(head), "server busy, retry shortly");
         }
-        Pending pending = new Pending(texts, head, enqueuedNanos, future);
+        Pending pending = new Pending(texts, head, enqueuedNanos, future, chars);
         if (!queue.offer(pending)) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("queue-full");
@@ -183,7 +187,7 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
             return (T) future.get(waitNanos, TimeUnit.NANOSECONDS);
         } catch (TimeoutException e) {
             metrics.overloaded("timeout");
-            future.cancel(false); // l'ouvrier jettera cet item à l'exécution
+            future.cancel(false); // l'ouvrier écartera cet item et décomptera ses caractères
             throw new InferenceBusyException(InferenceBusyException.Reason.WAIT_TIMEOUT, 15, "server busy, retry shortly");
         } catch (InterruptedException e) {
             metrics.overloaded("interrupted");
@@ -192,8 +196,9 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
         } catch (ExecutionException e) {
             throw unwrap(e);
         } finally {
+            // PAS de décompte ici (C-A1) : les caractères restent comptés jusqu'à ce que
+            // l'ouvrier sorte l'item de la file (timeout client compris).
             metrics.requestWait(System.nanoTime() - enqueuedNanos);
-            queuedChars.addAndGet(-chars);
         }
     }
 
@@ -240,6 +245,7 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
                             continue;
                         }
                         batch.add(x);
+                        queuedChars.addAndGet(-x.chars()); // C-A1 : sorti de la file → décompté (une fois)
                         texts += x.texts.size();
                         spillover.remove(x);
                     }
@@ -271,6 +277,7 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
                     }
                     metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
                     batch.add(p);
+                    queuedChars.addAndGet(-p.chars()); // C-A1 : sorti de la file → décompté
                     texts += p.texts.size();
                 }
                 // 2) File vide : attendre la première requête (l'ouvrier dort, zéro coût).
@@ -281,6 +288,7 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
                         break;
                     }
                     queuedTexts.addAndGet(-p.texts.size());
+                    queuedChars.addAndGet(-p.chars()); // C-A1 : sorti de la file (exécuté ou écarté si annulé)
                     if (!p.future.isCancelled()) {
                         metrics.queueWait(System.nanoTime() - p.enqueuedNanos);
                         batch.add(p);
@@ -320,6 +328,7 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
                         continue;
                     }
                     batch.add(p);
+                    queuedChars.addAndGet(-p.chars()); // C-A1 : sorti de la file → décompté
                     texts += p.texts.size();
                 }
                 // 4) Exécuter et servir chaque requête dans l'ordre d'arrivée.
@@ -344,6 +353,7 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
         queue.drainTo(leftovers);
         leftovers.addAll(spillover);
         for (Pending x : leftovers) {
+            queuedChars.addAndGet(-x.chars()); // C-A1 : file vidée à l'arrêt ⇒ compteur 0
             if (!x.future.isDone()) {
                 metrics.overloaded("shutdown");
                 x.future.completeExceptionally(

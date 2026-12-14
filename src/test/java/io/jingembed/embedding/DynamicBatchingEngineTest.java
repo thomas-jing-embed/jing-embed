@@ -700,6 +700,51 @@ class DynamicBatchingEngineTest {
         }
     }
 
+    /** Moteur dont le PREMIER lot reste bloqué sur un gate (simule un lot long en cours). */
+    static final class BlockingFirstEngine implements EmbeddingEngine {
+        final HashEmbeddingEngine inner = new HashEmbeddingEngine(8);
+        final CountDownLatch entered = new CountDownLatch(1);
+        final CountDownLatch gate = new CountDownLatch(1);
+        final java.util.concurrent.atomic.AtomicBoolean first =
+                new java.util.concurrent.atomic.AtomicBoolean(true);
+
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            if (first.compareAndSet(true, false)) {
+                entered.countDown();
+                try {
+                    gate.await();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException(e);
+                }
+            }
+            return inner.embedBatch(texts);
+        }
+
+        @Override
+        public String name() {
+            return "blocking-first";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
+    private static void awaitDrain(DynamicBatchingEngine engine) throws InterruptedException {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        while (System.nanoTime() < deadline) {
+            if (engine.queuedChars() == 0 && engine.queueDepth() == 0) {
+                return;
+            }
+            Thread.sleep(10);
+        }
+        assertEquals(0, engine.queuedChars(), "queuedChars après vidange");
+        assertEquals(0, engine.queueDepth(), "queueDepth après vidange");
+    }
+
     /**
      * Moteur « ONNX-like » lent et insensible aux interrupts : un {@code session.run} natif
      * n'est pas interrompu par {@code Thread.interrupt()} ; il rend la main à sa fin.
@@ -751,6 +796,109 @@ class DynamicBatchingEngineTest {
         @Override
         public int dimension() {
             return 8;
+        }
+    }
+
+    // ---- C-A1 + C-A3 : comptabilité exacte de la file en caractères ----
+
+    @Test
+    void timedOutItemStillCountsAgainstTheCharBudget() throws Exception {
+        // C-A1 : item A (60 chars) entre en file puis expire côté client pendant un lot long.
+        // Le texte mort compte ENCORE (il occupe la file) : B (60 chars) doit être REFUSÉ
+        // (60 + 60 > budget 100) tant que l'ouvrier n'a pas écarté A.
+        BlockingFirstEngine rec = new BlockingFirstEngine();
+        DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 8, 5, 8, 100, 100);
+        try {
+            CompletableFuture<EmbeddingBatch> longBatch = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("L")));
+            assertTrue(rec.entered.await(5, TimeUnit.SECONDS), "le worker doit être dans le lot long");
+
+            InferenceBusyException timeout = assertThrows(InferenceBusyException.class,
+                    () -> engine.embedBatch(List.of("a".repeat(60))));
+            assertEquals(InferenceBusyException.Reason.WAIT_TIMEOUT, timeout.reason());
+
+            assertEquals(60, engine.queuedChars(), "le texte mort doit rester compté dans la file");
+            InferenceBusyException refused = assertThrows(InferenceBusyException.class,
+                    () -> engine.embedBatch(List.of("b".repeat(60))));
+            assertEquals(InferenceBusyException.Reason.QUEUE_FULL, refused.reason(),
+                    "60 + 60 > 100 : l'admission doit être refusée tant que A est en file");
+
+            // Vidange par l'ouvrier : A (annulé) est écarté, compteur et file reviennent à 0.
+            rec.gate.countDown();
+            awaitDrain(engine);
+            assertEquals(0, engine.queuedChars());
+            assertEquals(0, engine.queueDepth());
+            assertNotNull(longBatch);
+        } finally {
+            rec.gate.countDown();
+            engine.close();
+        }
+    }
+
+    @Test
+    void workerDrainLeavesQueuedCharsAndQueueDepthAtZero() throws Exception {
+        // C-A1 (invariant) : après passage des lots, file vide ⇒ compteur 0 (aucun double décompte).
+        RecordingEngine rec = new RecordingEngine();
+        rec.gate.countDown();
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 8, 2, 8, 5_000, 1_000)) {
+            engine.embedBatch(List.of("x".repeat(30)));
+            engine.embedBatch(List.of("y".repeat(40)));
+            awaitDrain(engine);
+        }
+    }
+
+    @Test
+    void concurrentAdmissionsNeverExceedTheCharBudget() throws Exception {
+        // C-A3 : 16 admissions concurrentes de 100 chars avec budget 1000 (lot long en cours)
+        // → au plus 10 admises, le reste refusé char-limit ; total admis ≤ 1000 chars.
+        BlockingFirstEngine rec = new BlockingFirstEngine();
+        DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 8, 5, 64, 100, 1000);
+        try {
+            CompletableFuture<EmbeddingBatch> longBatch = CompletableFuture.supplyAsync(
+                    () -> engine.embedBatch(List.of("L")));
+            assertTrue(rec.entered.await(5, TimeUnit.SECONDS), "le worker doit être dans le lot long");
+
+            int threads = 16;
+            CountDownLatch start = new CountDownLatch(1);
+            CountDownLatch done = new CountDownLatch(threads);
+            java.util.concurrent.atomic.AtomicInteger charLimited =
+                    new java.util.concurrent.atomic.AtomicInteger();
+            java.util.concurrent.atomic.AtomicInteger admitted =
+                    new java.util.concurrent.atomic.AtomicInteger();
+            for (int i = 0; i < threads; i++) {
+                Thread.ofVirtual().start(() -> {
+                    try {
+                        start.await();
+                        engine.embedBatch(List.of("x".repeat(100)));
+                        admitted.incrementAndGet();
+                    } catch (InferenceBusyException e) {
+                        if (e.reason() == InferenceBusyException.Reason.QUEUE_FULL) {
+                            charLimited.incrementAndGet();
+                        } else {
+                            admitted.incrementAndGet(); // WAIT_TIMEOUT : admise puis expirée
+                        }
+                    } catch (Throwable ignored) {
+                        // fermeture ultérieure
+                    } finally {
+                        done.countDown();
+                    }
+                });
+            }
+            start.countDown();
+            assertTrue(done.await(5, TimeUnit.SECONDS));
+            assertTrue(charLimited.get() >= 6,
+                    "au moins 6 refus char-limit attendus, reçu : " + charLimited.get());
+            assertTrue(admitted.get() <= 10,
+                    "admis ≤ 10 × 100 chars = 1000, reçu : " + admitted.get());
+            assertTrue(engine.queuedChars() <= 1000,
+                    "compteur ≤ budget, reçu : " + engine.queuedChars());
+
+            rec.gate.countDown();
+            awaitDrain(engine);
+            assertNotNull(longBatch);
+        } finally {
+            rec.gate.countDown();
+            engine.close();
         }
     }
 

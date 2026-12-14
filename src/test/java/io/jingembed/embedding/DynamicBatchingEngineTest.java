@@ -290,15 +290,17 @@ class DynamicBatchingEngineTest {
     void retryAfterColbertUsesTheColbertBatchCap() throws Exception {
         // C-A5 : le Retry-After d'un rejet doit diviser par le plafond de LA tête rejetée
         // (ici ColBERT = 1 texte/lot), jamais par maxBatch dense (64) — sinon il retombe
-        // au plancher 7 s alors que la file ColBERT demande ~11 lots.
+        // au plancher 7 s alors que la file ColBERT demande ~30 lots.
+        // File 30 / 36 soumissions : queuedTexts est incrémenté après l'offer, donc le
+        // compteur vu par le rejet peut retarder de quelques unités — large marge.
         SlowMultiHeadEngine slow = new SlowMultiHeadEngine();
-        DynamicBatchingEngine engine = new DynamicBatchingEngine(slow, 64, 1, 5, 10, 30_000, 1_000_000,
+        DynamicBatchingEngine engine = new DynamicBatchingEngine(slow, 64, 1, 5, 30, 30_000, 1_000_000,
                 io.jingembed.metrics.BatchingMetrics.NOOP);
         try {
             // Charge l'EMA du temps de service (~1,2 s → ≈ 1,04 s).
             engine.embedHeads(List.of("warm"), OutputHeads.COLBERT);
 
-            int n = 14; // 1 en vol + 10 en file (capacité 10) + rejets attendus
+            int n = 36; // 1 en vol + 30 en file (capacité 30) + rejets attendus
             CountDownLatch start = new CountDownLatch(1);
             CountDownLatch rejected = new CountDownLatch(1);
             java.util.concurrent.atomic.AtomicReference<InferenceBusyException> captured =
@@ -324,9 +326,10 @@ class DynamicBatchingEngineTest {
             start.countDown();
             assertTrue(rejected.await(5, TimeUnit.SECONDS), "au moins un rejet QUEUE_FULL attendu");
             InferenceBusyException busy = captured.get();
-            // File 10 + en vol 1 = 10-11 textes ; plafond ColBERT = 1 → 10-11 lots × 1,04 s.
-            assertTrue(busy.retryAfterSeconds() >= 10 && busy.retryAfterSeconds() <= 60,
-                    "Retry-After par tête ColBERT attendu ≥ 10, reçu : " + busy.retryAfterSeconds());
+            // File ~30 + en vol 1 ; plafond ColBERT = 1 → ~30 lots × 1,04 s ≈ 30 s (plafonné 60).
+            // Le dénominateur dense (64) donnerait 7 s : le test les distingue.
+            assertTrue(busy.retryAfterSeconds() >= 15 && busy.retryAfterSeconds() <= 60,
+                    "Retry-After par tête ColBERT attendu ≥ 15, reçu : " + busy.retryAfterSeconds());
         } finally {
             engine.close();
         }
@@ -695,6 +698,85 @@ class DynamicBatchingEngineTest {
         public int dimension() {
             return 8;
         }
+    }
+
+    /**
+     * Moteur « ONNX-like » lent et insensible aux interrupts : un {@code session.run} natif
+     * n'est pas interrompu par {@code Thread.interrupt()} ; il rend la main à sa fin.
+     * 11,5 s > 10 s pour dépasser l'ancien {@code join(10_000)} de {@code close()}.
+     */
+    static final class SlowNonInterruptibleEngine implements EmbeddingEngine, AutoCloseable {
+        final HashEmbeddingEngine inner = new HashEmbeddingEngine(8);
+        final CountDownLatch entered = new CountDownLatch(1);
+        final java.util.concurrent.atomic.AtomicBoolean closed =
+                new java.util.concurrent.atomic.AtomicBoolean(false);
+        final java.util.concurrent.atomic.AtomicBoolean batchFinished =
+                new java.util.concurrent.atomic.AtomicBoolean(false);
+        final long workMillis;
+
+        SlowNonInterruptibleEngine(long workMillis) {
+            this.workMillis = workMillis;
+        }
+
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            entered.countDown();
+            long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(workMillis);
+            while (System.nanoTime() < deadline) {
+                try {
+                    Thread.sleep(Math.max(1, TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime())));
+                } catch (InterruptedException ignored) {
+                    // Comme un run natif : l'interrupt ne coupe pas l'inférence en cours.
+                    long remaining = deadline - System.nanoTime();
+                    if (remaining <= 0) {
+                        break;
+                    }
+                }
+            }
+            EmbeddingBatch batch = inner.embedBatch(texts);
+            batchFinished.set(true);
+            return batch;
+        }
+
+        @Override
+        public void close() {
+            closed.set(true);
+        }
+
+        @Override
+        public String name() {
+            return "slow-noninterruptible";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
+    @Test
+    void closeWaitsForTheWorkerBeforeClosingTheDelegate() throws Exception {
+        // C-A2 : l'ancien close() attendait join(10 s) puis fermait le délégué SOUS le worker.
+        // Ici le lot dure 11,5 s et ignore l'interrupt : close() doit attendre la fin réelle
+        // du lot (join sans timeout), laisser la requête aboutir, et ne fermer le délégué
+        // qu'après le retour du worker.
+        SlowNonInterruptibleEngine delegate = new SlowNonInterruptibleEngine(11_500);
+        DynamicBatchingEngine engine = new DynamicBatchingEngine(delegate, 8, 2, 8, 60_000, 1_000_000);
+        CompletableFuture<EmbeddingBatch> inFlight =
+                CompletableFuture.supplyAsync(() -> engine.embedBatch(List.of("a")));
+        assertTrue(delegate.entered.await(5, TimeUnit.SECONDS), "le worker doit avoir commencé le lot");
+
+        long start = System.nanoTime();
+        engine.close();
+        long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
+
+        assertTrue(elapsedMs >= 11_000,
+                "close() a rendu la main avant la fin du lot (" + elapsedMs + " ms) — session fermée sous le worker");
+        assertTrue(delegate.batchFinished.get(),
+                "le worker n'avait pas fini son lot quand close() a rendu la main");
+        assertTrue(delegate.closed.get(), "le délégué doit être fermé par close()");
+        EmbeddingBatch batch = inFlight.get(5, TimeUnit.SECONDS);
+        assertEquals(1, batch.vectors().size(), "le lot en cours doit aboutir (succès)");
     }
 
     @Test

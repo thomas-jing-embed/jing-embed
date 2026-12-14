@@ -534,13 +534,19 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
             return;
         }
         running = false;
-        worker.interrupt();
+        worker.interrupt();                 // débloque take/poll (pas un session.run natif en cours)
         try {
-            // Laisse l'ouvrier terminer son lot courant (un run réseau peut durer plusieurs secondes).
-            worker.join(10_000);
+            // C-A2 : attendre la fin du lot courant SANS timeout — un run natif n'est pas
+            // interruptible, et fermer la session ONNX sous le worker produisait un arrêt
+            // non propre (OrtException / crash natif possible, contrat E6). La borne d'arrêt
+            // est donc la durée du lot courant (mesurée jusqu'à ~60 s pire cas — Q5 par
+            // défaut (a) : attente illimitée acceptée ; quarkus.shutdown.timeout=90s couvre
+            // le lot pire cas + marge, cf. application.properties / README).
+            worker.join();
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+        // Fermer le délégué SEULEMENT maintenant (workerAlive == false).
         if (delegate instanceof AutoCloseable closeable) {
             try {
                 closeable.close();

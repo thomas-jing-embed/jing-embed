@@ -233,6 +233,19 @@ differently — do not size on them. Plan **≥ 8 GB RAM per instance**. Without
 JVM reserves 25 % of physical RAM for the heap (3.8 GB on a 16 GB machine — pure waste);
 the jpackage app-image ships these same flags; pass your own to override.
 
+### Graceful shutdown (drain)
+
+On SIGTERM, Jing-Embed stops accepting work and waits for the in-flight batch to finish
+before it closes the ONNX session (`DynamicBatchingEngine.close()` joins its worker
+**without** a timeout). A worst-case batch was measured at **60.09 s** (64 × 512 tokens,
+sparse, 2026-12-13), so `quarkus.shutdown.timeout=90s` is set in
+`application.properties`: with Quarkus' 30 s default the graceful shutdown would cut the
+drain short regardless of `close()`. The stop bound is therefore the duration of the
+current batch (up to ~60-90 s worst case) — under systemd, keep `TimeoutStopSec` ≥ 100 s
+and `KillMode=control-group` (see [docs/deploy/jing-embed.service](docs/deploy/jing-embed.service)).
+The E6 failover protocol (graceful restart, 0×5xx) is the measurement that will validate
+this value; it had not been executed as of 2026-12-14.
+
 ## Endpoints
 
 - `POST /v1/embeddings` — OpenAI-compatible (`input`: string or list of strings)

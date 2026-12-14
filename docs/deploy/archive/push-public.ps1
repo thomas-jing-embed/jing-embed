@@ -1,3 +1,10 @@
+# ============================================================================
+# ARCHIVÉ le 2026-12-14 (passe code, question Q8 — option b : archivage avec note).
+# PÉRIMÉ : le repo public https://github.com/thomas-jing-embed/jing-embed existe et
+# la branche main est déjà poussée ; ce script re-pousserait origin et poserait un tag
+# v0.2.0 obsolète (les releases v0.2.1/v0.2.2 existent). NE PAS L'EXÉCUTER.
+# Conservé pour l'historique sous docs/deploy/archive/ — voir README.md adjacent.
+# ============================================================================
 # push-public.ps1 — publication du repo public (usage : .\scripts\push-public.ps1 <url-repo-github>)
 #
 # Prérequis (côté Thomas) : compte GitHub + repo PUBLIC vide nommé jing-embed,

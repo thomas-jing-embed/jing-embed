@@ -119,6 +119,21 @@ jobs:
           echo "ok=$ok rejected=$rejected"
           # Bornes volontairement larges : l'ordonnancement du flood varie d'un run à l'autre.
           test "$ok" -ge 20 && test "$ok" -le 50 && test "$rejected" -ge 10
+      - name: Sondes exemptées du rate limiting (bascule sous flood)
+        run: |
+          set -e
+          # C-J1 : 60 requêtes de flood en arrière-plan, puis les sondes PENDANT le flood.
+          # /v1/ready doit rester 200 "ok" (sonde de bascule) et /q/health/live 200.
+          for i in $(seq 1 60); do
+            ( curl -s -o /dev/null -H 'Content-Type: application/json' \
+              -d '{"input":["x"]}' http://127.0.0.1:8080/v1/embeddings ) &
+          done
+          for i in 1 2 3; do
+            curl -sf http://127.0.0.1:8080/v1/ready | grep -q '"status":"ok"'
+            curl -sf -o /dev/null http://127.0.0.1:8080/q/health/live
+          done
+          wait
+          echo "sondes exemptées OK sous flood (3/3 /v1/ready, /q/health/live 200)"
       - name: Arrêt
         if: always()
         run: |

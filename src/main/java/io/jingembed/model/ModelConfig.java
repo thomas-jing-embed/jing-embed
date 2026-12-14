@@ -122,9 +122,14 @@ public final class ModelConfig {
             hex.append(String.format("%02x", b));
         }
         if (!hex.toString().equals(expectedSha)) {
-            throw new IllegalStateException("Integrity violation for " + relativeName
-                    + ": fingerprint " + hex + " ≠ " + expectedSha + " — if you switched models, "
-                    + "update jingembed.model.expected-sha256; otherwise, DO NOT RUN this file.");
+            String abs = file.toAbsolutePath().toString();
+            throw new IllegalStateException("Integrity violation for " + relativeName + " (" + abs
+                    + "): fingerprint " + hex + " ≠ " + expectedSha
+                    + " — the cached file is corrupted or does not match the pinned model. "
+                    + "Delete it and restart so it is downloaded again and its pinned SHA-256 verified: "
+                    + "Windows: del \"" + abs + "\" ; Linux/macOS: rm \"" + abs + "\". "
+                    + "If you switched models intentionally, update jingembed.model.expected-sha256; "
+                    + "otherwise, DO NOT RUN this file.");
         }
         LOG.infof("Integrity verified (pinned SHA-256): %s", relativeName);
         return true;

@@ -83,10 +83,15 @@ public class ModelConfigTest {
         assertTrue(ModelConfig.verifyFileIntegrity(f, "model.bin", Map.of("model.bin", sha)));
         // Non épinglé → false (l'appelant avertit)
         assertFalse(ModelConfig.verifyFileIntegrity(f, "model.bin", Map.of()));
-        // Épinglé mais altéré → exception
+        // Épinglé mais altéré → exception (C-E1, Q3 option b : message enrichi — chemin + purge)
         Files.write(f, "modèle corrompu".getBytes(StandardCharsets.UTF_8));
-        assertThrows(IllegalStateException.class,
+        IllegalStateException corrupt = assertThrows(IllegalStateException.class,
                 () -> ModelConfig.verifyFileIntegrity(f, "model.bin", Map.of("model.bin", sha)));
+        assertTrue(corrupt.getMessage().contains(f.toAbsolutePath().toString()),
+                "le message doit nommer le fichier : " + corrupt.getMessage());
+        assertTrue(corrupt.getMessage().contains("Delete it"), corrupt.getMessage());
+        assertTrue(corrupt.getMessage().contains("del \""), "commande Windows attendue : " + corrupt.getMessage());
+        assertTrue(corrupt.getMessage().contains("rm \""), "commande Linux/macOS attendue : " + corrupt.getMessage());
     }
 
     private static String sha256(byte[] data) throws Exception {

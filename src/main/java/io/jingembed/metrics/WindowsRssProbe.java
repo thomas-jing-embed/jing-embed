@@ -1,6 +1,7 @@
 package io.jingembed.metrics;
 
 import java.util.OptionalLong;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import org.jboss.logging.Logger;
@@ -20,17 +21,36 @@ final class WindowsRssProbe implements ProcessMemoryProbe {
         OptionalLong sample(long pid);
     }
 
+    /** Délai max d'un échantillon avant destruction du process (C-I3 : waitFor n'était pas borné). */
+    static final long SAMPLE_TIMEOUT_SECONDS = 30;
+
     private static OptionalLong realSample(long pid) {
+        Process p = null;
         try {
-            Process p = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive",
+            p = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive",
                     "-Command", "(Get-Process -Id " + pid + ").WorkingSet64")
                     .redirectErrorStream(true).start();
+            // Attendre d'abord la fin du process (sortie attendue minuscule, < 100 o —
+            // le tampon du pipe ne peut pas la bloquer) : un powershell pendu est tué
+            // après 30 s au lieu de bloquer le thread sampler pour toujours.
+            if (!p.waitFor(SAMPLE_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+                p.destroyForcibly();
+                return OptionalLong.empty();
+            }
             try (var in = p.inputReader()) {
                 String out = in.lines().collect(Collectors.joining());
-                p.waitFor();
                 return OptionalLong.of(Long.parseLong(out.trim()));
             }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            if (p != null) {
+                p.destroyForcibly();
+            }
+            return OptionalLong.empty();
         } catch (Exception e) {
+            if (p != null) {
+                p.destroyForcibly();
+            }
             return OptionalLong.empty();
         }
     }

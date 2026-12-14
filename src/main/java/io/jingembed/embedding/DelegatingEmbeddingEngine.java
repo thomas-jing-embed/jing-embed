@@ -110,6 +110,11 @@ public class DelegatingEmbeddingEngine implements MultiHeadEmbeddingEngine {
     @ConfigProperty(name = "jingembed.health.stall-seconds", defaultValue = "30")
     long healthStallSeconds;
 
+    // C-I3 : pas du sampler RSS Windows (lu par MemoryGauges) — validé ici avec les autres
+    // jusqu'à 1 s (0 ferait spawner powershell en boucle serrée).
+    @ConfigProperty(name = "jingembed.metrics.rss-refresh-seconds", defaultValue = "60")
+    long rssRefreshSeconds;
+
     private EmbeddingEngine delegate;
 
     @Inject
@@ -162,6 +167,7 @@ public class DelegatingEmbeddingEngine implements MultiHeadEmbeddingEngine {
             throw new IllegalStateException("jingembed.health.stall-seconds must be ≥ 1 (current value: "
                     + healthStallSeconds + ")");
         }
+        validateRssRefreshSeconds(rssRefreshSeconds);
         // Garde-fous sécurité (anti path traversal / SSRF / MITM) — avant toute lecture de config.
         ModelConfig.requireSafeRepo(modelRepo);
         ModelConfig.requireSafeFile(modelFile, "jingembed.model.file");
@@ -241,6 +247,14 @@ public class DelegatingEmbeddingEngine implements MultiHeadEmbeddingEngine {
         if ("hash".equalsIgnoreCase(engineName) && !"cpu".equalsIgnoreCase(executionProvider)) {
             throw new IllegalStateException("jingembed.execution-provider=" + executionProvider
                     + " does not make sense with jingembed.engine=hash (engine without a model)");
+        }
+    }
+
+    /** Validation pure (testable sans CDI) : un pas < 1 s ferait boucler le sampler RSS Windows. */
+    static void validateRssRefreshSeconds(long seconds) {
+        if (seconds < 1) {
+            throw new IllegalStateException("jingembed.metrics.rss-refresh-seconds must be ≥ 1 (current value: "
+                    + seconds + ")");
         }
     }
 

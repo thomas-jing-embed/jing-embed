@@ -383,6 +383,14 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
 
     private void completeDense(List<Pending> active, List<String> allTexts, EmbeddingBatch result,
                                long inferenceStart) {
+        // C-A6 : jamais de découpage silencieusement mal aligné — un résultat de taille
+        // incohérente fait échouer TOUT le lot (l'appelant transforme l'exception en
+        // complétion exceptionnelle de chaque future du lot).
+        if (result.vectors().size() != allTexts.size()
+                || result.tokenCounts().length != allTexts.size()
+                || result.truncated().length != allTexts.size()) {
+            throw new IllegalStateException("engine result size mismatch");
+        }
         // EMA du temps de service d'un lot (α=0,2) : calibre le Retry-After dynamique
         // sous charge réelle (un lot de 64 textes ≈ 7-9 s en saturation, mesuré 2026-12-07).
         recentBatchSeconds = 0.8 * recentBatchSeconds + 0.2 * ((System.nanoTime() - inferenceStart) / 1_000_000_000d);
@@ -412,6 +420,12 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
 
     private void completeHeads(List<Pending> active, List<String> allTexts, HeadBatch result,
                                long inferenceStart) {
+        // C-A6 : contrôle de taille AVANT tout découpage (même invariant que le dense).
+        if (result.size() != allTexts.size()
+                || result.tokenCounts().length != allTexts.size()
+                || result.truncated().length != allTexts.size()) {
+            throw new IllegalStateException("engine result size mismatch");
+        }
         recentBatchSeconds = 0.8 * recentBatchSeconds + 0.2 * ((System.nanoTime() - inferenceStart) / 1_000_000_000d);
         inflightTexts = 0;
         int tokens = 0;

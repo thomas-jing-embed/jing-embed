@@ -592,4 +592,90 @@ class DynamicBatchingEngineTest {
             assertEquals(10, rec.calls.get(0).texts().size());
         }
     }
+
+    // ---- C-A6 : résultat moteur trop court => lot entier en erreur, jamais de tranches mal alignées ----
+
+    /** Moteur qui renvoie n−1 vecteurs : le résultat ne correspond pas au lot soumis. */
+    static final class ShortResultEngine implements EmbeddingEngine {
+        final HashEmbeddingEngine inner = new HashEmbeddingEngine(8);
+
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            EmbeddingBatch full = inner.embedBatch(texts);
+            int n = full.vectors().size() - 1;
+            return new EmbeddingBatch(full.vectors().subList(0, n),
+                    java.util.Arrays.copyOf(full.tokenCounts(), n),
+                    java.util.Arrays.copyOf(full.truncated(), n));
+        }
+
+        @Override
+        public String name() {
+            return "short";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
+    /** Moteur multi-têtes qui renvoie n−1 entrées pour la tête demandée. */
+    static final class ShortResultMultiHeadEngine implements MultiHeadEmbeddingEngine {
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            return new HashEmbeddingEngine(8).embedBatch(texts);
+        }
+
+        @Override
+        public HeadBatch embedHeads(List<String> texts, OutputHeads head) {
+            int n = texts.size() - 1;
+            List<float[]> dense = new java.util.ArrayList<>();
+            List<SparseVector> sparse = new java.util.ArrayList<>();
+            List<ColbertVector> colbert = new java.util.ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                switch (head) {
+                    case DENSE -> dense.add(new float[]{1f, 0f, 0f, 0f, 0f, 0f, 0f, 0f});
+                    case SPARSE -> sparse.add(new SparseVector(new int[]{1}, new float[]{1f}));
+                    case COLBERT -> colbert.add(new ColbertVector(new float[][]{{1f, 0f, 0f, 0f, 0f, 0f, 0f, 0f}}));
+                }
+            }
+            return new HeadBatch(head, dense, sparse, colbert, new int[n], new boolean[n]);
+        }
+
+        @Override
+        public java.util.Set<OutputHeads> availableHeads() {
+            return java.util.Set.of(OutputHeads.DENSE, OutputHeads.SPARSE, OutputHeads.COLBERT);
+        }
+
+        @Override
+        public String name() {
+            return "short-mh";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
+    @Test
+    void denseResultSizeMismatchFailsTheWholeBatchCleanly() {
+        // C-A6 : n−1 vecteurs pour 2 textes → erreur explicite, jamais de subList silencieuse.
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(
+                new ShortResultEngine(), 8, 2, 8, 5_000, 1_000_000)) {
+            IllegalStateException err = assertThrows(IllegalStateException.class,
+                    () -> engine.embedBatch(List.of("a", "b")));
+            assertEquals("engine result size mismatch", err.getMessage());
+        }
+    }
+
+    @Test
+    void headsResultSizeMismatchFailsTheWholeBatchCleanly() {
+        try (DynamicBatchingEngine engine = new DynamicBatchingEngine(
+                new ShortResultMultiHeadEngine(), 8, 2, 8, 5_000, 1_000_000)) {
+            IllegalStateException err = assertThrows(IllegalStateException.class,
+                    () -> engine.embedHeads(List.of("a", "b"), OutputHeads.SPARSE));
+            assertEquals("engine result size mismatch", err.getMessage());
+        }
+    }
 }

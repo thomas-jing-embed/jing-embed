@@ -3,6 +3,7 @@ package io.jingembed.embedding;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -666,6 +667,71 @@ class DynamicBatchingEngineTest {
             IllegalStateException err = assertThrows(IllegalStateException.class,
                     () -> engine.embedBatch(List.of("a", "b")));
             assertEquals("engine result size mismatch", err.getMessage());
+        }
+    }
+
+    /** Moteur de test « ONNX-like » : un lot en cours n'échoue PAS sur l'interrupt de close(). */
+    static final class IgnoreInterruptEngine implements EmbeddingEngine {
+        final HashEmbeddingEngine inner = new HashEmbeddingEngine(8);
+
+        @Override
+        public EmbeddingBatch embedBatch(List<String> texts) {
+            boolean interrupted = Thread.interrupted();
+            try {
+                return inner.embedBatch(texts);
+            } finally {
+                if (interrupted) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
+
+        @Override
+        public String name() {
+            return "ignore-interrupt";
+        }
+
+        @Override
+        public int dimension() {
+            return 8;
+        }
+    }
+
+    @Test
+    void closeSubmitRaceNeverLeavesAClientHanging() throws Exception {
+        // C-A4 : 500 courses close/submit. Un submit qui passe le check « running » puis enfile
+        // APRÈS le drain final ne doit jamais attendre le wait-ms (60 s) : le re-check après
+        // offer le rejette en SHUTTING_DOWN. Toute issue autre que succès / SHUTTING_DOWN /
+        // WAIT_TIMEOUT, ou tout blocage > 2 s, fait échouer le test.
+        for (int iter = 0; iter < 500; iter++) {
+            final int it = iter;
+            IgnoreInterruptEngine rec = new IgnoreInterruptEngine();
+            DynamicBatchingEngine engine = new DynamicBatchingEngine(rec, 8, 2, 8, 60_000, 1_000_000);
+            final DynamicBatchingEngine eng = engine;
+            java.util.concurrent.atomic.AtomicReference<Throwable> failure =
+                    new java.util.concurrent.atomic.AtomicReference<>();
+            CountDownLatch done = new CountDownLatch(4);
+            for (int k = 0; k < 4; k++) {
+                final String t = "t" + k;
+                Thread.ofVirtual().start(() -> {
+                    try {
+                        eng.embedBatch(List.of(t));
+                    } catch (InferenceBusyException e) {
+                        if (e.reason() != InferenceBusyException.Reason.SHUTTING_DOWN
+                                && e.reason() != InferenceBusyException.Reason.WAIT_TIMEOUT) {
+                            failure.compareAndSet(null, new AssertionError("cause inattendue : " + e.reason()));
+                        }
+                    } catch (Throwable th) {
+                        failure.compareAndSet(null, th);
+                    } finally {
+                        done.countDown();
+                    }
+                });
+            }
+            engine.close();
+            assertTrue(done.await(2, TimeUnit.SECONDS),
+                    "itération " + iter + " : un submit est resté bloqué > 2 s (course close/submit)");
+            assertNull(failure.get(), () -> "itération " + it + " : " + failure.get());
         }
     }
 

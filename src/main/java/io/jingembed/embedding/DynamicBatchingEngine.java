@@ -162,11 +162,21 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
             throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
                     dynamicRetryAfter(head), "server busy, retry shortly");
         }
-        if (!queue.offer(new Pending(texts, head, enqueuedNanos, future))) {
+        Pending pending = new Pending(texts, head, enqueuedNanos, future);
+        if (!queue.offer(pending)) {
             queuedChars.addAndGet(-chars);
             metrics.overloaded("queue-full");
             throw new InferenceBusyException(InferenceBusyException.Reason.QUEUE_FULL,
                     dynamicRetryAfter(head), "server busy, retry shortly");
+        }
+        if (!running && queue.remove(pending)) {
+            // C-A4 : fermeture concurrente entre le check initial et l'offre — le drain final
+            // de l'ouvrier a déjà eu lieu, l'item serait resté en file jusqu'au wait-ms (60 s).
+            // On le retire immédiatement et le client reçoit SHUTTING_DOWN.
+            queuedChars.addAndGet(-chars);
+            metrics.overloaded("not-running");
+            throw new InferenceBusyException(InferenceBusyException.Reason.SHUTTING_DOWN, 120,
+                    "server shutting down");
         }
         queuedTexts.addAndGet(texts.size());
         try {

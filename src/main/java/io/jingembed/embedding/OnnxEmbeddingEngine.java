@@ -243,22 +243,23 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
         return engine;
     }
 
-    /** Première inférence au démarrage : amortit l'init paresseuse des kernels et du JNI.
-     *  Couvre aussi le pire cas : un lot complet de maxBatch textes dont un long sur deux
-     *  (préchauffe le padding et les kernels des séquences longues). */
+    /**
+     * Première inférence au démarrage : un seul texte court (warmup minimal, Q2/C-B1).
+     * Le lot complet d'origine (maxBatch textes dont un long sur deux) a été mesuré le
+     * 2026-12-14 (T18) : 136-146 s de cold start, mémoire privée au repos 4,45 Go, puis
+     * 8,69 Go après un lot dense 64×512 ; avec ce warmup minimal : cold start 8,7-10,7 s,
+     * repos 1,24 Go, 4,45 Go après le même lot long. Détail : docs/passe-code-2026-12-14/flash/.
+     */
     private void warmup() {
         long start = System.nanoTime();
-        List<String> warm = new ArrayList<>(maxBatch);
-        for (int i = 0; i < maxBatch; i++) {
-            warm.add(i % 2 == 0 ? "Jing-Embed warmup" : "w".repeat(maxTokens * 4));
-        }
+        List<String> warm = List.of("Jing-Embed warmup");
         float[] w = embedBatch(warm).vectors().get(0);
         double norm = 0;
         for (float x : w) {
             norm += (double) x * x;
         }
         LOG.infof("ONNX warmup done in %.0f ms (norm %.3f, batch %d)", (System.nanoTime() - start) / 1_000_000d,
-                Math.sqrt(norm), maxBatch);
+                Math.sqrt(norm), warm.size());
     }
 
     private static int inferDim(OrtSession session, String outputName) {

@@ -194,6 +194,13 @@ Notes:
   [Configuration](#configuration)); the weights are on ModelScope (verified
   2026-11-23). Mirrors of the binary: Gitee / GitCode.
 - Once cached, everything runs offline: no network call at any later start.
+- Startup time once the model is cached: **~9-12 s** on `main` since the reduced startup
+  warmup (2026-12-14: one short warm-up text instead of a 64-text batch). The shipped
+  v0.2.2 binary took **127-147 s** on 2026-12-13 (152-163 s re-measured 2026-12-14); that
+  full warm-up did not make a later long request faster in our measurements (first
+  64 × 512-token dense batch: 148-150 s vs 151-155 s). The first real request after a
+  reduced-warmup start pays a one-off **~0.3-0.5 s** kernel-init cost; later requests are
+  unaffected (measured 2026-12-14).
 
 ## Run
 
@@ -228,11 +235,16 @@ java -Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m \
 ### JVM flags (measured)
 
 These defaults cap the **JVM** footprint (heap, direct buffers, metaspace) — they do
-**not** bound the native ONNX Runtime arena. Measured 2026-12-13 on the shipped v0.2.2
-artifact (Windows, after model load): WorkingSet **4.40 GB idle / 7.05 GB peak** under a
-ColBERT + queue stress, private commit **8.69-8.74 GB**. Earlier internal figures
-(~1.1-1.3 GB cold, 1.27 GB RSS) are **not reproduced** on this machine and were measured
-differently — do not size on them. Plan **≥ 8 GB RAM per instance**. Without flags the
+**not** bound the native ONNX Runtime arena. Memory attribution measured 2026-12-14
+(Windows, model loaded, 2 runs × 2 variants, `docs/passe-code-2026-12-14/flash/data/T18-*`):
+after the **v0.2.2 full warmup** (64-text batch incl. long texts), idle private commit was
+**4.45 GB** (WorkingSet 4.14-4.35 GB) and a **64 × 512-token dense batch** raised it to
+**8.69-9.11 GB**; with the **reduced warmup** (one short text — on `main` since
+2026-12-14, not in the v0.2.2 binary) idle was **1.24 GB** and the same long batch reached
+**4.45 GB**. The 2026-12-13 figures (4.40 GB WS idle / 7.05 GB peak / 8.69-8.74 GB
+private) therefore mixed "idle" and "after a long batch": do **not** read 8.69 GB as an
+idle figure. Earlier internal figures (~1.1-1.3 GB) match the reduced-warmup idle
+footprint. Plan **≥ 8 GB RAM per instance**. Without flags the
 JVM reserves 25 % of physical RAM for the heap (3.8 GB on a 16 GB machine — pure waste);
 the jpackage app-image ships these same flags; pass your own to override.
 
@@ -307,8 +319,9 @@ Tail latency (p95/p99), measured 2026-12-06 with `scripts/bench.js`, 512 request
 
 The tail is deliberately flat (p99 ≈ max): the bounded queue serves first-in-first-out,
 so under saturation everyone waits roughly the same — fairness over raw latency, nobody
-starved. Memory is reported above (2026-12-13): 4.40 GB WorkingSet idle / 7.05 GB peak,
-private commit 8.69-8.74 GB — the earlier "1.27 GB RSS" is not reproduced; do not quote it.
+starved. Memory is attributed in [JVM flags (measured)](#jvm-flags-measured) (2026-12-14:
+idle private 4.45 GB with the v0.2.2 full warmup, 1.24 GB with the reduced warmup; the
+8.69-9.11 GB figure is **after** a 64 × 512-token dense batch, not at idle).
 
 Honesty notes: the 0-rejected runs above are closed-loop (bounded concurrency, queue
 capacity 256 never reached) — open-loop saturation is measured with
@@ -332,9 +345,13 @@ Night campaign 2026-12-07 (same machine, 3-rep protocol, raw JSONs in the repo a
 - **Memory worst case** (64 requests × 16,384 chars): the batching queue is char-bounded by
   default (`jingembed.batching.queue-char-limit` = 2^25 ≈ 64 MiB of queued text); the
   2026-12-07 method measured a 4.43 GB private commit peak (62/64 rejected 503 by the 60 s
-  budget, server alive). **Method caveat (2026-12-13):** the v0.2.2 measurement reports
-  8.69-8.74 GB private commit at idle and a 7.05 GB WorkingSet peak — the two methods
-  disagree; do not compare them until reconciled. Size for **≥ 8 GB RAM per instance**.
+  budget, server alive). **Reconciled 2026-12-14** (`docs/passe-code-2026-12-14/flash/data/T18-*`):
+  the 8.69-9.11 GB private figure is reached **after a 64 × 512-token dense batch**
+  (inference ≈ 150 s — the client receives 503 `wait_timeout` at 60 s while the batch
+  finishes), not at idle; idle after the v0.2.2 full warmup is 4.45 GB private (the
+  "4.43 GB" of 2026-12-07 and the "8.69 GB" of 2026-12-13 measured different states). With
+  the reduced warmup, the same long batch peaks at 4.45 GB private. Size for **≥ 8 GB RAM
+  per instance**.
 - **2 instances on one machine ≈ 1.0× throughput** (0.80-0.95 vs solo, measured) — the
   8-core CPU saturates from one instance; multi-instance is for **isolation/HA, not speed**.
 
@@ -377,6 +394,14 @@ over 2,436 measured requests.** The artifact and JVM-launch profile differ from 
 substituted** into the 5-engine table above; they are paired with a **same-day TEI cell**
 below. Raw JSONs: `docs/passe-nuit-excellence-2026-12-13/flash/data/dense-quarkus-app/`.
 
+**Post-pass re-measure (2026-12-14, after the 2026-12-14 code pass — `main`, unreleased,
+125 tests):** same protocol/machine: S1 p50 **184.9-216.9 ms** (3 reps, 120/120 ×3, drift
+13.5-20.7 ms). That afternoon the machine was ~30 % slower than on 2026-12-13: a same-day
+A/B of the pre-pass build (`29d8079`) gave **193.0-200.8 ms**, so this is machine-state
+variance, not a code regression. With the reduced startup warmup: S1 p50 **148.8-210.5 ms**
+(2 campaigns), first short request **520-785 ms** (one-off kernel init) then 169-394 ms.
+Raw JSONs: `docs/passe-code-2026-12-14/flash/data/T21*`, `.../Q2-reduced-warmup*`.
+
 **Same-day comparison (2026-12-13, both re-measured):** same machine, same
 `scripts/bench.js` v2 protocol (3 reps, warmup 50, drift ≤ 33.6 ms), 0 rejected:
 
@@ -408,6 +433,16 @@ requests, `jingembed.batching.*`, on by default). Without it, the same load was 
 with HTTP 503 (89 % at 16 concurrent, 95 % at 32). Under sustained load the CPU is the
 limit: throughput saturates at the explicit-batch rate while individual latency grows
 with the queue — fairness over raw latency. Reproduce with `scripts/bench.js`.
+
+**MCP `rerank` cost (measured 2026-12-14):** the worst case (query 512 tokens + 20 docs ×
+512 tokens) takes **55.8-59.6 s** end-to-end (inference 46.6-50.0 s for the 21 ColBERT
+texts). A single such call occupies the shared batching worker for ~50 s: the `embed`
+witness p50 goes from **249.8 ms idle to 49.1 s** with one rerank in flight (×196), and
+witnesses time out (10/10) with 5/10/20 concurrent reranks. A dedicated semaphore (2) only
+rejects excess reranks early — it does **not** fix the head-of-line blocking (measured,
+not committed). Keep `rerank` payloads small (a handful of long documents) until a
+dedicated rerank worker/queue ships. Raw JSONs:
+`docs/passe-code-2026-12-14/flash/data/T20-*`.
 
 ## China launch
 

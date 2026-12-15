@@ -43,3 +43,20 @@ TERMINÉE (2026-12-15 14h21 → 14h45, reprise possible via ce fichier).
 
 ## Prochaine action
 Lire `06-contre-revue-finale.md`, trancher v0.2.2/v0.2.3, lancer les actions pré-gel.
+
+## Après le verdict — exécution v0.2.3 (2026-12-15, décision Thomas « allons-y »)
+- Release notes v0.2.3 EN/ZH : `docs/passe-code-2026-12-14/release-notes-v023.md` (committé `eeffe08`).
+- Commits main poussés : `eeffe08` (dossier de preuves + contre-revue + notes), `0a42a2f`
+  (backoff Maven 8 tentatives), `53b3d9c` (miroir GCS Central en CI), `d48f5e7` (miroir via
+  drapeau `-s` — l'input `maven-settings` n'existe pas dans le setup-java épinglé).
+- Tag v0.2.3 (annoté) → finalement pointé sur `53b3d9c` (release.yml avec backoff ; le miroir
+  via `-s` est sur main pour les tags FUTURS, pas dans le tag v0.2.3).
+- CI tag (run 49603570064) : build-test ✅, build-gpu ✅, nginx-e2e ✅, release windows-x64 ✅,
+  release linux-x64 ✅, **release macos-arm64 ANNULÉE par GitHub** (saturation soirée, piège
+  connu) → release publiée avec 8/12 assets, corps vide.
+- Reste (2 actions UI de Thomas, mon jeton gh = thomaslabege sans droits d'écriture) :
+  1. Actions → run 49603570064 → « Re-run failed jobs » (jambe macOS seule ; au creux ~04h UTC si re-annulation).
+  2. Éditer la release v0.2.3 : coller `docs/passe-code-2026-12-14/release-notes-v023.md` comme corps (EN/ZH).
+- Ensuite (moi) : vérifier 12/12 assets + badge Latest + corps posé ; E6 reporté (impossible en
+  SIGTERM réel sur Windows — réserve honnête déjà écrite dans les notes) ; README_ZH : la
+  session ZH l'a déjà modifié (94 lignes dans le working tree, non committé par moi).

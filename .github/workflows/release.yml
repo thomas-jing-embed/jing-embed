@@ -19,6 +19,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
+          maven-settings: .github/maven-settings.xml
       - name: Build + tests
         run: |
           # Maven Central renvoie des 429 transitoires aux runners partagés, qui peuvent durer
@@ -43,6 +44,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
+          maven-settings: .github/maven-settings.xml
       - name: Build profil gpu (compilation + packaging, sans exécution CUDA)
         run: |
           for i in 1 2 3 4 5 6 7 8; do mvn -B -ntp -P gpu -DskipTests package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
@@ -80,6 +82,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
+          maven-settings: .github/maven-settings.xml
       - name: Package (moteur hash pour le test, pas de modèle)
         run: |
           for i in 1 2 3 4 5 6 7 8; do mvn -B -ntp -DskipTests package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
@@ -171,6 +174,7 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
+          maven-settings: .github/maven-settings.xml
       - name: Package (tests déjà exécutés dans build-test)
         shell: bash
         run: |

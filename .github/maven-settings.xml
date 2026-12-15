@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <!-- CI uniquement (utilisé par actions/setup-java via maven-settings) :
+       Maven Central renvoie des 429 PAR VAGUES aux IP partagées des runners GitHub
+       (échecs mesurés 2026-12-08 et 2026-12-15, jusqu'à >15 min de 429 continus).
+       Ce miroir GCS (Google) sert le MÊME contenu que Central ; Maven continue de
+       vérifier les checksums des artefacts. Portée : résolution des dépendances au
+       BUILD CI seulement — les téléchargements de modèles à l'exécution restent
+       huggingface.co / modelscope.cn avec SHA-256 épinglés, inchangés.
+       À retirer quand Central redevient stable pour les runners partagés. -->
+  <mirrors>
+    <mirror>
+      <id>central-gcs-mirror</id>
+      <name>Maven Central GCS mirror (Google-operated)</name>
+      <url>https://maven-central.storage-download.googleapis.com/maven2</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>

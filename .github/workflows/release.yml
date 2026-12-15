@@ -19,7 +19,6 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-          maven-settings: .github/maven-settings.xml
       - name: Build + tests
         run: |
           # Maven Central renvoie des 429 transitoires aux runners partagés, qui peuvent durer
@@ -27,7 +26,7 @@ jobs:
           # 8 tentatives à backoff croissant (~14 min au total) — ce n'est pas notre code,
           # c'est de la patience. Ne jamais réduire à moins de 8 tant que Central 429e les
           # runners partagés.
-          for i in 1 2 3 4 5 6 7 8; do mvn -B -ntp package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
+          for i in 1 2 3 4 5 6 7 8; do mvn -s .github/maven-settings.xml -B -ntp package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
           exit 1
 
   # Preuve que le profil gpu compile et package (jar onnxruntime_gpu ~399 Mo) — la CI
@@ -44,10 +43,9 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-          maven-settings: .github/maven-settings.xml
       - name: Build profil gpu (compilation + packaging, sans exécution CUDA)
         run: |
-          for i in 1 2 3 4 5 6 7 8; do mvn -B -ntp -P gpu -DskipTests package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
+          for i in 1 2 3 4 5 6 7 8; do mvn -s .github/maven-settings.xml -B -ntp -P gpu -DskipTests package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
           exit 1
       - name: App-image gpu + smoke hash (le moteur hash n'instancie pas ORT, donc prouve que le jar GPU s'embarque et démarre)
         shell: bash
@@ -82,10 +80,9 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-          maven-settings: .github/maven-settings.xml
       - name: Package (moteur hash pour le test, pas de modèle)
         run: |
-          for i in 1 2 3 4 5 6 7 8; do mvn -B -ntp -DskipTests package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
+          for i in 1 2 3 4 5 6 7 8; do mvn -s .github/maven-settings.xml -B -ntp -DskipTests package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
           exit 1
       - name: Installer nginx
         run: |
@@ -174,15 +171,14 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
-          maven-settings: .github/maven-settings.xml
       - name: Package (tests déjà exécutés dans build-test)
         shell: bash
         run: |
           # La version interne (pom) doit coller au tag : sans cela, un tag v0.3.0
           # produirait un binaire étiqueté 0.3.0 contenant un jar 0.2.0-SNAPSHOT.
-          mvn -B -ntp org.codehaus.mojo:versions-maven-plugin:2.17.1:set \
+          mvn -s .github/maven-settings.xml -B -ntp org.codehaus.mojo:versions-maven-plugin:2.17.1:set \
             -DnewVersion="${GITHUB_REF_NAME#v}" -DgenerateBackupPoms=false
-          for i in 1 2 3 4 5 6 7 8; do mvn -B -ntp -DskipTests package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
+          for i in 1 2 3 4 5 6 7 8; do mvn -s .github/maven-settings.xml -B -ntp -DskipTests package && exit 0; echo "mvn failed (attempt $i/8) — retrying in $((i * 30))s"; sleep $((i * 30)); done
           exit 1
       - name: jpackage app-image
         shell: bash

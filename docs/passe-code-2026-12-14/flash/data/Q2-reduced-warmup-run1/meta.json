@@ -1,0 +1,132 @@
+﻿{
+    "generatedAt":  "2026-12-14T17:03:20.1174200+01:00",
+    "variant":  "warmup reduit (1 texte court) â€” arbre de travail non committe, mesure Q2",
+    "hostname":  "THOMAS",
+    "processorCount":  8,
+    "port":  8858,
+    "coldStartSeconds":  11.73,
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "00688694c7b61965d02485144195a2c2c78566fed9ba042e339dde2f318a4832",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "9264a0072006040a05a310ca75a306b5d6de0411",
+    "gitStatusShort":  "M README_ZH.md\r\n M docs/LANCEMENT-CHINE.md\r\n M docs/STRATEGIE.md\r\n M src/main/java/io/jingembed/embedding/OnnxEmbeddingEngine.java\r\n?? docs/L-ASCENSION-JING-EMBED.docx\r\n?? docs/build_ascension_docx.py\r\n?? docs/cursus/\r\n?? docs/deploy/nginx-expose.conf\r\n?? docs/formation-maths/\r\n?? docs/passe-code-2026-12-14/\r\n?? docs/passe-jour-excellence-2026-12-13/fix-workspace-default.ps1\r\n?? docs/passe-lancement/",
+    "firstRequests":  [
+                          {
+                              "label":  "dense-short-1",
+                              "status":  200,
+                              "ms":  785.2,
+                              "bytes":  12937,
+                              "dims":  1024,
+                              "tokens":  null,
+                              "error":  null
+                          },
+                          {
+                              "label":  "dense-short-2",
+                              "status":  200,
+                              "ms":  393.9,
+                              "bytes":  12937,
+                              "dims":  1024,
+                              "tokens":  null,
+                              "error":  null
+                          },
+                          {
+                              "label":  "dense-short-3",
+                              "status":  200,
+                              "ms":  287.7,
+                              "bytes":  12937,
+                              "dims":  1024,
+                              "tokens":  null,
+                              "error":  null
+                          },
+                          {
+                              "label":  "dense-short-4",
+                              "status":  200,
+                              "ms":  260.9,
+                              "bytes":  12937,
+                              "dims":  1024,
+                              "tokens":  null,
+                              "error":  null
+                          },
+                          {
+                              "label":  "dense-short-5",
+                              "status":  200,
+                              "ms":  225,
+                              "bytes":  12937,
+                              "dims":  1024,
+                              "tokens":  null,
+                              "error":  null
+                          },
+                          {
+                              "label":  "sparse-short-1",
+                              "status":  200,
+                              "ms":  204.7,
+                              "bytes":  1001,
+                              "dims":  null,
+                              "tokens":  null,
+                              "error":  null
+                          },
+                          {
+                              "label":  "colbert-short-1",
+                              "status":  200,
+                              "ms":  351.7,
+                              "bytes":  356027,
+                              "dims":  null,
+                              "tokens":  28,
+                              "error":  null
+                          },
+                          {
+                              "label":  "sparse-short-2",
+                              "status":  200,
+                              "ms":  340.6,
+                              "bytes":  1001,
+                              "dims":  null,
+                              "tokens":  null,
+                              "error":  null
+                          },
+                          {
+                              "label":  "colbert-short-2",
+                              "status":  200,
+                              "ms":  313.7,
+                              "bytes":  356027,
+                              "dims":  null,
+                              "tokens":  28,
+                              "error":  null
+                          }
+                      ],
+    "prechauffe":  {
+                       "ok":  64,
+                       "all":  64,
+                       "p50":  2317.1338
+                   },
+    "s1":  [
+               {
+                   "rep":  1,
+                   "attempt":  1,
+                   "ok":  120,
+                   "all":  120,
+                   "p50":  204.107633,
+                   "p99":  531.959833,
+                   "drift":  17.06
+               },
+               {
+                   "rep":  2,
+                   "attempt":  1,
+                   "ok":  120,
+                   "all":  120,
+                   "p50":  209.4496,
+                   "p99":  1304.5194,
+                   "drift":  39.5
+               },
+               {
+                   "rep":  3,
+                   "attempt":  1,
+                   "ok":  120,
+                   "all":  120,
+                   "p50":  210.539733,
+                   "p99":  1266.179767,
+                   "drift":  30.23
+               }
+           ],
+    "command":  "java \u003cflags production\u003e -Djingembed.model.dir=\u003crepo\u003e\\.models -Dquarkus.http.port=8858 -jar target/quarkus-app/quarkus-run.jar (warmup reduit); q2-first-requests.mjs; prechauffe 16c x64; bench.js --open-loop --rate 3 --requests 120 --warmup 0 x3"
+}

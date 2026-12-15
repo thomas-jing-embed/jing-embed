@@ -1,0 +1,521 @@
+{
+  "generatedAt": "2026-12-14T15:02:06.792Z",
+  "baseUrl": "http://127.0.0.1:8858",
+  "api": {
+    "dense-short": {
+      "status": 200,
+      "ms": 438.1,
+      "bytes": 12937
+    },
+    "dense-long": {
+      "status": 200,
+      "ms": 2648.8,
+      "bytes": 12900,
+      "usage": {
+        "total_tokens": 512,
+        "truncated": true,
+        "prompt_tokens": 512
+      },
+      "textChars": 4000
+    },
+    "dense-16384-a": {
+      "status": 200,
+      "ms": 2384.9,
+      "bytes": 12952,
+      "usage": {
+        "total_tokens": 512,
+        "truncated": true,
+        "prompt_tokens": 512
+      },
+      "textChars": 16384,
+      "dims": 1024
+    },
+    "sparse-short": {
+      "status": 200,
+      "ms": 208.8,
+      "bytes": 1001,
+      "entries": 24,
+      "usage": {
+        "total_tokens": 29,
+        "truncated": false,
+        "prompt_tokens": 29
+      }
+    },
+    "sparse-long": {
+      "status": 200,
+      "ms": 3171.2,
+      "bytes": 1590,
+      "entries": 42,
+      "usage": {
+        "total_tokens": 512,
+        "truncated": true,
+        "prompt_tokens": 512
+      }
+    },
+    "colbert-short": {
+      "status": 200,
+      "ms": 310.7,
+      "bytes": 356027,
+      "tokens": 28,
+      "rows": 28,
+      "usage": {
+        "total_tokens": 29,
+        "truncated": false,
+        "prompt_tokens": 29
+      }
+    },
+    "colbert-long": {
+      "status": 200,
+      "ms": 3497,
+      "bytes": 6483281,
+      "tokens": 511,
+      "rows": 511,
+      "usage": {
+        "total_tokens": 512,
+        "truncated": true,
+        "prompt_tokens": 512
+      },
+      "textChars": 4000
+    },
+    "colbert-16": {
+      "status": 200,
+      "ms": 2053.4,
+      "bytes": 5694250
+    },
+    "colbert-17": {
+      "status": 400,
+      "bytes": 179,
+      "body": {
+        "error": {
+          "code": "invalid_input",
+          "message": "Too many entries (17) — maximum is 16 for encoding_format multivector (jingembed.colbert.max-batch)",
+          "type": "invalid_request_error"
+        }
+      }
+    },
+    "dense-64": {
+      "status": 200,
+      "ms": 7771.8,
+      "bytes": 818828
+    },
+    "dense-65": {
+      "status": 400,
+      "bytes": 165,
+      "body": {
+        "error": {
+          "code": "invalid_input",
+          "message": "Too many entries (65) — maximum is 64 for encoding_format float (jingembed.max-batch)",
+          "type": "invalid_request_error"
+        }
+      }
+    },
+    "bad-format": {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "invalid_input",
+          "message": "Unknown encoding_format 'base64' — accepted values: float, sparse, multivector",
+          "type": "invalid_request_error"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "protocolVersion": "2025-06-18",
+    "sessionId": "MmUxMGU3MjgtMmQwMi00ODBhLTkxN2ItMmIyNjUyOTFjMzVj",
+    "tools": [
+      {
+        "name": "embed"
+      },
+      {
+        "name": "embed_sparse"
+      },
+      {
+        "name": "rerank"
+      },
+      {
+        "name": "similarity"
+      },
+      {
+        "name": "similarity_sparse"
+      }
+    ],
+    "checks": [
+      {
+        "name": "initialize: serverInfo présent",
+        "pass": true,
+        "detail": {
+          "name": "jing-embed",
+          "version": "0.2.0-SNAPSHOT",
+          "title": "jing-embed"
+        }
+      },
+      {
+        "name": "initialize: protocolVersion",
+        "pass": true,
+        "detail": "2025-06-18"
+      },
+      {
+        "name": "tools/list: 5 outils",
+        "pass": true,
+        "detail": [
+          "embed",
+          "embed_sparse",
+          "rerank",
+          "similarity",
+          "similarity_sparse"
+        ]
+      },
+      {
+        "name": "tools/list: noms attendus",
+        "pass": true,
+        "detail": [
+          "embed",
+          "embed_sparse",
+          "rerank",
+          "similarity",
+          "similarity_sparse"
+        ]
+      },
+      {
+        "name": "embed: pas d’erreur",
+        "pass": true
+      },
+      {
+        "name": "embed: 1024 dimensions",
+        "pass": true,
+        "detail": 1024
+      },
+      {
+        "name": "similarity: score dans [0,1]",
+        "pass": true,
+        "detail": 0.6924663796646442
+      },
+      {
+        "name": "embed_sparse: entrées non vides",
+        "pass": true,
+        "detail": 18
+      },
+      {
+        "name": "embed_sparse: index croissants",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "embed_sparse: valeurs > 0",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "similarity_sparse: score numérique (non borné)",
+        "pass": true,
+        "detail": 0.09195603189257595
+      },
+      {
+        "name": "rerank: top_k=2 respecté",
+        "pass": true,
+        "detail": 2
+      },
+      {
+        "name": "rerank: scores triés décroissants",
+        "pass": true,
+        "detail": [
+          21.999999907239793,
+          14.97871018203807
+        ]
+      },
+      {
+        "name": "rerank: index valides",
+        "pass": true,
+        "detail": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "failures": 0,
+  "apiChecks": [
+    {
+      "name": "health 200 + status ok",
+      "pass": true,
+      "detail": {
+        "dimension": 1024,
+        "model": "gpahal/bge-m3-onnx-int8/model_quantized.onnx",
+        "status": "ok"
+      }
+    },
+    {
+      "name": "ready 200 + status ok",
+      "pass": true,
+      "detail": {
+        "workerAlive": true,
+        "queueCapacity": 256,
+        "queuedChars": 0,
+        "uptimeSeconds": 2,
+        "queueCharLimit": 33554432,
+        "queueDepth": 0,
+        "status": "ok",
+        "lastBatchAgeMs": 2576
+      }
+    },
+    {
+      "name": "dense court 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "dense court 1024 dims",
+      "pass": true,
+      "detail": 1024
+    },
+    {
+      "name": "dense court truncated=false",
+      "pass": true,
+      "detail": {
+        "total_tokens": 29,
+        "truncated": false,
+        "prompt_tokens": 29
+      }
+    },
+    {
+      "name": "dense court usage.prompt_tokens > 0",
+      "pass": true,
+      "detail": {
+        "total_tokens": 29,
+        "truncated": false,
+        "prompt_tokens": 29
+      }
+    },
+    {
+      "name": "dense long 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "dense long truncated=true",
+      "pass": true,
+      "detail": {
+        "total_tokens": 512,
+        "truncated": true,
+        "prompt_tokens": 512
+      }
+    },
+    {
+      "name": "dense long 1024 dims",
+      "pass": true,
+      "detail": 1024
+    },
+    {
+      "name": "C-C3 dense 16384×\"a\" 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "C-C3 dense 16384×\"a\" usage.truncated=true",
+      "pass": true,
+      "detail": {
+        "total_tokens": 512,
+        "truncated": true,
+        "prompt_tokens": 512
+      }
+    },
+    {
+      "name": "C-C3 dense 16384×\"a\" 1024 dims",
+      "pass": true,
+      "detail": 1024
+    },
+    {
+      "name": "sparse court 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "sparse entrees non vides",
+      "pass": true,
+      "detail": 24
+    },
+    {
+      "name": "sparse valeurs > 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "sparse index strictement croissants",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "sparse long 200 + entries <= 512",
+      "pass": true,
+      "detail": 42
+    },
+    {
+      "name": "colbert court 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "colbert rows == tokens",
+      "pass": true,
+      "detail": 28
+    },
+    {
+      "name": "colbert vecteurs 1024 dims",
+      "pass": true,
+      "detail": 1024
+    },
+    {
+      "name": "colbert long 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "colbert long tronque a 511-512 tokens",
+      "pass": true,
+      "detail": 511
+    },
+    {
+      "name": "colbert long rows == tokens",
+      "pass": true,
+      "detail": 511
+    },
+    {
+      "name": "colbert long truncated=true",
+      "pass": true,
+      "detail": {
+        "total_tokens": 512,
+        "truncated": true,
+        "prompt_tokens": 512
+      }
+    },
+    {
+      "name": "colbert lot 16 accepte (plafond calcule)",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "colbert lot 17 refuse 400",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "colbert 17 message nomme le plafond",
+      "pass": true,
+      "detail": "Too many entries (17) — maximum is 16 for encoding_format multivector (jingembed.colbert.max-batch)"
+    },
+    {
+      "name": "dense lot 64 accepte",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "dense lot 65 refuse 400",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "encoding_format inconnu refuse 400",
+      "pass": true,
+      "detail": 400
+    }
+  ],
+  "mcpChecks": [
+    {
+      "name": "initialize: serverInfo présent",
+      "pass": true,
+      "detail": {
+        "name": "jing-embed",
+        "version": "0.2.0-SNAPSHOT",
+        "title": "jing-embed"
+      }
+    },
+    {
+      "name": "initialize: protocolVersion",
+      "pass": true,
+      "detail": "2025-06-18"
+    },
+    {
+      "name": "tools/list: 5 outils",
+      "pass": true,
+      "detail": [
+        "embed",
+        "embed_sparse",
+        "rerank",
+        "similarity",
+        "similarity_sparse"
+      ]
+    },
+    {
+      "name": "tools/list: noms attendus",
+      "pass": true,
+      "detail": [
+        "embed",
+        "embed_sparse",
+        "rerank",
+        "similarity",
+        "similarity_sparse"
+      ]
+    },
+    {
+      "name": "embed: pas d’erreur",
+      "pass": true
+    },
+    {
+      "name": "embed: 1024 dimensions",
+      "pass": true,
+      "detail": 1024
+    },
+    {
+      "name": "similarity: score dans [0,1]",
+      "pass": true,
+      "detail": 0.6924663796646442
+    },
+    {
+      "name": "embed_sparse: entrées non vides",
+      "pass": true,
+      "detail": 18
+    },
+    {
+      "name": "embed_sparse: index croissants",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "embed_sparse: valeurs > 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "similarity_sparse: score numérique (non borné)",
+      "pass": true,
+      "detail": 0.09195603189257595
+    },
+    {
+      "name": "rerank: top_k=2 respecté",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "name": "rerank: scores triés décroissants",
+      "pass": true,
+      "detail": [
+        21.999999907239793,
+        14.97871018203807
+      ]
+    },
+    {
+      "name": "rerank: index valides",
+      "pass": true,
+      "detail": [
+        0,
+        1
+      ]
+    }
+  ],
+  "pass": true,
+  "counts": {
+    "api": 30,
+    "mcp": 14
+  }
+}

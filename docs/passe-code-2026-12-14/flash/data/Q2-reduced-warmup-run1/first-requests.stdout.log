@@ -1,0 +1,9 @@
+dense-short-1 status=200 ms=785.2
+dense-short-2 status=200 ms=393.9
+dense-short-3 status=200 ms=287.7
+dense-short-4 status=200 ms=260.9
+dense-short-5 status=200 ms=225
+sparse-short-1 status=200 ms=204.7
+colbert-short-1 status=200 ms=351.7
+sparse-short-2 status=200 ms=340.6
+colbert-short-2 status=200 ms=313.7

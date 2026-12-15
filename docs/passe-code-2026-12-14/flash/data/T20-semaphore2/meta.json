@@ -1,0 +1,14 @@
+﻿{
+    "generatedAt":  "2026-12-14T16:29:57.1933285+01:00",
+    "hostname":  "THOMAS",
+    "processorCount":  8,
+    "port":  8858,
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "9f02f86688039696eb834853f638fb66ad30f2e98a86536e1aafd5118f1d748a",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "6aa5b56a15166c8d8bba3d8a7a1d7eb86b32fd17",
+    "reportFile":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T20\\t20-rerank.json",
+    "cpuMemCsv":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T20\\cpu-mem.csv",
+    "command":  "java \u003cflags production\u003e -Djingembed.model.dir=\u003crepo\u003e\\.models -Dquarkus.http.port=8858 -jar target/quarkus-app/quarkus-run.jar; node flash/scripts/t20-rerank.mjs --url http://127.0.0.1:8858 --out t20-rerank.json"
+}

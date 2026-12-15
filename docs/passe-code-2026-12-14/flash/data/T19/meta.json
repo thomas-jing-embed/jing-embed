@@ -1,0 +1,18 @@
+﻿{
+    "generatedAt":  "2026-12-14T16:02:31.4577018+01:00",
+    "hostname":  "THOMAS",
+    "port":  8858,
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "56bdbc713adb147677374d45c0807cd536764f91bc4c6c0a1a3f15a2fdea9fb7",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "6aa5b56a15166c8d8bba3d8a7a1d7eb86b32fd17",
+    "smokeFile":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T19\\smoke-t19.json",
+    "pass":  true,
+    "failures":  0,
+    "counts":  {
+                   "api":  30,
+                   "mcp":  14
+               },
+    "command":  "java \u003cflags production\u003e -Djingembed.model.dir=\u003crepo\u003e\\.models -Dquarkus.http.port=8858 -jar target/quarkus-app/quarkus-run.jar; node flash/scripts/smoke-t19.mjs --url http://127.0.0.1:8858 --out smoke-t19.json"
+}

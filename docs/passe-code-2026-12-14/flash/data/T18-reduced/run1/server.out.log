@@ -1,0 +1,19 @@
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2026-12-14 15:48:53,451 INFO  [io.jingembed.model.ModelConfig] (main) Integrity verified (pinned SHA-256): model_quantized.onnx
+2026-12-14 15:48:53,508 INFO  [io.jingembed.model.ModelConfig] (main) Integrity verified (pinned SHA-256): tokenizer.json
+2026-12-14 15:48:53,523 INFO  [io.jingembed.model.ModelConfig] (main) Integrity verified (pinned SHA-256): sentencepiece.bpe.model
+2026-12-14 15:48:56,040 INFO  [ai.djl.util.Platform] (main) Found matching platform from: jar:file:/C:/Users/thoma/Projets/DeepSeekHarness/AppliDeFolie/target/quarkus-app/lib/main/ai.djl.huggingface.tokenizers-0.40.0.jar!/native/lib/tokenizers.properties
+2026-12-14 15:48:57,403 INFO  [io.jingembed.embedding.OnnxEmbeddingEngine] (main) Model outputs: [dense_vecs, sparse_vecs, colbert_vecs] — dense output in use: dense_vecs
+2026-12-14 15:48:57,405 INFO  [io.jingembed.embedding.OnnxEmbeddingEngine] (main) Available heads: [DENSE, SPARSE, COLBERT]
+2026-12-14 15:48:57,413 INFO  [io.jingembed.embedding.OnnxEmbeddingEngine] (main) ONNX session created: gpahal/bge-m3-onnx-int8/model_quantized.onnx — inputs [input_ids, attention_mask], output dense_vecs [.., 1024], batches ? 64 (colbert ? 16), 1 inference slot(s)
+2026-12-14 15:48:57,500 INFO  [io.jingembed.embedding.OnnxEmbeddingEngine] (main) ONNX warmup done in 81 ms (norm 1,000, batch 1)
+2026-12-14 15:48:57,524 INFO  [io.jingembed.embedding.DelegatingEmbeddingEngine] (main) Jing-Embed: ONNX engine ready (gpahal/bge-m3-onnx-int8/model_quantized.onnx, 1024 dims, 512 tokens max, lots ? 64, 1 slot(s), dynamic batching activé (fenêtre 2 ms, file 256))
+2026-12-14 15:48:57,526 INFO  [io.jingembed.api.EmbeddingsResource] (main) Jing-Embed ready — engine: gpahal/bge-m3-onnx-int8/model_quantized.onnx (1024 dims, batches ? 64, 16384 max characters/text)
+2026-12-14 15:48:57,764 INFO  [io.quarkus] (main) jing-embed 0.2.0-SNAPSHOT on JVM (powered by Quarkus 3.40.1.2) started in 8.400s. Listening on: http://127.0.0.1:8858
+2026-12-14 15:48:57,764 INFO  [io.quarkiverse.mcp.server] (executor-thread-1) MCP HTTP transport endpoints [streamable: http://127.0.0.1:8858/mcp, SSE: http://127.0.0.1:8858/mcp/sse]
+2026-12-14 15:48:57,764 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-14 15:48:57,765 INFO  [io.quarkus] (main) Installed features: [cdi, mcp-server-http, micrometer, reactive-routes, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-14 15:50:30,607 WARN  [io.jingembed.api.ErrorMappers] (quarkus-virtual-thread-0) Inference saturated (WAIT_TIMEOUT): server busy, retry shortly

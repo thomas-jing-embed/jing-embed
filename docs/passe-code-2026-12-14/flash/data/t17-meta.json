@@ -1,0 +1,14 @@
+﻿{
+    "generatedAt":  "2026-12-14T15:27:28.0964983+01:00",
+    "hostname":  "THOMAS",
+    "port":  8858,
+    "engine":  "hash",
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "501c3e01505481add4018f3e00c2f353bd955db5710c0ec4f09065c39ad23f9a",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.engine=hash -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "6aa5b56a15166c8d8bba3d8a7a1d7eb86b32fd17",
+    "url":  "http://127.0.0.1:8858/q/metrics",
+    "scrapeFile":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\metrics-scrape.txt",
+    "command":  "java \u003cflags production\u003e -Djingembed.engine=hash -Dquarkus.http.port=8858 -jar target/quarkus-app/quarkus-run.jar; fetch /q/metrics"
+}

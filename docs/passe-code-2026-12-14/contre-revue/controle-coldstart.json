@@ -1,0 +1,14 @@
+﻿{
+    "generatedAt":  "2026-12-15T14:28:27.6592442+01:00",
+    "hostname":  "THOMAS",
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "gitHead":  "a5f324a141eb0bd5e6e13797e06c84a50de7134c",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "coldStartMs":  8642,
+    "idleWorkingSetMB":  1166.2,
+    "idlePrivateMB":  1252.4,
+    "firstShortRequestMs":  242,
+    "firstShortStatus":  200,
+    "secondShortRequestMs":  166,
+    "secondShortStatus":  200
+}

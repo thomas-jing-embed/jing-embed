@@ -1,0 +1,9 @@
+REST witness p50=182.9 ms p99=390.8 errors=0
+WORST rep1: call=61883.6 ms result=ok inferenceDelta=50.77 s idleWait=335 ms
+WORST rep2: call=58265.7 ms result=ok inferenceDelta=49.31 s idleWait=333 ms
+WORST rep3: call=58122 ms result=ok inferenceDelta=49.49 s idleWait=319 ms
+CONC 1: rerank ok=1/1 p50=67198.3 ms | witness p50=57610.4 ms p99=57619.5 errors=0 ratio=314.98 idleWait=319 ms
+CONC 5: rerank ok=1/5 p50=240.3 ms | witness p50=null ms p99=null errors=10 ratio=null idleWait=36747 ms
+CONC 10: rerank ok=1/10 p50=253.8 ms | witness p50=null ms p99=null errors=10 ratio=null idleWait=38742 ms
+CONC 20: rerank ok=1/20 p50=269.5 ms | witness p50=null ms p99=null errors=10 ratio=null idleWait=36568 ms
+T20-DONE C:\Users\thoma\Projets\DeepSeekHarness\AppliDeFolie\docs\passe-code-2026-12-14\flash\data\T20\t20-rerank.json

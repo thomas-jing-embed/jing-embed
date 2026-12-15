@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-14T14:38:09.921Z",
+  "baseUrl": "http://127.0.0.1:8858",
+  "status": 503,
+  "ms": 60675.6,
+  "bytes": 115,
+  "texts": 64,
+  "charsPerText": 4000,
+  "dims": null,
+  "usage": null,
+  "error": {
+    "type": "server_error",
+    "cause": "wait_timeout",
+    "message": "server busy, retry shortly",
+    "code": "overloaded"
+  }
+}

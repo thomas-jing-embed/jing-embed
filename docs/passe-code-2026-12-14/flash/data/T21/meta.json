@@ -1,0 +1,71 @@
+﻿{
+    "generatedAt":  "2026-12-14T16:37:44.2803481+01:00",
+    "hostname":  "THOMAS",
+    "processorCount":  8,
+    "port":  8858,
+    "scenario":  "S1 open-loop 3 req/s x120, warmup 0 (protocole identique 13/12), 3 reps",
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "cb7935f183476e3429e0aa3984a206d47fd887e79e7385867b6137795257dac3",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "6aa5b56a15166c8d8bba3d8a7a1d7eb86b32fd17",
+    "prechauffe":  {
+                       "ok":  64,
+                       "all":  64,
+                       "p50":  2245.5018
+                   },
+    "runs":  [
+                 {
+                     "rep":  1,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T21\\s1-rep1.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  184.845067,
+                     "p99":  307.3559,
+                     "goodput":  null,
+                     "drift":  13.54,
+                     "warmup":  0,
+                     "workingSetBytes":  4721033216,
+                     "privateBytes":  9112072192
+                 },
+                 {
+                     "rep":  2,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T21\\s1-rep2.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  216.888267,
+                     "p99":  432.363067,
+                     "goodput":  null,
+                     "drift":  20.65,
+                     "warmup":  0,
+                     "workingSetBytes":  4475281408,
+                     "privateBytes":  9114419200
+                 },
+                 {
+                     "rep":  3,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T21\\s1-rep3.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  198.178033,
+                     "p99":  303.372467,
+                     "goodput":  null,
+                     "drift":  17.41,
+                     "warmup":  0,
+                     "workingSetBytes":  4490096640,
+                     "privateBytes":  9116737536
+                 }
+             ],
+    "p50Range":  {
+                     "min":  184.845067,
+                     "max":  216.888267
+                 },
+    "reference13decembre":  {
+                                "p50Min":  133.69,
+                                "p50Max":  153.87,
+                                "note":  "flash/01-performance-flash.md du 2026-12-13 (meme machine, memes flags)"
+                            },
+    "command":  "java \u003cflags production\u003e -Djingembed.model.dir=\u003crepo\u003e\\.models -Dquarkus.http.port=8858 -jar target/quarkus-app/quarkus-run.jar; prechauffe 16c x64; bench.js --open-loop --rate 3 --requests 120 --warmup 0 x3"
+}

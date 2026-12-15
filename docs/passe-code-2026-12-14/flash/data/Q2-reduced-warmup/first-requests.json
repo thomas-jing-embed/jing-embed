@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-14T16:03:54.643Z",
+  "baseUrl": "http://127.0.0.1:8858",
+  "results": [
+    {
+      "label": "dense-short-1",
+      "status": 200,
+      "ms": 520.1,
+      "bytes": 12937,
+      "dims": 1024,
+      "tokens": null,
+      "error": null
+    },
+    {
+      "label": "dense-short-2",
+      "status": 200,
+      "ms": 192.6,
+      "bytes": 12937,
+      "dims": 1024,
+      "tokens": null,
+      "error": null
+    },
+    {
+      "label": "dense-short-3",
+      "status": 200,
+      "ms": 175.6,
+      "bytes": 12937,
+      "dims": 1024,
+      "tokens": null,
+      "error": null
+    },
+    {
+      "label": "dense-short-4",
+      "status": 200,
+      "ms": 169.1,
+      "bytes": 12937,
+      "dims": 1024,
+      "tokens": null,
+      "error": null
+    },
+    {
+      "label": "dense-short-5",
+      "status": 200,
+      "ms": 190.1,
+      "bytes": 12937,
+      "dims": 1024,
+      "tokens": null,
+      "error": null
+    },
+    {
+      "label": "sparse-short-1",
+      "status": 200,
+      "ms": 209.2,
+      "bytes": 1001,
+      "dims": null,
+      "tokens": null,
+      "error": null
+    },
+    {
+      "label": "colbert-short-1",
+      "status": 200,
+      "ms": 215.8,
+      "bytes": 356027,
+      "dims": null,
+      "tokens": 28,
+      "error": null
+    },
+    {
+      "label": "sparse-short-2",
+      "status": 200,
+      "ms": 140.9,
+      "bytes": 1001,
+      "dims": null,
+      "tokens": null,
+      "error": null
+    },
+    {
+      "label": "colbert-short-2",
+      "status": 200,
+      "ms": 155.5,
+      "bytes": 356027,
+      "dims": null,
+      "tokens": 28,
+      "error": null
+    }
+  ]
+}

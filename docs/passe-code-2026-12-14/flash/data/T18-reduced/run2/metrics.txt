@@ -1,0 +1,330 @@
+# TYPE system_cpu_count gauge
+# HELP system_cpu_count The number of processors available to the Java virtual machine
+system_cpu_count 8.0
+# TYPE jvm_gc_memory_allocated_bytes counter
+# HELP jvm_gc_memory_allocated_bytes Incremented for an increase in the size of the (young) heap memory pool after one GC to before the next
+jvm_gc_memory_allocated_bytes_total 5.767168E7
+# TYPE jingembed_queue_chars gauge
+# HELP jingembed_queue_chars Characters currently waiting in the batching queue
+jingembed_queue_chars{engine="onnx"} 0.0
+# TYPE jvm_info counter
+# HELP jvm_info JVM version info
+jvm_info_total{runtime="OpenJDK Runtime Environment",vendor="Eclipse Adoptium",version="25.0.3+9-LTS"} 1.0
+# TYPE jvm_memory_used_bytes gauge
+# HELP jvm_memory_used_bytes The amount of used memory
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'profiled nmethods'"} 5931264.0
+jvm_memory_used_bytes{area="heap",id="G1 Survivor Space"} 1.0084128E7
+jvm_memory_used_bytes{area="heap",id="G1 Old Gen"} 1934104.0
+jvm_memory_used_bytes{area="nonheap",id="Metaspace"} 3.864848E7
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'non-nmethods'"} 1623552.0
+jvm_memory_used_bytes{area="heap",id="G1 Eden Space"} 2.4117248E7
+jvm_memory_used_bytes{area="nonheap",id="Compressed Class Space"} 4939648.0
+jvm_memory_used_bytes{area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 1331200.0
+# TYPE http_server_active_requests gauge
+# HELP http_server_active_requests  
+http_server_active_requests{engine="onnx",server_port="8858",url_scheme="http"} 1.0
+# TYPE process_uptime_seconds gauge
+# HELP process_uptime_seconds The uptime of the Java virtual machine
+process_uptime_seconds 220.554
+# TYPE jingembed_overloaded counter
+# HELP jingembed_overloaded Rejections generating an HTTP 503, by cause
+jingembed_overloaded_total{engine="onnx",reason="timeout"} 1.0
+# TYPE netty_allocator_pooled_arenas gauge
+# HELP netty_allocator_pooled_arenas  
+netty_allocator_pooled_arenas{allocator_type="PooledByteBufAllocator",memory_type="heap",name="pooled"} 16.0
+netty_allocator_pooled_arenas{allocator_type="PooledByteBufAllocator",memory_type="heap",name="vertx-pooled"} 16.0
+netty_allocator_pooled_arenas{allocator_type="PooledByteBufAllocator",memory_type="direct",name="pooled"} 16.0
+netty_allocator_pooled_arenas{allocator_type="PooledByteBufAllocator",memory_type="direct",name="vertx-pooled"} 16.0
+# TYPE netty_allocator_memory_used gauge
+# HELP netty_allocator_memory_used  
+netty_allocator_memory_used{allocator_type="UnpooledByteBufAllocator",memory_type="direct",name="vertx-unpooled"} 0.0
+netty_allocator_memory_used{allocator_type="PooledByteBufAllocator",memory_type="heap",name="pooled"} 1114112.0
+netty_allocator_memory_used{allocator_type="UnpooledByteBufAllocator",memory_type="direct",name="unpooled"} 31.0
+netty_allocator_memory_used{allocator_type="PooledByteBufAllocator",memory_type="heap",name="vertx-pooled"} 0.0
+netty_allocator_memory_used{allocator_type="PooledByteBufAllocator",memory_type="direct",name="pooled"} 720896.0
+netty_allocator_memory_used{allocator_type="UnpooledByteBufAllocator",memory_type="heap",name="unpooled"} 128.0
+netty_allocator_memory_used{allocator_type="UnpooledByteBufAllocator",memory_type="heap",name="vertx-unpooled"} 0.0
+netty_allocator_memory_used{allocator_type="PooledByteBufAllocator",memory_type="direct",name="vertx-pooled"} 0.0
+# TYPE netty_allocator_pooled_chunk_size gauge
+# HELP netty_allocator_pooled_chunk_size  
+netty_allocator_pooled_chunk_size{allocator_type="PooledByteBufAllocator",name="vertx-pooled"} 65536.0
+netty_allocator_pooled_chunk_size{allocator_type="PooledByteBufAllocator",name="pooled"} 65536.0
+# TYPE http_server_connections_seconds_max gauge
+# HELP http_server_connections_seconds_max The duration of the connections
+http_server_connections_seconds_max{engine="onnx",server_port="8858"} 0.0346121
+# TYPE http_server_connections_seconds summary
+# HELP http_server_connections_seconds The duration of the connections
+http_server_connections_seconds_active_count{engine="onnx",server_port="8858"} 1.0
+http_server_connections_seconds_duration_sum{engine="onnx",server_port="8858"} 0.0345356
+# TYPE worker_pool_rejected counter
+# HELP worker_pool_rejected Number of times submissions to the pool have been rejected
+worker_pool_rejected_total{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_rejected_total{pool_name="vert.x-worker-thread",pool_type="worker"} 0.0
+# TYPE jvm_buffer_count_buffers gauge
+# HELP jvm_buffer_count_buffers An estimate of the number of buffers in the pool
+jvm_buffer_count_buffers{id="mapped - 'non-volatile memory'"} 0.0
+jvm_buffer_count_buffers{id="mapped"} 0.0
+jvm_buffer_count_buffers{id="direct"} 17.0
+# TYPE jingembed_batches counter
+# HELP jingembed_batches Batch attempts executed by the worker, by outcome
+jingembed_batches_total{engine="onnx",outcome="ok"} 1.0
+# TYPE jingembed_batch_size summary
+# HELP jingembed_batch_size Number of texts per executed batch
+jingembed_batch_size_count{engine="onnx"} 1.0
+jingembed_batch_size_sum{engine="onnx"} 64.0
+# TYPE jingembed_batch_size_max gauge
+# HELP jingembed_batch_size_max Number of texts per executed batch
+jingembed_batch_size_max{engine="onnx"} 64.0
+# TYPE system_cpu_usage gauge
+# HELP system_cpu_usage The \"recent cpu usage\" of the system the application is running in
+system_cpu_usage 1.0
+# TYPE jingembed_queue_depth gauge
+# HELP jingembed_queue_depth Requests currently waiting in the batching queue
+jingembed_queue_depth{engine="onnx"} 0.0
+# TYPE mcp_server_connections_active gauge
+# HELP mcp_server_connections_active  
+mcp_server_connections_active 0.0
+# TYPE jvm_threads_peak_threads gauge
+# HELP jvm_threads_peak_threads The peak live thread count since the Java virtual machine started or peak was reset
+jvm_threads_peak_threads 24.0
+# TYPE http_server_bytes_read summary
+# HELP http_server_bytes_read Number of bytes received by the server
+http_server_bytes_read_count{engine="onnx",server_port="8858"} 33.0
+http_server_bytes_read_sum{engine="onnx",server_port="8858"} 262603.0
+# TYPE http_server_bytes_read_max gauge
+# HELP http_server_bytes_read_max Number of bytes received by the server
+http_server_bytes_read_max{engine="onnx",server_port="8858"} 0.0
+# TYPE jvm_memory_max_bytes gauge
+# HELP jvm_memory_max_bytes The maximum amount of memory in bytes that can be used for memory management
+jvm_memory_max_bytes{area="nonheap",id="CodeHeap 'profiled nmethods'"} 1.22945536E8
+jvm_memory_max_bytes{area="heap",id="G1 Survivor Space"} -1.0
+jvm_memory_max_bytes{area="heap",id="G1 Old Gen"} 1.073741824E9
+jvm_memory_max_bytes{area="nonheap",id="Metaspace"} 2.68435456E8
+jvm_memory_max_bytes{area="nonheap",id="CodeHeap 'non-nmethods'"} 5898240.0
+jvm_memory_max_bytes{area="heap",id="G1 Eden Space"} -1.0
+jvm_memory_max_bytes{area="nonheap",id="Compressed Class Space"} 2.18103808E8
+jvm_memory_max_bytes{area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 1.22945536E8
+# TYPE jingembed_queue_wait_seconds_max gauge
+# HELP jingembed_queue_wait_seconds_max Time a request spent in the batching queue before the worker picked it up
+jingembed_queue_wait_seconds_max{engine="onnx"} 0.0
+# TYPE jingembed_queue_wait_seconds summary
+# HELP jingembed_queue_wait_seconds Time a request spent in the batching queue before the worker picked it up
+jingembed_queue_wait_seconds_count{engine="onnx"} 1.0
+jingembed_queue_wait_seconds_sum{engine="onnx"} 0.0034806
+# TYPE http_server_active_connections gauge
+# HELP http_server_active_connections Number of opened connections to the HTTP Server
+http_server_active_connections{engine="onnx",server_port="8858"} 1.0
+# TYPE worker_pool_idle gauge
+# HELP worker_pool_idle The number of resources from the pool currently idle
+worker_pool_idle{pool_name="vert.x-internal-blocking",pool_type="worker"} 20.0
+worker_pool_idle{pool_name="vert.x-worker-thread",pool_type="worker"} 199.0
+# TYPE netty_eventexecutor_tasks_pending gauge
+# HELP netty_eventexecutor_tasks_pending  
+netty_eventexecutor_tasks_pending{executor="eventLoop",name="vert.x-eventloop-thread-7"} 0.0
+netty_eventexecutor_tasks_pending{executor="eventLoop",name="vert.x-eventloop-thread-4"} 0.0
+netty_eventexecutor_tasks_pending{executor="eventLoop",name="vert.x-eventloop-thread-3"} 0.0
+netty_eventexecutor_tasks_pending{executor="eventLoop",name="vert.x-eventloop-thread-6"} 0.0
+netty_eventexecutor_tasks_pending{executor="eventLoop",name="vert.x-eventloop-thread-5"} 0.0
+netty_eventexecutor_tasks_pending{executor="acceptor",name="vert.x-acceptor-thread-0"} 0.0
+netty_eventexecutor_tasks_pending{executor="eventLoop",name="vert.x-eventloop-thread-0"} 0.0
+netty_eventexecutor_tasks_pending{executor="eventLoop",name="vert.x-eventloop-thread-2"} 0.0
+netty_eventexecutor_tasks_pending{executor="eventLoop",name="vert.x-eventloop-thread-1"} 0.0
+# TYPE jingembed_start_time_epoch_seconds gauge
+# HELP jingembed_start_time_epoch_seconds Process start time in Unix epoch seconds (uptime = now - this)
+jingembed_start_time_epoch_seconds{engine="onnx"} 1.797259979756E9
+# TYPE worker_pool_usage_seconds summary
+# HELP worker_pool_usage_seconds Time spent using resources from the pool
+worker_pool_usage_seconds_count{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_usage_seconds_sum{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_usage_seconds_count{pool_name="vert.x-worker-thread",pool_type="worker"} 0.0
+worker_pool_usage_seconds_sum{pool_name="vert.x-worker-thread",pool_type="worker"} 0.0
+# TYPE worker_pool_usage_seconds_max gauge
+# HELP worker_pool_usage_seconds_max Time spent using resources from the pool
+worker_pool_usage_seconds_max{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_usage_seconds_max{pool_name="vert.x-worker-thread",pool_type="worker"} 0.0
+# TYPE jingembed_queue_capacity gauge
+# HELP jingembed_queue_capacity Configured batching queue capacity (0 when batching is disabled)
+jingembed_queue_capacity{engine="onnx"} 256.0
+# TYPE jvm_classes_loaded_classes gauge
+# HELP jvm_classes_loaded_classes The number of classes that are currently loaded in the Java virtual machine
+jvm_classes_loaded_classes 8159.0
+# TYPE netty_allocator_pooled_cache_size gauge
+# HELP netty_allocator_pooled_cache_size  
+netty_allocator_pooled_cache_size{allocator_type="PooledByteBufAllocator",cache_type="small",name="pooled"} 256.0
+netty_allocator_pooled_cache_size{allocator_type="PooledByteBufAllocator",cache_type="normal",name="vertx-pooled"} 64.0
+netty_allocator_pooled_cache_size{allocator_type="PooledByteBufAllocator",cache_type="normal",name="pooled"} 64.0
+netty_allocator_pooled_cache_size{allocator_type="PooledByteBufAllocator",cache_type="small",name="vertx-pooled"} 256.0
+# TYPE jingembed_inference_duration_seconds summary
+# HELP jingembed_inference_duration_seconds ONNX inference duration per batch (pure model time)
+jingembed_inference_duration_seconds_count{engine="onnx"} 1.0
+jingembed_inference_duration_seconds_sum{engine="onnx"} 149.8708028
+# TYPE jingembed_inference_duration_seconds_max gauge
+# HELP jingembed_inference_duration_seconds_max ONNX inference duration per batch (pure model time)
+jingembed_inference_duration_seconds_max{engine="onnx"} 149.8708028
+# TYPE jvm_gc_memory_promoted_bytes counter
+# HELP jvm_gc_memory_promoted_bytes Count of positive increases in the size of the old generation memory pool before GC to after GC
+jvm_gc_memory_promoted_bytes_total 10152.0
+# TYPE process_cpu_time_ns counter
+# HELP process_cpu_time_ns The \"cpu time\" used by the Java Virtual Machine process
+process_cpu_time_ns_total 8.2759375E11
+# TYPE netty_eventexecutor_workers gauge
+# HELP netty_eventexecutor_workers Number of event executor workers
+netty_eventexecutor_workers{executor="acceptor"} 1.0
+netty_eventexecutor_workers{executor="eventLoop"} 8.0
+# TYPE jvm_threads_states_threads gauge
+# HELP jvm_threads_states_threads The current number of threads
+jvm_threads_states_threads{state="runnable"} 15.0
+jvm_threads_states_threads{state="blocked"} 0.0
+jvm_threads_states_threads{state="waiting"} 5.0
+jvm_threads_states_threads{state="timed-waiting"} 2.0
+jvm_threads_states_threads{state="new"} 0.0
+jvm_threads_states_threads{state="terminated"} 0.0
+# TYPE jvm_memory_usage_after_gc gauge
+# HELP jvm_memory_usage_after_gc The percentage of long-lived heap pool used after the last GC event, in the range [0..1]
+jvm_memory_usage_after_gc{area="heap",pool="long-lived"} 0.0018012747168540955
+# TYPE jingembed_queue_char_limit gauge
+# HELP jingembed_queue_char_limit Configured queue character budget (0 when batching is disabled)
+jingembed_queue_char_limit{engine="onnx"} 3.3554432E7
+# TYPE jingembed_request_wait_seconds summary
+# HELP jingembed_request_wait_seconds Full engine-side wait per request: queue + inference (HTTP layer excluded)
+jingembed_request_wait_seconds_count{engine="onnx"} 1.0
+jingembed_request_wait_seconds_sum{engine="onnx"} 60.0176866
+# TYPE jingembed_request_wait_seconds_max gauge
+# HELP jingembed_request_wait_seconds_max Full engine-side wait per request: queue + inference (HTTP layer excluded)
+jingembed_request_wait_seconds_max{engine="onnx"} 60.0176866
+# TYPE jingembed_texts counter
+# HELP jingembed_texts Texts successfully embedded by the worker (REST and MCP combined)
+jingembed_texts_total{engine="onnx"} 64.0
+# TYPE worker_pool_ratio gauge
+# HELP worker_pool_ratio Pool usage ratio
+worker_pool_ratio{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_ratio{pool_name="vert.x-worker-thread",pool_type="worker"} 0.005
+# TYPE jvm_gc_overhead gauge
+# HELP jvm_gc_overhead An approximation of the percent of CPU time used by GC activities over the last lookback period or since monitoring began, whichever is shorter, in the range [0..1]
+jvm_gc_overhead 1.1405994900219084E-4
+# TYPE jvm_memory_committed_bytes gauge
+# HELP jvm_memory_committed_bytes The amount of memory in bytes that is committed for the Java virtual machine to use
+jvm_memory_committed_bytes{area="nonheap",id="CodeHeap 'profiled nmethods'"} 6029312.0
+jvm_memory_committed_bytes{area="heap",id="G1 Survivor Space"} 1.048576E7
+jvm_memory_committed_bytes{area="heap",id="G1 Old Gen"} 1.08003328E8
+jvm_memory_committed_bytes{area="nonheap",id="Metaspace"} 3.9190528E7
+jvm_memory_committed_bytes{area="nonheap",id="CodeHeap 'non-nmethods'"} 2555904.0
+jvm_memory_committed_bytes{area="heap",id="G1 Eden Space"} 1.49946368E8
+jvm_memory_committed_bytes{area="nonheap",id="Compressed Class Space"} 5111808.0
+jvm_memory_committed_bytes{area="nonheap",id="CodeHeap 'non-profiled nmethods'"} 2555904.0
+# TYPE jvm_classes_unloaded_classes counter
+# HELP jvm_classes_unloaded_classes The number of classes unloaded in the Java virtual machine
+jvm_classes_unloaded_classes_total 0.0
+# TYPE process_start_time_seconds gauge
+# HELP process_start_time_seconds Start time of the process since unix epoch.
+process_start_time_seconds 1.797259972857E9
+# TYPE jvm_classes_loaded_count_classes counter
+# HELP jvm_classes_loaded_count_classes The number of classes loaded in the Java virtual machine
+jvm_classes_loaded_count_classes_total 8170.0
+# TYPE jvm_buffer_total_capacity_bytes gauge
+# HELP jvm_buffer_total_capacity_bytes An estimate of the total capacity of the buffers in this pool
+jvm_buffer_total_capacity_bytes{id="mapped - 'non-volatile memory'"} 0.0
+jvm_buffer_total_capacity_bytes{id="mapped"} 0.0
+jvm_buffer_total_capacity_bytes{id="direct"} 1245215.0
+# TYPE process_cpu_usage gauge
+# HELP process_cpu_usage The \"recent cpu usage\" for the Java Virtual Machine process
+process_cpu_usage 0.05619048304036365
+# TYPE jvm_gc_concurrent_phase_time_seconds summary
+# HELP jvm_gc_concurrent_phase_time_seconds Time spent in concurrent phase
+jvm_gc_concurrent_phase_time_seconds_count{action="end of concurrent GC pause",cause="No GC",engine="onnx",gc="G1 Concurrent GC"} 2.0
+jvm_gc_concurrent_phase_time_seconds_sum{action="end of concurrent GC pause",cause="No GC",engine="onnx",gc="G1 Concurrent GC"} 0.004
+# TYPE jvm_gc_concurrent_phase_time_seconds_max gauge
+# HELP jvm_gc_concurrent_phase_time_seconds_max Time spent in concurrent phase
+jvm_gc_concurrent_phase_time_seconds_max{action="end of concurrent GC pause",cause="No GC",engine="onnx",gc="G1 Concurrent GC"} 0.0
+# TYPE jvm_gc_live_data_size_bytes gauge
+# HELP jvm_gc_live_data_size_bytes Size of long-lived heap memory pool after reclamation
+jvm_gc_live_data_size_bytes 1923952.0
+# TYPE jvm_threads_started_threads counter
+# HELP jvm_threads_started_threads The total number of application threads started in the JVM
+jvm_threads_started_threads_total 27.0
+# TYPE worker_pool_active gauge
+# HELP worker_pool_active The number of resources from the pool currently used
+worker_pool_active{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_active{pool_name="vert.x-worker-thread",pool_type="worker"} 1.0
+# TYPE jingembed_batch_size_current gauge
+# HELP jingembed_batch_size_current Number of texts in the batch currently being inferred
+jingembed_batch_size_current{engine="onnx"} 0.0
+# TYPE jvm_threads_live_threads gauge
+# HELP jvm_threads_live_threads The current number of live threads including both daemon and non-daemon threads
+jvm_threads_live_threads 22.0
+# TYPE http_server_requests_seconds summary
+# HELP http_server_requests_seconds HTTP server request processing time
+http_server_requests_seconds_count{engine="onnx",method="POST",outcome="SERVER_ERROR",status="503",uri="/v1/embeddings"} 1.0
+http_server_requests_seconds_sum{engine="onnx",method="POST",outcome="SERVER_ERROR",status="503",uri="/v1/embeddings"} 60.3606633
+http_server_requests_seconds_count{engine="onnx",method="GET",outcome="SUCCESS",status="200",uri="/v1/health"} 1.0
+http_server_requests_seconds_sum{engine="onnx",method="GET",outcome="SUCCESS",status="200",uri="/v1/health"} 0.1546917
+http_server_requests_seconds_count{engine="onnx",method="GET",outcome="SUCCESS",status="200",uri="/v1/healthz"} 63.0
+http_server_requests_seconds_sum{engine="onnx",method="GET",outcome="SUCCESS",status="200",uri="/v1/healthz"} 0.4136531
+# TYPE http_server_requests_seconds_max gauge
+# HELP http_server_requests_seconds_max HTTP server request processing time
+http_server_requests_seconds_max{engine="onnx",method="POST",outcome="SERVER_ERROR",status="503",uri="/v1/embeddings"} 60.3606633
+http_server_requests_seconds_max{engine="onnx",method="GET",outcome="SUCCESS",status="200",uri="/v1/health"} 0.0
+http_server_requests_seconds_max{engine="onnx",method="GET",outcome="SUCCESS",status="200",uri="/v1/healthz"} 0.0405509
+# TYPE jingembed_worker_alive gauge
+# HELP jingembed_worker_alive Whether the batching worker thread is alive (1) or dead (0)
+jingembed_worker_alive{engine="onnx"} 1.0
+# TYPE jvm_gc_max_data_size_bytes gauge
+# HELP jvm_gc_max_data_size_bytes Max size of long-lived heap memory pool
+jvm_gc_max_data_size_bytes 1.073741824E9
+# TYPE netty_allocator_pooled_threadlocal_caches gauge
+# HELP netty_allocator_pooled_threadlocal_caches  
+netty_allocator_pooled_threadlocal_caches{allocator_type="PooledByteBufAllocator",name="vertx-pooled"} 0.0
+netty_allocator_pooled_threadlocal_caches{allocator_type="PooledByteBufAllocator",name="pooled"} 9.0
+# TYPE worker_pool_completed counter
+# HELP worker_pool_completed Number of times resources from the pool have been acquired
+worker_pool_completed_total{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_completed_total{pool_name="vert.x-worker-thread",pool_type="worker"} 0.0
+# TYPE http_server_bytes_written_max gauge
+# HELP http_server_bytes_written_max Number of bytes sent by the server
+http_server_bytes_written_max{engine="onnx",server_port="8858"} 155.0
+# TYPE http_server_bytes_written summary
+# HELP http_server_bytes_written Number of bytes sent by the server
+http_server_bytes_written_count{engine="onnx",server_port="8858"} 65.0
+http_server_bytes_written_sum{engine="onnx",server_port="8858"} 9955.0
+# TYPE worker_pool_queue_delay_seconds_max gauge
+# HELP worker_pool_queue_delay_seconds_max Time spent in the waiting queue before being processed
+worker_pool_queue_delay_seconds_max{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_queue_delay_seconds_max{pool_name="vert.x-worker-thread",pool_type="worker"} 3.762E-4
+# TYPE worker_pool_queue_delay_seconds summary
+# HELP worker_pool_queue_delay_seconds Time spent in the waiting queue before being processed
+worker_pool_queue_delay_seconds_count{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_queue_delay_seconds_sum{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_queue_delay_seconds_count{pool_name="vert.x-worker-thread",pool_type="worker"} 1.0
+worker_pool_queue_delay_seconds_sum{pool_name="vert.x-worker-thread",pool_type="worker"} 3.762E-4
+# TYPE worker_pool_queue_size gauge
+# HELP worker_pool_queue_size Number of pending elements in the waiting queue
+worker_pool_queue_size{pool_name="vert.x-internal-blocking",pool_type="worker"} 0.0
+worker_pool_queue_size{pool_name="vert.x-worker-thread",pool_type="worker"} 0.0
+# TYPE netty_allocator_memory_pinned gauge
+# HELP netty_allocator_memory_pinned  
+netty_allocator_memory_pinned{allocator_type="PooledByteBufAllocator",memory_type="heap",name="pooled"} 0.0
+netty_allocator_memory_pinned{allocator_type="PooledByteBufAllocator",memory_type="heap",name="vertx-pooled"} 0.0
+netty_allocator_memory_pinned{allocator_type="PooledByteBufAllocator",memory_type="direct",name="pooled"} 0.0
+netty_allocator_memory_pinned{allocator_type="PooledByteBufAllocator",memory_type="direct",name="vertx-pooled"} 0.0
+# TYPE jvm_gc_pause_seconds summary
+# HELP jvm_gc_pause_seconds Time spent in GC pause
+jvm_gc_pause_seconds_count{action="end of minor GC",cause="Metadata GC Threshold",engine="onnx",gc="G1 Young Generation"} 3.0
+jvm_gc_pause_seconds_sum{action="end of minor GC",cause="Metadata GC Threshold",engine="onnx",gc="G1 Young Generation"} 0.025
+# TYPE jvm_gc_pause_seconds_max gauge
+# HELP jvm_gc_pause_seconds_max Time spent in GC pause
+jvm_gc_pause_seconds_max{action="end of minor GC",cause="Metadata GC Threshold",engine="onnx",gc="G1 Young Generation"} 0.0
+# TYPE jvm_buffer_memory_used_bytes gauge
+# HELP jvm_buffer_memory_used_bytes An estimate of the memory that the Java virtual machine is using for this buffer pool
+jvm_buffer_memory_used_bytes{id="mapped - 'non-volatile memory'"} 0.0
+jvm_buffer_memory_used_bytes{id="mapped"} 0.0
+jvm_buffer_memory_used_bytes{id="direct"} 1245216.0
+# TYPE jvm_threads_daemon_threads gauge
+# HELP jvm_threads_daemon_threads The current number of live daemon threads
+jvm_threads_daemon_threads 12.0
+# TYPE jingembed_worker_heartbeat_age_seconds gauge
+# HELP jingembed_worker_heartbeat_age_seconds Seconds since the worker finished its last batch (stall detector)
+jingembed_worker_heartbeat_age_seconds{engine="onnx"} 32.4236481
+# TYPE jingembed_tokens counter
+# HELP jingembed_tokens Tokens actually consumed by the model (REST and MCP combined)
+jingembed_tokens_total{engine="onnx"} 32768.0
+# EOF

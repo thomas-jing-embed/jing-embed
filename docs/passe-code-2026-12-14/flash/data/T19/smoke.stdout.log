@@ -1,0 +1,45 @@
+PASS  [api] health 200 + status ok
+PASS  [api] ready 200 + status ok
+PASS  [api] dense court 200
+PASS  [api] dense court 1024 dims
+PASS  [api] dense court truncated=false
+PASS  [api] dense court usage.prompt_tokens > 0
+PASS  [api] dense long 200
+PASS  [api] dense long truncated=true
+PASS  [api] dense long 1024 dims
+PASS  [api] C-C3 dense 16384×"a" 200
+PASS  [api] C-C3 dense 16384×"a" usage.truncated=true
+PASS  [api] C-C3 dense 16384×"a" 1024 dims
+PASS  [api] sparse court 200
+PASS  [api] sparse entrees non vides
+PASS  [api] sparse valeurs > 0
+PASS  [api] sparse index strictement croissants
+PASS  [api] sparse long 200 + entries <= 512
+PASS  [api] colbert court 200
+PASS  [api] colbert rows == tokens
+PASS  [api] colbert vecteurs 1024 dims
+PASS  [api] colbert long 200
+PASS  [api] colbert long tronque a 511-512 tokens
+PASS  [api] colbert long rows == tokens
+PASS  [api] colbert long truncated=true
+PASS  [api] colbert lot 16 accepte (plafond calcule)
+PASS  [api] colbert lot 17 refuse 400
+PASS  [api] colbert 17 message nomme le plafond
+PASS  [api] dense lot 64 accepte
+PASS  [api] dense lot 65 refuse 400
+PASS  [api] encoding_format inconnu refuse 400
+PASS  [mcp] initialize: serverInfo présent
+PASS  [mcp] initialize: protocolVersion
+PASS  [mcp] tools/list: 5 outils
+PASS  [mcp] tools/list: noms attendus
+PASS  [mcp] embed: pas d’erreur
+PASS  [mcp] embed: 1024 dimensions
+PASS  [mcp] similarity: score dans [0,1]
+PASS  [mcp] embed_sparse: entrées non vides
+PASS  [mcp] embed_sparse: index croissants
+PASS  [mcp] embed_sparse: valeurs > 0
+PASS  [mcp] similarity_sparse: score numérique (non borné)
+PASS  [mcp] rerank: top_k=2 respecté
+PASS  [mcp] rerank: scores triés décroissants
+PASS  [mcp] rerank: index valides
+FAILURES=0 (api=30, mcp=14)

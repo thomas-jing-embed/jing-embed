@@ -1,0 +1,10 @@
+__  ____  __  _____   ___  __ ____  ______ 
+ --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+ -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+--\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+2026-12-14 15:27:24,721 WARN  [io.jingembed.embedding.DelegatingEmbeddingEngine] (main) Jing-Embed: hash engine active (512 dims) — placeholder with no semantic value
+2026-12-14 15:27:24,742 INFO  [io.jingembed.api.EmbeddingsResource] (main) Jing-Embed ready — engine: hash-512 (512 dims, batches ? 64, 16384 max characters/text)
+2026-12-14 15:27:24,960 INFO  [io.quarkus] (main) jing-embed 0.2.0-SNAPSHOT on JVM (powered by Quarkus 3.40.1.2) started in 2.599s. Listening on: http://127.0.0.1:8858
+2026-12-14 15:27:24,962 INFO  [io.quarkiverse.mcp.server] (executor-thread-1) MCP HTTP transport endpoints [streamable: http://127.0.0.1:8858/mcp, SSE: http://127.0.0.1:8858/mcp/sse]
+2026-12-14 15:27:24,963 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-14 15:27:24,964 INFO  [io.quarkus] (main) Installed features: [cdi, mcp-server-http, micrometer, reactive-routes, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]

@@ -1,0 +1,292 @@
+{
+  "generatedAt": "2026-12-14T15:20:31.133Z",
+  "baseUrl": "http://127.0.0.1:8858",
+  "config": {
+    "queryChars": 4000,
+    "documents": 20,
+    "docChars": 4011,
+    "witnessText": "Le modèle bge-m3 calcule des embeddings multilingues de haute qualité.",
+    "witnessTextChars": 70
+  },
+  "restWitness": {
+    "count": 20,
+    "errors": 0,
+    "latenciesMs": [
+      390.8,
+      223.3,
+      247.2,
+      235.6,
+      280.9,
+      182.4,
+      241.7,
+      305.3,
+      241.5,
+      159,
+      182.9,
+      207.3,
+      172.4,
+      148.4,
+      161,
+      154.8,
+      198.5,
+      151,
+      130.8,
+      124
+    ],
+    "p50": 182.9,
+    "p99": 390.8
+  },
+  "restMetrics": {
+    "inferenceSumSeconds": 3.7362761,
+    "inferenceCount": 20,
+    "batchSizeSum": 20,
+    "batchSizeCount": 20,
+    "queueDepth": 0,
+    "batchSizeCurrent": 0,
+    "tokensTotal": 460,
+    "overloadedTimeout": null,
+    "heapUsedBytes": 10320320
+  },
+  "worstCase": [
+    {
+      "rep": 1,
+      "callMs": 61883.6,
+      "result": "ok",
+      "error": null,
+      "scoresCount": 5,
+      "inferenceDeltaSeconds": 50.77,
+      "inferencesDeltaCount": 1,
+      "batchTextsDelta": 21,
+      "overloadedTimeoutDelta": null,
+      "idleWaitMs": 335,
+      "heapUsedBytesAfter": 20971520
+    },
+    {
+      "rep": 2,
+      "callMs": 58265.7,
+      "result": "ok",
+      "error": null,
+      "scoresCount": 5,
+      "inferenceDeltaSeconds": 49.31,
+      "inferencesDeltaCount": 1,
+      "batchTextsDelta": 21,
+      "overloadedTimeoutDelta": null,
+      "idleWaitMs": 333,
+      "heapUsedBytesAfter": 16777216
+    },
+    {
+      "rep": 3,
+      "callMs": 58122,
+      "result": "ok",
+      "error": null,
+      "scoresCount": 5,
+      "inferenceDeltaSeconds": 49.49,
+      "inferencesDeltaCount": 1,
+      "batchTextsDelta": 21,
+      "overloadedTimeoutDelta": null,
+      "idleWaitMs": 319,
+      "heapUsedBytesAfter": 14680064
+    }
+  ],
+  "concurrency": [
+    {
+      "concurrency": 1,
+      "startedAt": "2026-12-14T15:23:36.330Z",
+      "endedAt": "2026-12-14T15:24:43.856Z",
+      "rerank": {
+        "calls": 1,
+        "ok": 1,
+        "errors": [],
+        "latenciesMs": [
+          67198.3
+        ],
+        "p50": 67198.3,
+        "p99": 67198.3
+      },
+      "witness": {
+        "count": 10,
+        "errors": 0,
+        "latenciesMs": [
+          57608.8,
+          57619.5,
+          57603.3,
+          57618.4,
+          57609.9,
+          57610.4,
+          57611.1,
+          57615.7,
+          57598.6,
+          57613.6
+        ],
+        "p50": 57610.4,
+        "p99": 57619.5,
+        "errorCount": 0,
+        "degradationRatioP50": 314.98
+      },
+      "witnessUnavailable": false,
+      "inferenceDeltaSeconds": 58.59,
+      "inferencesDeltaCount": 2,
+      "overloadedTimeoutDelta": null,
+      "heapUsedBytesAfter": 15728640,
+      "idleWaitMs": 319
+    },
+    {
+      "concurrency": 5,
+      "startedAt": "2026-12-14T15:24:43.874Z",
+      "endedAt": "2026-12-14T15:26:27.451Z",
+      "rerank": {
+        "calls": 5,
+        "ok": 1,
+        "errors": [
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\""
+        ],
+        "latenciesMs": [
+          66809.7,
+          60041.7,
+          240.3,
+          237.6,
+          237.6
+        ],
+        "p50": 240.3,
+        "p99": 66809.7
+      },
+      "witness": {
+        "count": 0,
+        "errors": 10,
+        "latenciesMs": [],
+        "p50": null,
+        "p99": null,
+        "errorCount": 10,
+        "degradationRatioP50": null
+      },
+      "witnessUnavailable": true,
+      "inferenceDeltaSeconds": 103.21,
+      "inferencesDeltaCount": 2,
+      "overloadedTimeoutDelta": null,
+      "heapUsedBytesAfter": 12582912,
+      "idleWaitMs": 36747
+    },
+    {
+      "concurrency": 10,
+      "startedAt": "2026-12-14T15:26:27.471Z",
+      "endedAt": "2026-12-14T15:28:14.271Z",
+      "rerank": {
+        "calls": 10,
+        "ok": 1,
+        "errors": [
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\""
+        ],
+        "latenciesMs": [
+          68045,
+          60041.3,
+          238.5,
+          236.1,
+          237,
+          249.9,
+          264.8,
+          264.2,
+          255.9,
+          253.8
+        ],
+        "p50": 253.8,
+        "p99": 68045
+      },
+      "witness": {
+        "count": 0,
+        "errors": 10,
+        "latenciesMs": [],
+        "p50": null,
+        "p99": null,
+        "errorCount": 10,
+        "degradationRatioP50": null
+      },
+      "witnessUnavailable": true,
+      "inferenceDeltaSeconds": 106.07,
+      "inferencesDeltaCount": 2,
+      "overloadedTimeoutDelta": 11,
+      "heapUsedBytesAfter": 15728640,
+      "idleWaitMs": 38742
+    },
+    {
+      "concurrency": 20,
+      "startedAt": "2026-12-14T15:28:14.285Z",
+      "endedAt": "2026-12-14T15:29:56.949Z",
+      "rerank": {
+        "calls": 20,
+        "ok": 1,
+        "errors": [
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\"",
+          "\"overloaded\""
+        ],
+        "latenciesMs": [
+          66082.9,
+          251.2,
+          251.9,
+          60059.5,
+          269.5,
+          262.1,
+          261.9,
+          264.5,
+          257,
+          258.3,
+          274.4,
+          257.3,
+          270.5,
+          287.2,
+          288.4,
+          269.7,
+          267.6,
+          282.8,
+          281.3,
+          285.3
+        ],
+        "p50": 269.5,
+        "p99": 66082.9
+      },
+      "witness": {
+        "count": 0,
+        "errors": 10,
+        "latenciesMs": [],
+        "p50": null,
+        "p99": null,
+        "errorCount": 10,
+        "degradationRatioP50": null
+      },
+      "witnessUnavailable": true,
+      "inferenceDeltaSeconds": 102.44,
+      "inferencesDeltaCount": 2,
+      "overloadedTimeoutDelta": 11,
+      "heapUsedBytesAfter": 1579488,
+      "idleWaitMs": 36568
+    }
+  ],
+  "generatedAtEnd": "2026-12-14T15:29:56.954Z"
+}

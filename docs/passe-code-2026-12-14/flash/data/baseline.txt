@@ -1,0 +1,20 @@
+﻿# Baseline T0.1 — 2026-12-14
+date: 2026-12-14T12:29:45.2082753+01:00
+machine: THOMAS
+git HEAD: 29d8079 (branche main, tag v0.2.2 = 2febb54)
+commande: MAVEN_OPTS='-Duser.home=<repo>\.mvn-home' mvn -B -ntp "-Dmaven.repo.local=<repo>\.m2repo" package
+exit: 0 (BUILD SUCCESS)
+logsources: docs/passe-code-2026-12-14/baseline-mvn.log
+
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 98, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ jing-embed ---
+[INFO] Building jar: C:\Users\thoma\Projets\DeepSeekHarness\AppliDeFolie\target\jing-embed-0.2.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- quarkus:3.40.1.2:build (default) @ jing-embed ---
+[WARNING] [io.quarkus.config] Unrecognized configuration key "quarkus.micrometer.binder.jvm.enabled" was provided; it will be ignored; verify that the dependency extension for this configuration is set or that you did not make a typo
+[INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 7653ms
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,100 @@
+﻿{
+    "generatedAt":  "2026-12-14T15:56:34.4528434+01:00",
+    "variant":  "reduced",
+    "run":  2,
+    "hostname":  "THOMAS",
+    "port":  8858,
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "82e251a76464cd0ebb6c0d5048908bb6c744164eaa8e48a8b3ef6c3fe6ebc4d6",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "6aa5b56a15166c8d8bba3d8a7a1d7eb86b32fd17",
+    "gitStatusShort":  "M README_ZH.md\r\n M docs/LANCEMENT-CHINE.md\r\n M docs/STRATEGIE.md\r\n M src/main/java/io/jingembed/embedding/OnnxEmbeddingEngine.java\r\n?? docs/L-ASCENSION-JING-EMBED.docx\r\n?? docs/build_ascension_docx.py\r\n?? docs/cursus/\r\n?? docs/deploy/nginx-expose.conf\r\n?? docs/formation-maths/\r\n?? docs/passe-code-2026-12-14/\r\n?? docs/passe-jour-excellence-2026-12-13/fix-workspace-default.ps1\r\n?? docs/passe-lancement/",
+    "milestones":  {
+                       "startedAt":  "2026-12-14T15:52:52.5022710+01:00",
+                       "warmupDoneAt":  "2026-12-14T15:53:00.7329015+01:00",
+                       "readyAt":  "2026-12-14T15:53:01.2103447+01:00",
+                       "requestStartedAt":  "2026-12-14T15:53:31.3871850+01:00",
+                       "requestClientEndedAt":  "2026-12-14T15:54:32.4224032+01:00",
+                       "workerIdleAt":  "2026-12-14T15:56:03.0005054+01:00",
+                       "finishedAt":  "2026-12-14T15:56:34.3902061+01:00"
+                   },
+    "request":  {
+                    "generatedAt":  "2026-12-14T14:54:32.148Z",
+                    "baseUrl":  "http://127.0.0.1:8858",
+                    "status":  503,
+                    "ms":  60457.6,
+                    "bytes":  115,
+                    "texts":  64,
+                    "charsPerText":  4000,
+                    "dims":  null,
+                    "usage":  null,
+                    "error":  {
+                                  "message":  "server busy, retry shortly",
+                                  "code":  "overloaded",
+                                  "type":  "server_error",
+                                  "cause":  "wait_timeout"
+                              }
+                },
+    "metrics":  {
+                    "inferenceSumSeconds":  "149.8708028",
+                    "inferenceCount":  "1.0",
+                    "inferenceMaxSeconds":  "149.8708028",
+                    "batchSizeSum":  "64.0",
+                    "batchSizeCount":  "1.0",
+                    "timeoutOverloaded":  "1.0",
+                    "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T18-reduced\\run2\\metrics.txt"
+                },
+    "peaks":  {
+                  "maxWorkingSetBytes":  4569026560,
+                  "maxPrivateBytes":  4663459840,
+                  "maxVirtualBytes":  10678894592,
+                  "samples":  159
+              },
+    "phaseStats":  [
+                       {
+                           "phase":  "start",
+                           "samples":  5,
+                           "maxWorkingSetBytes":  1184690176,
+                           "maxPrivateBytes":  1293561856,
+                           "maxVirtualBytes":  7316496384
+                       },
+                       {
+                           "phase":  "ready",
+                           "samples":  1,
+                           "maxWorkingSetBytes":  1207148544,
+                           "maxPrivateBytes":  1297420288,
+                           "maxVirtualBytes":  7315447808
+                       },
+                       {
+                           "phase":  "idle",
+                           "samples":  15,
+                           "maxWorkingSetBytes":  1207185408,
+                           "maxPrivateBytes":  1297534976,
+                           "maxVirtualBytes":  7317544960
+                       },
+                       {
+                           "phase":  "request",
+                           "samples":  60,
+                           "maxWorkingSetBytes":  4566945792,
+                           "maxPrivateBytes":  4662194176,
+                           "maxVirtualBytes":  10678894592
+                       },
+                       {
+                           "phase":  "drain",
+                           "samples":  63,
+                           "maxWorkingSetBytes":  4569010176,
+                           "maxPrivateBytes":  4663459840,
+                           "maxVirtualBytes":  10675748864
+                       },
+                       {
+                           "phase":  "after",
+                           "samples":  15,
+                           "maxWorkingSetBytes":  4569026560,
+                           "maxPrivateBytes":  4663459840,
+                           "maxVirtualBytes":  10671554560
+                       }
+                   ],
+    "csv":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T18-reduced\\run2\\run-rss.csv",
+    "command":  "java \u003cflags production\u003e -Djingembed.model.dir=\u003crepo\u003e\\.models -Dquarkus.http.port=8858 -jar target/quarkus-app/quarkus-run.jar; echantillons Get-Process toutes les 2 s (1 s pendant la requete)"
+}

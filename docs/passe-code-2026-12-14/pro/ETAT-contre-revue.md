@@ -57,6 +57,10 @@ Lire `06-contre-revue-finale.md`, trancher v0.2.2/v0.2.3, lancer les actions pr�
 - Reste (2 actions UI de Thomas, mon jeton gh = thomaslabege sans droits d'écriture) :
   1. Actions → run 49603570064 → « Re-run failed jobs » (jambe macOS seule ; au creux ~04h UTC si re-annulation).
   2. Éditer la release v0.2.3 : coller `docs/passe-code-2026-12-14/release-notes-v023.md` comme corps (EN/ZH).
+- État au 2026-12-16 10h15 : **corps v0.2.3 posé ✅ (10 329 car., EN/ZH)** ; Latest = v0.2.3 ✅ ;
+  jambe macOS ANNULÉE 2× (15/12 soir + 16/12 matin, saturation runners macos-15) → 8/12 assets ;
+  stratégie = relances patientes de Thomas aux créneaux calmes (12/12 exigé avant le gel 21/12, critère C2).
 - Ensuite (moi) : vérifier 12/12 assets + badge Latest + corps posé ; E6 reporté (impossible en
   SIGTERM réel sur Windows — réserve honnête déjà écrite dans les notes) ; README_ZH : la
   session ZH l'a déjà modifié (94 lignes dans le working tree, non committé par moi).
+- Commits main complémentaires : `16d2e91` (état d'exécution).

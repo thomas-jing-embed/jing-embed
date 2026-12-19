@@ -60,6 +60,13 @@ Lire `06-contre-revue-finale.md`, trancher v0.2.2/v0.2.3, lancer les actions pr�
 - État au 2026-12-16 10h15 : **corps v0.2.3 posé ✅ (10 329 car., EN/ZH)** ; Latest = v0.2.3 ✅ ;
   jambe macOS ANNULÉE 2× (15/12 soir + 16/12 matin, saturation runners macos-15) → 8/12 assets ;
   stratégie = relances patientes de Thomas aux créneaux calmes (12/12 exigé avant le gel 21/12, critère C2).
+- **CLÔTURE ✅ (2026-12-19 12h10 Paris)** : après 21 annulations par pénurie de runners macos-15
+  (15/12 soir → 19/12 midi, GitHub « not acquired by Runner of type hosted », aucune panne
+  déclarée), la jambe macOS a finalement réussi (job 155759668912) : **release v0.2.3 complète
+  12/12 assets** (3 app-images + 3 fat-jars + 6 .sha256), Latest = v0.2.3, corps EN/ZH posé,
+  tag `53b3d9c` = code `a5f324a` + preuves + notes, CI verte. Rappel programmé supprimé.
+  Reste avant le gel 21/12 : mise à jour README_ZH par sa session (hf-mirror refusé, mémoire
+  1,24 Go/4,45 Go, cold start) — lignes 42-46 et 250-251 toujours périmées au 19/12.
 - Ensuite (moi) : vérifier 12/12 assets + badge Latest + corps posé ; E6 reporté (impossible en
   SIGTERM réel sur Windows — réserve honnête déjà écrite dans les notes) ; README_ZH : la
   session ZH l'a déjà modifié (94 lignes dans le working tree, non committé par moi).

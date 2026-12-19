@@ -12,6 +12,15 @@ public interface MultiHeadEmbeddingEngine extends EmbeddingEngine {
     /** Têtes réellement présentes dans le modèle chargé — jamais d'union présumée. */
     Set<OutputHeads> availableHeads();
 
+    /**
+     * Noms de sorties RÉELS du graphe (diagnostic du 400 « tête absente », C3 2026-12-19) :
+     * des exports tiers exposent dense/sparse/colbert sous d'autres noms que
+     * dense_vecs/sparse_vecs/colbert_vecs — le message d'erreur doit lister la vérité du graphe.
+     */
+    default Set<String> modelOutputNames() {
+        return Set.of();
+    }
+
     /** Calcule la tête demandée pour un lot ; erreur explicite si la tête est absente du modèle. */
     HeadBatch embedHeads(List<String> texts, OutputHeads head);
 }

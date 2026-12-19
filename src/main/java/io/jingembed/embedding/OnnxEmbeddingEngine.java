@@ -390,6 +390,11 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
     }
 
     @Override
+    public Set<String> modelOutputNames() {
+        return new LinkedHashSet<>(session.getOutputNames());
+    }
+
+    @Override
     public HeadBatch embedHeads(List<String> texts, OutputHeads head) {
         if (texts.isEmpty()) {
             return switch (head) {
@@ -399,9 +404,10 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
             };
         }
         if (!headOutputs.containsKey(head)) {
-            throw new IllegalArgumentException("Head " + head + " is not available in this model — available: "
-                    + headOutputs.keySet() + ". (The official fp32 BAAI/bge-m3 export serves dense only; "
-                    + "sparse/colbert require the 3-head FlagEmbedding export.)");
+            throw new IllegalArgumentException("Head " + head + " is not available in this model — available heads: "
+                    + headOutputs.keySet() + " — model outputs: " + session.getOutputNames()
+                    + " (a head is served only when the graph exposes dense_vecs / sparse_vecs / colbert_vecs, "
+                    + "e.g. the 3-head FlagEmbedding export)");
         }
         boolean acquired = false;
         try {
@@ -608,6 +614,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
             System.arraycopy(tok.counts(), 0, counts, from, tok.counts().length);
             System.arraycopy(tok.truncated(), 0, truncatedAll, from, tok.truncated().length);
             int maxLen = maxLen(tok);
+            LOG.debugf("colbert chunk: counts=%s maxLen=%d (C1 2026-12-19)", Arrays.toString(tok.counts()), maxLen);
 
             long[][] idsMatrix = BatchMath.pad(tok.ids(), maxLen, 1L);
             long[][] maskMatrix = BatchMath.pad(tok.masks(), maxLen, 0L);
@@ -631,6 +638,8 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
                             + " pour '" + out + "' — attendu [" + chunk.size() + ", seq, " + dim + "]");
                 }
                 int seq = (int) shape[1];
+                LOG.debugf("colbert output: seq=%d inputMaxLen=%d (C1 2026-12-19 : 511 vs 512 selon l'export)",
+                        seq, maxLen);
                 for (int i = 0; i < chunk.size(); i++) {
                     colbert.add(readColbertRow(buf, i, seq, tok.masks().get(i)));
                 }
@@ -657,8 +666,17 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
             if (t < mask.length && mask[t] == 1) {
                 int base = (row * seq + t) * dim;
                 float[] v = new float[dim];
+                double nrm = 0;
                 for (int k = 0; k < dim; k++) {
-                    v[k] = buf.get(base + k);
+                    float x = buf.get(base + k);
+                    v[k] = x;
+                    nrm += (double) x * x;
+                }
+                if (nrm == 0) {
+                    // C2 (2026-12-19) : artefact mesuré de l'export int8 (vecteur nul en dernière
+                    // position sur les textes courts) — servi tel quel aujourd'hui, loggué en DEBUG
+                    // pour le localiser (position réelle = t, longueur du masque = mask.length).
+                    LOG.debugf("colbert zero vector served: row=%d t=%d maskLen=%d", row, t, mask.length);
                 }
                 vectors[w++] = Vectors.l2Normalize(v);
             }

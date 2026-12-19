@@ -121,7 +121,8 @@ public class EmbeddingsResource {
             throw new BadRequestException("encoding_format " + request.encodingFormat()
                     + " is not available in this model — available heads: "
                     + multi.availableHeads()
-                    + " (the official fp32 BAAI/bge-m3 serves dense only)");
+                    + " — model outputs: " + multi.modelOutputNames()
+                    + " (a head is served only when the graph exposes dense_vecs / sparse_vecs / colbert_vecs)");
         }
         HeadBatch batch = multi.embedHeads(texts, head);
         List<EmbeddingsResponse.Data> data = new ArrayList<>(texts.size());

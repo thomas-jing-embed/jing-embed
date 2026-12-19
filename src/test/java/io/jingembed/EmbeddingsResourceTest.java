@@ -244,7 +244,8 @@ public class EmbeddingsResourceTest {
                 .statusCode(400)
                 .body("error.message", equalTo(
                         "encoding_format sparse is not available in this model — available heads: [] "
-                                + "(the official fp32 BAAI/bge-m3 serves dense only)"));
+                                + "— model outputs: [] "
+                                + "(a head is served only when the graph exposes dense_vecs / sparse_vecs / colbert_vecs)"));
     }
 
     @Test
@@ -257,7 +258,8 @@ public class EmbeddingsResourceTest {
                 .statusCode(400)
                 .body("error.message", equalTo(
                         "encoding_format multivector is not available in this model — available heads: [] "
-                                + "(the official fp32 BAAI/bge-m3 serves dense only)"));
+                                + "— model outputs: [] "
+                                + "(a head is served only when the graph exposes dense_vecs / sparse_vecs / colbert_vecs)"));
     }
 
     @Test

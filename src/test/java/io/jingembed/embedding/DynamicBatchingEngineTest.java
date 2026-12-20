@@ -239,6 +239,11 @@ class DynamicBatchingEngineTest {
         }
 
         @Override
+        public java.util.Set<String> modelOutputNames() {
+            return java.util.Set.of("dense_vecs", "sparse_vecs", "colbert_vecs");
+        }
+
+        @Override
         public String name() {
             return "slow-mh";
         }
@@ -521,6 +526,11 @@ class DynamicBatchingEngineTest {
         }
 
         @Override
+        public java.util.Set<String> modelOutputNames() {
+            return java.util.Set.of("dense_vecs", "sparse_vecs", "colbert_vecs");
+        }
+
+        @Override
         public String name() {
             return "mh-rec";
         }
@@ -649,6 +659,11 @@ class DynamicBatchingEngineTest {
         @Override
         public java.util.Set<OutputHeads> availableHeads() {
             return java.util.Set.of(OutputHeads.DENSE, OutputHeads.SPARSE, OutputHeads.COLBERT);
+        }
+
+        @Override
+        public java.util.Set<String> modelOutputNames() {
+            return java.util.Set.of("dense_vecs", "sparse_vecs", "colbert_vecs");
         }
 
         @Override

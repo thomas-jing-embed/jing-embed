@@ -287,6 +287,14 @@ public class DelegatingEmbeddingEngine implements MultiHeadEmbeddingEngine {
     }
 
     @Override
+    public Set<String> modelOutputNames() {
+        if (delegate instanceof MultiHeadEmbeddingEngine multi) {
+            return multi.modelOutputNames();
+        }
+        return Set.of();
+    }
+
+    @Override
     public HeadBatch embedHeads(List<String> texts, OutputHeads head) {
         if (delegate instanceof MultiHeadEmbeddingEngine multi) {
             return multi.embedHeads(texts, head);

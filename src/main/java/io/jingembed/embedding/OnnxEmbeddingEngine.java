@@ -652,36 +652,50 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
         return new ColbertRun(colbert, counts, truncatedAll);
     }
 
-    /** Lit les vecteurs des tokens RÉELS seulement (masque == 1), normalisés L2 par token. */
+    /**
+     * Lit les vecteurs des tokens RÉELS seulement (masque == 1), normalisés L2 par token.
+     * C2 (2026-12-19) : un vecteur TOUT-ZÉRO est un artefact d'export (EOS nul dans l'export
+     * int8, mesuré par sonde + logs DEBUG 2026-12-20) — il n'est PAS servi : zéro information,
+     * plancher parasite dans MaxSim, et il viole le contrat « L2-normalisé » (norme 1).
+     */
     private ColbertVector readColbertRow(FloatBuffer buf, int row, int seq, long[] mask) {
-        int real = 0;
-        for (int t = 0; t < seq; t++) {
-            if (t < mask.length && mask[t] == 1) {
-                real++;
-            }
-        }
-        float[][] vectors = new float[real][dim];
-        int w = 0;
+        List<float[]> rows = new ArrayList<>();
         for (int t = 0; t < seq; t++) {
             if (t < mask.length && mask[t] == 1) {
                 int base = (row * seq + t) * dim;
                 float[] v = new float[dim];
-                double nrm = 0;
                 for (int k = 0; k < dim; k++) {
-                    float x = buf.get(base + k);
-                    v[k] = x;
-                    nrm += (double) x * x;
+                    v[k] = buf.get(base + k);
                 }
-                if (nrm == 0) {
-                    // C2 (2026-12-19) : artefact mesuré de l'export int8 (vecteur nul en dernière
-                    // position sur les textes courts) — servi tel quel aujourd'hui, loggué en DEBUG
-                    // pour le localiser (position réelle = t, longueur du masque = mask.length).
-                    LOG.debugf("colbert zero vector served: row=%d t=%d maskLen=%d", row, t, mask.length);
-                }
-                vectors[w++] = Vectors.l2Normalize(v);
+                rows.add(v);
             }
         }
-        return new ColbertVector(vectors);
+        rows = dropZeroVectors(rows);
+        for (int i = 0; i < rows.size(); i++) {
+            rows.set(i, Vectors.l2Normalize(rows.get(i)));
+        }
+        return new ColbertVector(rows.toArray(new float[0][]));
+    }
+
+    /**
+     * Filtre les vecteurs tout-zéro (artefact d'export int8 : EOS nul — C2, 2026-12-19).
+     * Exposé package-private pour le test unitaire.
+     */
+    static List<float[]> dropZeroVectors(List<float[]> rows) {
+        List<float[]> kept = new ArrayList<>(rows.size());
+        for (float[] v : rows) {
+            boolean zero = true;
+            for (float x : v) {
+                if (x != 0f) {
+                    zero = false;
+                    break;
+                }
+            }
+            if (!zero) {
+                kept.add(v);
+            }
+        }
+        return kept;
     }
 
     private static int maxLen(Tokenized tok) {

@@ -86,10 +86,18 @@ stocké : tout est recalculé à chaque appel (stateless de bout en bout).
 
 ## 7. Limites honnêtes
 
-- La qualité de l'hybride sur les paires jugées est un SIGNAL (26 paires ZH + 5 FR),
-  pas une preuve — protocole dans `scripts/eval/`.
+- La qualité de l'hybride est mesurée (2026-12-19, banc-zh 26 groupes ZH + 5 FR, binaire
+  v0.2.3 gelé — `docs/passe-qualite-hybride-2026-12/01-resultats.md`) : dense 23/26, RRF k=60
+  26/26, RRF+rerank 22/26. C'est un SIGNAL (31 groupes), pas une preuve.
+- Le rerank ColBERT MaxSim est **expérimental** : mesuré 22/26 (export int8) et 23/26
+  (export fp32 3-têtes tiers), contre 26/26 pour le RRF seul — le rerank DÉGRADE le classement
+  sur ce banc dans les deux précisions ; ne l'activer (`--rerank`) qu'en connaissance de cause,
+  jamais le présenter comme un gain de qualité garanti.
 - L'export fp32 officiel (BAAI/bge-m3, celui de ModelScope) ne sert QUE le dense :
   sparse/ColBERT exigent l'export 3 têtes (int8 gpahal, HF-only pour l'instant).
+- Export int8 (mesuré 2026-12-20) : le graphe colbert sort 511 vecteurs pour 512 tokens (le
+  512e n'existe pas dans le tenseur) et le vecteur du token EOS est nul — les vecteurs
+  tout-zéro sont filtrés à la lecture (correctif post-v0.2.3).
 - Vespa sert l'hybride M3 en plateforme lourde depuis 2024 (Python/Docker) — notre
   delta est la FORME : un seul binaire, zéro Python, MCP natif.
 

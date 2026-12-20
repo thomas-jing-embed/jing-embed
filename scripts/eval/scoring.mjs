@@ -5,10 +5,11 @@
  * dense, classement par score décroissant (égalités départagées par index croissant —
  * convention reproductible de scripts/hybrid.mjs et des outils de campagne).
  *
- * Ces fonctions sont des COPIES STRICTES de celles qui vivaient en double dans
+ * Ces fonctions sont ÉQUIVALENTES ligne à ligne aux copies qui vivaient en double dans
  * scripts/hybrid.mjs, docs/passe-qualite-hybride-2026-12/campagne/eval-zh.mjs et
- * eval-zh-variants.mjs — l'équivalence est prouvée par campagne/analysis/scoring-diff.mjs
- * (comparaison différentielle sur entrées aléatoires, 0 écart).
+ * eval-zh-variants.mjs — seul rankBy explicite le départage par index croissant (comportement
+ * identique au sort stable de V8) ; l'équivalence est prouvée par
+ * campagne/analysis/scoring-diff.mjs (comparaison différentielle sur entrées aléatoires, 0 écart).
  *
  * scripts/hybrid.mjs sera branché sur ce module APRÈS le gel du 22/12 (C5/C7) — pas avant,
  * pour ne rien changer au dépôt pendant la fenêtre de gel.

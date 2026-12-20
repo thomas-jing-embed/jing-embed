@@ -2,6 +2,8 @@ package io.jingembed.embedding;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
@@ -29,5 +31,15 @@ class OnnxEmbeddingEngineDropZeroTest {
         assertEquals(2, out.size());
         assertSame(a, out.get(0));
         assertSame(b, out.get(1));
+    }
+
+    @Test
+    void allZeroProducesEmptyListGuardedDownstream() {
+        // Cas limite (réserve n°3 du vérificateur adverse) : un texte intégralement nul donnerait
+        // une liste vide — la garde du constructeur ColbertVector (« must not be empty ») interdit
+        // alors de servir un payload tokens=0 : erreur explicite, jamais un payload dégénéré.
+        List<float[]> out = OnnxEmbeddingEngine.dropZeroVectors(List.of(new float[1024], new float[1024]));
+        assertTrue(out.isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> new ColbertVector(new float[0][]));
     }
 }

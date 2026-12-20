@@ -614,7 +614,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
             System.arraycopy(tok.counts(), 0, counts, from, tok.counts().length);
             System.arraycopy(tok.truncated(), 0, truncatedAll, from, tok.truncated().length);
             int maxLen = maxLen(tok);
-            LOG.debugf("colbert chunk: counts=%s maxLen=%d (C1 2026-12-19)", Arrays.toString(tok.counts()), maxLen);
+            LOG.debugf("colbert chunk: counts=%s maxLen=%d (diagnostic 2026-12-19)", Arrays.toString(tok.counts()), maxLen);
 
             long[][] idsMatrix = BatchMath.pad(tok.ids(), maxLen, 1L);
             long[][] maskMatrix = BatchMath.pad(tok.masks(), maxLen, 0L);
@@ -638,7 +638,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
                             + " pour '" + out + "' — attendu [" + chunk.size() + ", seq, " + dim + "]");
                 }
                 int seq = (int) shape[1];
-                LOG.debugf("colbert output: seq=%d inputMaxLen=%d (C1 2026-12-19 : 511 vs 512 selon l'export)",
+                LOG.debugf("colbert output: seq=%d inputMaxLen=%d (diagnostic 2026-12-19 : 511 vs 512 selon l'export)",
                         seq, maxLen);
                 for (int i = 0; i < chunk.size(); i++) {
                     colbert.add(readColbertRow(buf, i, seq, tok.masks().get(i)));
@@ -646,7 +646,7 @@ public final class OnnxEmbeddingEngine implements MultiHeadEmbeddingEngine, Auto
             } catch (IllegalStateException e) {
                 throw e;
             } catch (Exception e) {
-                throw new IllegalStateException("ONNX colbert inference failed: " + e.getMessage(), e);
+                throw new IllegalStateException("ONNX colbert batch failed: " + e.getMessage(), e);
             }
         }
         return new ColbertRun(colbert, counts, truncatedAll);

@@ -5,7 +5,8 @@ import java.util.Objects;
 /**
  * Vecteurs ColBERT d'un texte : un vecteur par token RÉEL (jamais de padding),
  * dans l'ordre des tokens. Chaque vecteur est normalisé L2 (idempotent si le graphe
- * le fait déjà — l'export FlagEmbedding normalise par token).
+ * le fait déjà — l'export FlagEmbedding normalise par token). C2 (2026-12-19) : les
+ * vecteurs tout-zéro (artefact d'export, ex. EOS nul de l'int8) sont retirés en amont.
  */
 public record ColbertVector(float[][] tokenVectors) {
 

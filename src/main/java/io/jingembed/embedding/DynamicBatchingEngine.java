@@ -125,6 +125,14 @@ public final class DynamicBatchingEngine implements MultiHeadEmbeddingEngine, En
         return Set.of();
     }
 
+    @Override
+    public Set<String> modelOutputNames() {
+        if (delegate instanceof MultiHeadEmbeddingEngine multi) {
+            return multi.modelOutputNames();
+        }
+        return Set.of();
+    }
+
     /** Soumet la requête et attend son tour dans un lot — appelable depuis des threads virtuels. */
     @Override
     public EmbeddingBatch embedBatch(List<String> texts) {

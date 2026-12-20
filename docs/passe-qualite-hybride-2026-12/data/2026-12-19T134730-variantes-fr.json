@@ -1,0 +1,776 @@
+{
+  "generatedAt": "2026-12-19T12:49:25.137Z",
+  "script": "eval-zh-variants.mjs (docs/passe-qualite-hybride-2026-12/campagne/)",
+  "source": "v9-rag",
+  "sourcePath": "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\scripts\\eval\\benchmark-v9.json",
+  "url": "http://127.0.0.1:8858",
+  "k": 60,
+  "variants": [
+    "raw",
+    "meanq",
+    "sqrtd",
+    "divd",
+    "rrf3",
+    "guard-0.1",
+    "guard-0.2",
+    "guard-0.5"
+  ],
+  "integrity": {
+    "lignes": 10,
+    "groupes": 5,
+    "positifs": 5,
+    "negatifs": 5
+  },
+  "groups": [
+    {
+      "groupe": "FR-1",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Combien la boîte rembourse-t-elle par nuit d'hôtel ?",
+      "candidates": [
+        {
+          "id": 19,
+          "label": 1,
+          "text": "Le plafond de remboursement des frais d'hébergement est de 160 euros par nuit, petit-déjeuner inclus."
+        },
+        {
+          "id": 20,
+          "label": 0,
+          "text": "Le plafond de remboursement des frais de repas est de 25 euros par repas."
+        }
+      ],
+      "variants": {
+        "raw": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.598023,
+          "marginNorm": 1
+        },
+        "meanq": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.136738,
+          "marginNorm": 1
+        },
+        "sqrtd": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.294351,
+          "marginNorm": 1
+        },
+        "divd": {
+          "order": [
+            20,
+            19
+          ],
+          "top1": 20,
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.000194,
+          "marginNorm": -1
+        },
+        "rrf3": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000793,
+          "marginNorm": 1
+        },
+        "guard-0.1": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.598023,
+          "marginNorm": 1
+        },
+        "guard-0.2": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.598023,
+          "marginNorm": 1
+        },
+        "guard-0.5": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.598023,
+          "marginNorm": 1
+        }
+      },
+      "qLen": 19,
+      "dLens": [
+        22,
+        17
+      ],
+      "rrfTop1": 19,
+      "colbertMarginNorm": 1,
+      "baseScores": [
+        {
+          "id": 19,
+          "label": 1,
+          "dense": 0.600842,
+          "sparse": 0.051378,
+          "rrf": 0.032787,
+          "colbert": 11.44583
+        },
+        {
+          "id": 20,
+          "label": 0,
+          "dense": 0.51773,
+          "sparse": 0.007083,
+          "rrf": 0.032258,
+          "colbert": 8.847807
+        }
+      ]
+    },
+    {
+      "groupe": "FR-2",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Jusqu'à quand ai-je le droit de poser mes congés ?",
+      "candidates": [
+        {
+          "id": 21,
+          "label": 1,
+          "text": "Les congés payés doivent être posés avant le 31 décembre, sinon ils sont perdus."
+        },
+        {
+          "id": 22,
+          "label": 0,
+          "text": "Les RTT doivent être posés avant le 31 mars, sinon ils sont perdus."
+        }
+      ],
+      "variants": {
+        "raw": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.970993,
+          "marginNorm": 1
+        },
+        "meanq": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.174764,
+          "marginNorm": 1
+        },
+        "sqrtd": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.593666,
+          "marginNorm": 1
+        },
+        "divd": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.117896,
+          "marginNorm": 1
+        },
+        "rrf3": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000793,
+          "marginNorm": 1
+        },
+        "guard-0.1": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.970993,
+          "marginNorm": 1
+        },
+        "guard-0.2": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.970993,
+          "marginNorm": 1
+        },
+        "guard-0.5": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.970993,
+          "marginNorm": 1
+        }
+      },
+      "qLen": 17,
+      "dLens": [
+        22,
+        21
+      ],
+      "rrfTop1": 21,
+      "colbertMarginNorm": 1,
+      "baseScores": [
+        {
+          "id": 21,
+          "label": 1,
+          "dense": 0.692559,
+          "sparse": 0.113294,
+          "rrf": 0.032787,
+          "colbert": 10.894043
+        },
+        {
+          "id": 22,
+          "label": 0,
+          "dense": 0.518131,
+          "sparse": 0,
+          "rrf": 0.032258,
+          "colbert": 7.923051
+        }
+      ]
+    },
+    {
+      "groupe": "FR-3",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Quelle est la longueur minimale du mot de passe ?",
+      "candidates": [
+        {
+          "id": 23,
+          "label": 1,
+          "text": "Le mot de passe doit contenir au moins 12 caractères, dont un chiffre et un symbole."
+        },
+        {
+          "id": 24,
+          "label": 0,
+          "text": "Le code PIN de la carte d'accès doit contenir exactement 4 chiffres."
+        }
+      ],
+      "variants": {
+        "raw": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.560497,
+          "marginNorm": 1
+        },
+        "meanq": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.120038,
+          "marginNorm": 1
+        },
+        "sqrtd": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.230851,
+          "marginNorm": 1
+        },
+        "divd": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.025852,
+          "marginNorm": 1
+        },
+        "rrf3": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000793,
+          "marginNorm": 1
+        },
+        "guard-0.1": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.560497,
+          "marginNorm": 1
+        },
+        "guard-0.2": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.560497,
+          "marginNorm": 1
+        },
+        "guard-0.5": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.560497,
+          "marginNorm": 1
+        }
+      },
+      "qLen": 13,
+      "dLens": [
+        22,
+        19
+      ],
+      "rrfTop1": 23,
+      "colbertMarginNorm": 1,
+      "baseScores": [
+        {
+          "id": 23,
+          "label": 1,
+          "dense": 0.656867,
+          "sparse": 0.16609,
+          "rrf": 0.032787,
+          "colbert": 7.841604
+        },
+        {
+          "id": 24,
+          "label": 0,
+          "dense": 0.563604,
+          "sparse": 0.009804,
+          "rrf": 0.032258,
+          "colbert": 6.281107
+        }
+      ]
+    },
+    {
+      "groupe": "FR-4",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Quand a lieu la sauvegarde complète ?",
+      "candidates": [
+        {
+          "id": 25,
+          "label": 1,
+          "text": "La sauvegarde complète des bases de données a lieu chaque dimanche à 2 heures du matin."
+        },
+        {
+          "id": 26,
+          "label": 0,
+          "text": "La sauvegarde incrémentale a lieu chaque nuit à 23 heures."
+        }
+      ],
+      "variants": {
+        "raw": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.661292,
+          "marginNorm": 1
+        },
+        "meanq": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.073477,
+          "marginNorm": 1
+        },
+        "sqrtd": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.087206,
+          "marginNorm": 1
+        },
+        "divd": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.003389,
+          "marginNorm": 1
+        },
+        "rrf3": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000793,
+          "marginNorm": 1
+        },
+        "guard-0.1": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.661292,
+          "marginNorm": 1
+        },
+        "guard-0.2": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.661292,
+          "marginNorm": 1
+        },
+        "guard-0.5": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.661292,
+          "marginNorm": 1
+        }
+      },
+      "qLen": 9,
+      "dLens": [
+        18,
+        16
+      ],
+      "rrfTop1": 25,
+      "colbertMarginNorm": 1,
+      "baseScores": [
+        {
+          "id": 25,
+          "label": 1,
+          "dense": 0.694764,
+          "sparse": 0.169705,
+          "rrf": 0.032787,
+          "colbert": 5.463594
+        },
+        {
+          "id": 26,
+          "label": 0,
+          "dense": 0.604172,
+          "sparse": 0.13009,
+          "rrf": 0.032258,
+          "colbert": 4.802302
+        }
+      ]
+    },
+    {
+      "groupe": "FR-5",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Quel seuil déclenche la double approbation des achats ?",
+      "candidates": [
+        {
+          "id": 27,
+          "label": 1,
+          "text": "Les demandes d'achat au-delà de 5000 euros exigent deux approbations hiérarchiques."
+        },
+        {
+          "id": 28,
+          "label": 0,
+          "text": "Les notes de frais au-delà de 500 euros exigent une approbation du manager."
+        }
+      ],
+      "variants": {
+        "raw": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.209468,
+          "marginNorm": 1
+        },
+        "meanq": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.178304,
+          "marginNorm": 1
+        },
+        "sqrtd": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.543439,
+          "marginNorm": 1
+        },
+        "divd": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.085189,
+          "marginNorm": 1
+        },
+        "rrf3": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000793,
+          "marginNorm": 1
+        },
+        "guard-0.1": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.209468,
+          "marginNorm": 1
+        },
+        "guard-0.2": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.209468,
+          "marginNorm": 1
+        },
+        "guard-0.5": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.209468,
+          "marginNorm": 1
+        }
+      },
+      "qLen": 18,
+      "dLens": [
+        23,
+        20
+      ],
+      "rrfTop1": 27,
+      "colbertMarginNorm": 1,
+      "baseScores": [
+        {
+          "id": 27,
+          "label": 1,
+          "dense": 0.699601,
+          "sparse": 0.120766,
+          "rrf": 0.032787,
+          "colbert": 11.543577
+        },
+        {
+          "id": 28,
+          "label": 0,
+          "dense": 0.509883,
+          "sparse": 0.047562,
+          "rrf": 0.032258,
+          "colbert": 8.334108
+        }
+      ]
+    }
+  ],
+  "aggregates": {
+    "byVariant": {
+      "raw": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMarginNorm": 1,
+        "failures": []
+      },
+      "meanq": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMarginNorm": 1,
+        "failures": []
+      },
+      "sqrtd": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMarginNorm": 1,
+        "failures": []
+      },
+      "divd": {
+        "successAt1": 4,
+        "total": 5,
+        "ratio": 0.8,
+        "meanRank": 1.2,
+        "meanMarginNorm": 0.6,
+        "failures": [
+          "FR-1"
+        ]
+      },
+      "rrf3": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMarginNorm": 1,
+        "failures": []
+      },
+      "guard-0.1": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMarginNorm": 1,
+        "failures": []
+      },
+      "guard-0.2": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMarginNorm": 1,
+        "failures": []
+      },
+      "guard-0.5": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMarginNorm": 1,
+        "failures": []
+      }
+    },
+    "disagreements": {
+      "raw": [],
+      "meanq": [],
+      "sqrtd": [],
+      "divd": [
+        "FR-1"
+      ],
+      "rrf3": [],
+      "guard-0.1": [],
+      "guard-0.2": [],
+      "guard-0.5": []
+    }
+  },
+  "controls": {
+    "meanqEqualsRaw": "OK"
+  }
+}

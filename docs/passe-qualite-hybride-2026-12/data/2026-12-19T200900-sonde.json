@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-19T19:09:31.080Z",
+  "url": "http://127.0.0.1:8858",
+  "httpStatus": 200,
+  "health": {
+    "status": 200,
+    "body": "{\"model\":\"a-ivanovitch/bge-m3-onnx/model_fp32.renamed.onnx\",\"dimension\":1024,\"status\":\"ok\"}"
+  },
+  "items": [
+    {
+      "index": 0,
+      "tokensField": 4,
+      "colbertLen": 4,
+      "dim": 1024,
+      "normMin": 1,
+      "normMax": 1,
+      "normMean": 1,
+      "normFirst": 1,
+      "normLast": 1,
+      "zeroVectors": 0,
+      "paddingLeak": false,
+      "truncation512": false
+    },
+    {
+      "index": 1,
+      "tokensField": 14,
+      "colbertLen": 14,
+      "dim": 1024,
+      "normMin": 1,
+      "normMax": 1,
+      "normMean": 1,
+      "normFirst": 1,
+      "normLast": 1,
+      "zeroVectors": 0,
+      "paddingLeak": false,
+      "truncation512": false
+    },
+    {
+      "index": 2,
+      "tokensField": 512,
+      "colbertLen": 512,
+      "dim": 1024,
+      "normMin": 1,
+      "normMax": 1,
+      "normMean": 1,
+      "normFirst": 1,
+      "normLast": 1,
+      "zeroVectors": 0,
+      "paddingLeak": false,
+      "truncation512": true
+    }
+  ],
+  "parseError": null
+}

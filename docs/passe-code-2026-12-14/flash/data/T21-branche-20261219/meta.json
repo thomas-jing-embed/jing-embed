@@ -1,0 +1,72 @@
+﻿{
+    "generatedAt":  "2026-12-20T04:25:04.3797371+01:00",
+    "hostname":  "THOMAS",
+    "processorCount":  8,
+    "port":  8858,
+    "scenario":  "S1 open-loop 3 req/s x120, warmup 0 (protocole identique 13/12), 3 reps",
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.work-rerank\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "82a43bfacbe92703fa43c72ca44fac8f4b3ab98d40dd499f458e2ae89db6dd80",
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.work-rerank\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "c82566541ccfe573e444224e25ca35eede6489ff",
+    "tag":  "branche-20261219",
+    "prechauffe":  {
+                       "ok":  64,
+                       "all":  64,
+                       "p50":  2742.1478
+                   },
+    "runs":  [
+                 {
+                     "rep":  1,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T21-branche-20261219\\s1-rep1.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  308.140867,
+                     "p99":  1117.273167,
+                     "goodput":  null,
+                     "drift":  39.24,
+                     "warmup":  0,
+                     "workingSetBytes":  1247461376,
+                     "privateBytes":  1351294976
+                 },
+                 {
+                     "rep":  2,
+                     "attempt":  2,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T21-branche-20261219\\s1-rep2.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  265.469833,
+                     "p99":  774.299867,
+                     "goodput":  null,
+                     "drift":  22.72,
+                     "warmup":  0,
+                     "workingSetBytes":  1275449344,
+                     "privateBytes":  1353633792
+                 },
+                 {
+                     "rep":  3,
+                     "attempt":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-code-2026-12-14\\flash\\data\\T21-branche-20261219\\s1-rep3.json",
+                     "ok":  120,
+                     "all":  120,
+                     "p50":  224.537767,
+                     "p99":  519.0523,
+                     "goodput":  null,
+                     "drift":  31.32,
+                     "warmup":  0,
+                     "workingSetBytes":  1294626816,
+                     "privateBytes":  1354428416
+                 }
+             ],
+    "p50Range":  {
+                     "min":  224.537767,
+                     "max":  308.140867
+                 },
+    "reference13decembre":  {
+                                "p50Min":  133.69,
+                                "p50Max":  153.87,
+                                "note":  "flash/01-performance-flash.md du 2026-12-13 (meme machine, memes flags)"
+                            },
+    "command":  "java \u003cflags production\u003e -Djingembed.model.dir=\u003crepo\u003e\\.models -Dquarkus.http.port=8858 -jar target/quarkus-app/quarkus-run.jar; prechauffe 16c x64; bench.js --open-loop --rate 3 --requests 120 --warmup 0 x3"
+}

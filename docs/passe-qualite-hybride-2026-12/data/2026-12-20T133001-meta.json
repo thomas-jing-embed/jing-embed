@@ -1,0 +1,21 @@
+﻿{
+    "generatedAt":  "2026-12-20T13:33:03.4295520+01:00",
+    "hostname":  "THOMAS",
+    "port":  8858,
+    "branchJar":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.work-rerank\\target\\quarkus-app\\quarkus-run.jar",
+    "branchJarSha256":  "ae06470ef5d610b8e80e5a26e829ab86d095bf5aae989a1f01394db238e58714",
+    "frozenJar":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "frozenJarSha256":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "frozenJarAttendu":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "frozenJarIntact":  true,
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -Dquarkus.log.level=DEBUG -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.work-rerank\\target\\quarkus-app\\quarkus-run.jar",
+    "gitBranch":  "fix/rerank-serve-propre",
+    "gitCommit":  "05706571e5c64aa4581ea09fc0603364629b4c83",
+    "results":  [
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-20T133001-sonde.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-20T133001-branche-banc-zh.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-20T133001-branche-v9-rag.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-20T133001-branche-banc-zh23.json"
+                ],
+    "command":  "java \u003cflags production + DEBUG OnnxEmbeddingEngine\u003e -jar .work-rerank\\target\\quarkus-app\\quarkus-run.jar ; node campagne/sonde-multivector.mjs ; node campagne/eval-zh.mjs --src banc-zh|v9-rag|banc-zh23"
+}

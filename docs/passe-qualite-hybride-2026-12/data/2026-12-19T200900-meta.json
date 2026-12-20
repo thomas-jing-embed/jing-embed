@@ -1,0 +1,32 @@
+﻿{
+    "generatedAt":  "2026-12-19T20:13:59.1437428+01:00",
+    "hostname":  "THOMAS",
+    "port":  8858,
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "appJarSha256":  "05f4fd3e75d239a31132edea23c1f3dccc279291c5757513e96e86f9306171e8",
+    "modelId":  "a-ivanovitch/bge-m3-onnx",
+    "modelFile":  "model_fp32.renamed.onnx",
+    "modelRevision":  "4a0a20c57a639a00cc7e548bfac9e72ecb71db35",
+    "modelSha256":  {
+                        "tokenizer.json":  "249df0778f236f6ece390de0de746838ef25b9d6954b68c2ee71249e0a9d8fd4",
+                        "model_fp32.renamed.onnx":  "5c6bfddd89de03f7fdf8c3cc9cff8f755015f9cc73e439e3ed9b088e26191ab3",
+                        "sentencepiece.bpe.model":  "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+                        "model_fp32.onnx.data":  "a762ad876b8ce48e77e087a0de34ed0da964dc90a3880b74bd2c86169192e28d"
+                    },
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Djingembed.model.repo=a-ivanovitch/bge-m3-onnx -Djingembed.model.file=model_fp32.renamed.onnx -Djingembed.model.extra-files=model_fp32.onnx.data,tokenizer.json,sentencepiece.bpe.model -Djingembed.model.revision=4a0a20c57a639a00cc7e548bfac9e72ecb71db35 -Djingembed.model.expected-sha256=model_fp32.renamed.onnx=5c6bfddd89de03f7fdf8c3cc9cff8f755015f9cc73e439e3ed9b088e26191ab3,model_fp32.onnx.data=a762ad876b8ce48e77e087a0de34ed0da964dc90a3880b74bd2c86169192e28d,tokenizer.json=249df0778f236f6ece390de0de746838ef25b9d6954b68c2ee71249e0a9d8fd4,sentencepiece.bpe.model=cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865 -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "ced14e3cc7595750c25319df4c17e1be0ae383d3",
+    "gitTagV023":  "v0.2.3",
+    "tagCommit":  "53b3d9c5f4d31c15fabb77e78c02202406b3901f",
+    "srcDiffTagToHead":  "",
+    "runs":  "sonde,fp32-banc-zh,fp32-v9-rag,fp32-variantes-zh,fp32-variantes-fr",
+    "results":  [
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-19T200900-sonde.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-19T200900-fp32-banc-zh.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-19T200900-fp32-v9-rag.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-19T200900-fp32-variantes-zh.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-19T200900-fp32-variantes-fr.json"
+                ],
+    "command":  "java \u003cflags production + jingembed.model.* fp32\u003e -jar target\\quarkus-app\\quarkus-run.jar ; node campagne/eval-zh.mjs ; node campagne/eval-zh-variants.mjs"
+}

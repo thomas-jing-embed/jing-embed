@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-19T18:59:07.081Z",
+  "url": "http://127.0.0.1:8858",
+  "httpStatus": 400,
+  "health": {
+    "status": 200,
+    "body": "{\"dimension\":1024,\"model\":\"a-ivanovitch/bge-m3-onnx/model_fp32.onnx\",\"status\":\"ok\"}"
+  },
+  "items": [],
+  "parseError": null
+}

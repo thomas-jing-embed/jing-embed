@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-20T12:30:20.581Z",
+  "url": "http://127.0.0.1:8858",
+  "httpStatus": 200,
+  "health": {
+    "status": 200,
+    "body": "{\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"status\":\"ok\"}"
+  },
+  "usage": {
+    "total_tokens": 530,
+    "truncated": true,
+    "prompt_tokens": 530
+  },
+  "truncatedFlag": true,
+  "items": [
+    {
+      "index": 0,
+      "tokensField": 3,
+      "colbertLen": 3,
+      "dim": 1024,
+      "normMin": 1,
+      "normMax": 1,
+      "normMean": 1,
+      "normFirst": 1,
+      "normLast": 1,
+      "zeroVectors": 0,
+      "paddingLeak": false,
+      "truncated": false
+    },
+    {
+      "index": 1,
+      "tokensField": 13,
+      "colbertLen": 13,
+      "dim": 1024,
+      "normMin": 1,
+      "normMax": 1,
+      "normMean": 1,
+      "normFirst": 1,
+      "normLast": 1,
+      "zeroVectors": 0,
+      "paddingLeak": false,
+      "truncated": false
+    },
+    {
+      "index": 2,
+      "tokensField": 511,
+      "colbertLen": 511,
+      "dim": 1024,
+      "normMin": 1,
+      "normMax": 1,
+      "normMean": 1,
+      "normFirst": 1,
+      "normLast": 1,
+      "zeroVectors": 0,
+      "paddingLeak": false,
+      "truncated": true
+    }
+  ],
+  "parseError": null
+}

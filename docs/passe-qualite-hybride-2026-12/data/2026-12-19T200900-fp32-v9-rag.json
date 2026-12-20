@@ -1,0 +1,610 @@
+{
+  "generatedAt": "2026-12-19T19:11:45.500Z",
+  "script": "eval-zh.mjs (docs/passe-qualite-hybride-2026-12/campagne/)",
+  "source": "v9-rag",
+  "sourcePath": "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\scripts\\eval\\benchmark-v9.json",
+  "url": "http://127.0.0.1:8858",
+  "k": 60,
+  "modes": [
+    "dense",
+    "hybrid",
+    "rerank"
+  ],
+  "integrity": {
+    "lignes": 10,
+    "groupes": 5,
+    "positifs": 5,
+    "negatifs": 5
+  },
+  "groups": [
+    {
+      "groupe": "FR-1",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Combien la boîte rembourse-t-elle par nuit d'hôtel ?",
+      "candidates": [
+        {
+          "id": 19,
+          "label": 1,
+          "text": "Le plafond de remboursement des frais d'hébergement est de 160 euros par nuit, petit-déjeuner inclus."
+        },
+        {
+          "id": 20,
+          "label": 0,
+          "text": "Le plafond de remboursement des frais de repas est de 25 euros par repas."
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.0963,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 19,
+              "label": 1,
+              "dense": 0.620019,
+              "sparse": 0.050467,
+              "rrf": 0.032787,
+              "colbert": 12.312971
+            },
+            {
+              "id": 20,
+              "label": 0,
+              "dense": 0.523719,
+              "sparse": 0.006885,
+              "rrf": 0.032258,
+              "colbert": 9.895826
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 19,
+              "label": 1,
+              "dense": 0.620019,
+              "sparse": 0.050467,
+              "rrf": 0.032787,
+              "colbert": 12.312971
+            },
+            {
+              "id": 20,
+              "label": 0,
+              "dense": 0.523719,
+              "sparse": 0.006885,
+              "rrf": 0.032258,
+              "colbert": 9.895826
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            19,
+            20
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.417145,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 19,
+              "label": 1,
+              "dense": 0.620019,
+              "sparse": 0.050467,
+              "rrf": 0.032787,
+              "colbert": 12.312971
+            },
+            {
+              "id": 20,
+              "label": 0,
+              "dense": 0.523719,
+              "sparse": 0.006885,
+              "rrf": 0.032258,
+              "colbert": 9.895826
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": "FR-2",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Jusqu'à quand ai-je le droit de poser mes congés ?",
+      "candidates": [
+        {
+          "id": 21,
+          "label": 1,
+          "text": "Les congés payés doivent être posés avant le 31 décembre, sinon ils sont perdus."
+        },
+        {
+          "id": 22,
+          "label": 0,
+          "text": "Les RTT doivent être posés avant le 31 mars, sinon ils sont perdus."
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.193941,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 21,
+              "label": 1,
+              "dense": 0.709337,
+              "sparse": 0.104863,
+              "rrf": 0.032787,
+              "colbert": 12.017154
+            },
+            {
+              "id": 22,
+              "label": 0,
+              "dense": 0.515396,
+              "sparse": 0,
+              "rrf": 0.032258,
+              "colbert": 8.922255
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 21,
+              "label": 1,
+              "dense": 0.709337,
+              "sparse": 0.104863,
+              "rrf": 0.032787,
+              "colbert": 12.017154
+            },
+            {
+              "id": 22,
+              "label": 0,
+              "dense": 0.515396,
+              "sparse": 0,
+              "rrf": 0.032258,
+              "colbert": 8.922255
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            21,
+            22
+          ],
+          "top1": 21,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.094899,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 21,
+              "label": 1,
+              "dense": 0.709337,
+              "sparse": 0.104863,
+              "rrf": 0.032787,
+              "colbert": 12.017154
+            },
+            {
+              "id": 22,
+              "label": 0,
+              "dense": 0.515396,
+              "sparse": 0,
+              "rrf": 0.032258,
+              "colbert": 8.922255
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": "FR-3",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Quelle est la longueur minimale du mot de passe ?",
+      "candidates": [
+        {
+          "id": 23,
+          "label": 1,
+          "text": "Le mot de passe doit contenir au moins 12 caractères, dont un chiffre et un symbole."
+        },
+        {
+          "id": 24,
+          "label": 0,
+          "text": "Le code PIN de la carte d'accès doit contenir exactement 4 chiffres."
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.105017,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 23,
+              "label": 1,
+              "dense": 0.685776,
+              "sparse": 0.170557,
+              "rrf": 0.032787,
+              "colbert": 9.078218
+            },
+            {
+              "id": 24,
+              "label": 0,
+              "dense": 0.580759,
+              "sparse": 0.008524,
+              "rrf": 0.032258,
+              "colbert": 7.313736
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 23,
+              "label": 1,
+              "dense": 0.685776,
+              "sparse": 0.170557,
+              "rrf": 0.032787,
+              "colbert": 9.078218
+            },
+            {
+              "id": 24,
+              "label": 0,
+              "dense": 0.580759,
+              "sparse": 0.008524,
+              "rrf": 0.032258,
+              "colbert": 7.313736
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            23,
+            24
+          ],
+          "top1": 23,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.764482,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 23,
+              "label": 1,
+              "dense": 0.685776,
+              "sparse": 0.170557,
+              "rrf": 0.032787,
+              "colbert": 9.078218
+            },
+            {
+              "id": 24,
+              "label": 0,
+              "dense": 0.580759,
+              "sparse": 0.008524,
+              "rrf": 0.032258,
+              "colbert": 7.313736
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": "FR-4",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Quand a lieu la sauvegarde complète ?",
+      "candidates": [
+        {
+          "id": 25,
+          "label": 1,
+          "text": "La sauvegarde complète des bases de données a lieu chaque dimanche à 2 heures du matin."
+        },
+        {
+          "id": 26,
+          "label": 0,
+          "text": "La sauvegarde incrémentale a lieu chaque nuit à 23 heures."
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.087872,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 25,
+              "label": 1,
+              "dense": 0.70705,
+              "sparse": 0.172086,
+              "rrf": 0.032787,
+              "colbert": 6.293735
+            },
+            {
+              "id": 26,
+              "label": 0,
+              "dense": 0.619177,
+              "sparse": 0.128078,
+              "rrf": 0.032258,
+              "colbert": 5.616373
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 25,
+              "label": 1,
+              "dense": 0.70705,
+              "sparse": 0.172086,
+              "rrf": 0.032787,
+              "colbert": 6.293735
+            },
+            {
+              "id": 26,
+              "label": 0,
+              "dense": 0.619177,
+              "sparse": 0.128078,
+              "rrf": 0.032258,
+              "colbert": 5.616373
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            25,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.677362,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 25,
+              "label": 1,
+              "dense": 0.70705,
+              "sparse": 0.172086,
+              "rrf": 0.032787,
+              "colbert": 6.293735
+            },
+            {
+              "id": 26,
+              "label": 0,
+              "dense": 0.619177,
+              "sparse": 0.128078,
+              "rrf": 0.032258,
+              "colbert": 5.616373
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": "FR-5",
+      "registre": "rag-fr",
+      "difficulte": "moyenne",
+      "query": "Quel seuil déclenche la double approbation des achats ?",
+      "candidates": [
+        {
+          "id": 27,
+          "label": 1,
+          "text": "Les demandes d'achat au-delà de 5000 euros exigent deux approbations hiérarchiques."
+        },
+        {
+          "id": 28,
+          "label": 0,
+          "text": "Les notes de frais au-delà de 500 euros exigent une approbation du manager."
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.214014,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 27,
+              "label": 1,
+              "dense": 0.698763,
+              "sparse": 0.134965,
+              "rrf": 0.032787,
+              "colbert": 12.747061
+            },
+            {
+              "id": 28,
+              "label": 0,
+              "dense": 0.484749,
+              "sparse": 0.059693,
+              "rrf": 0.032258,
+              "colbert": 8.957396
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 27,
+              "label": 1,
+              "dense": 0.698763,
+              "sparse": 0.134965,
+              "rrf": 0.032787,
+              "colbert": 12.747061
+            },
+            {
+              "id": 28,
+              "label": 0,
+              "dense": 0.484749,
+              "sparse": 0.059693,
+              "rrf": 0.032258,
+              "colbert": 8.957396
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            27,
+            28
+          ],
+          "top1": 27,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.789664,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 27,
+              "label": 1,
+              "dense": 0.698763,
+              "sparse": 0.134965,
+              "rrf": 0.032787,
+              "colbert": 12.747061
+            },
+            {
+              "id": 28,
+              "label": 0,
+              "dense": 0.484749,
+              "sparse": 0.059693,
+              "rrf": 0.032258,
+              "colbert": 8.957396
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "aggregates": {
+    "byMode": {
+      "dense": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMargin": 0.139429,
+        "meanMarginNorm": 1,
+        "failures": []
+      },
+      "hybrid": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMargin": 0.000529,
+        "meanMarginNorm": 1,
+        "failures": []
+      },
+      "rerank": {
+        "successAt1": 5,
+        "total": 5,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMargin": 2.34871,
+        "meanMarginNorm": 1,
+        "failures": []
+      }
+    },
+    "byRegistre": {
+      "rag-fr": {
+        "n": 5,
+        "dense": 5,
+        "hybrid": 5,
+        "rerank": 5
+      }
+    },
+    "byDifficulte": {
+      "moyenne": {
+        "n": 5,
+        "dense": 5,
+        "hybrid": 5,
+        "rerank": 5
+      }
+    },
+    "pairesLexicales": {},
+    "disagreements": {
+      "denseVshybrid": [],
+      "hybridVsrerank": [],
+      "denseVsrerank": []
+    },
+    "litiges": []
+  }
+}

@@ -1,0 +1,7456 @@
+{
+  "generatedAtUtc": "2026-12-19T12:50:53.880Z",
+  "generatedAtParis": "19/12/2026 13:50:53 (Europe/Paris)",
+  "sources": {
+    "zh": "docs/passe-qualite-hybride-2026-12/data/2026-12-19T131050-banc-zh.json",
+    "fr": "docs/passe-qualite-hybride-2026-12/data/2026-12-19T131050-v9-rag.json",
+    "script": "docs/passe-qualite-hybride-2026-12/campagne/analysis/diagnostic.mjs"
+  },
+  "note": "Tout est recalculé depuis les scores STOCKÉS (arrondis à 1e-6) des JSON mesurés — aucun serveur, aucun réseau. Les normalisations par longueur de la section proxy utilisent un PROXY « nombre de caractères » (total et CJK U+4E00–U+9FFF), PAS les tokens réels — à confirmer par rejeu live.",
+  "1_integrite": {
+    "zh": {
+      "dense": {
+        "agg": {
+          "successAt1": 23,
+          "total": 26,
+          "failures": [
+            10,
+            14,
+            16
+          ],
+          "meanRank": 1.1153846153846154,
+          "meanRank6": 1.115385,
+          "meanMargin": 0.0893556923076923,
+          "meanMargin6": 0.089356,
+          "meanMarginNorm": 0.5232634737341202,
+          "meanMarginNorm6": 0.523263,
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                1,
+                3,
+                2
+              ],
+              "top1": 1,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.049893999999999994,
+              "marginNorm": 0.5627629456682348
+            },
+            {
+              "groupe": 2,
+              "order": [
+                4,
+                5,
+                6
+              ],
+              "top1": 4,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.14233700000000005,
+              "marginNorm": 0.6653282539088975
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                8,
+                9
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.21686100000000003,
+              "marginNorm": 0.9195922365502942
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.263988,
+              "marginNorm": 0.9266410892739928
+            },
+            {
+              "groupe": 5,
+              "order": [
+                13,
+                15,
+                14
+              ],
+              "top1": 13,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.07934799999999997,
+              "marginNorm": 0.49742972491787646
+            },
+            {
+              "groupe": 6,
+              "order": [
+                16,
+                18,
+                17
+              ],
+              "top1": 16,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.08579100000000006,
+              "marginNorm": 0.8199856630824373
+            },
+            {
+              "groupe": 7,
+              "order": [
+                19,
+                20,
+                21
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.180991,
+              "marginNorm": 0.5647515125796074
+            },
+            {
+              "groupe": 8,
+              "order": [
+                22,
+                24,
+                23
+              ],
+              "top1": 22,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.09066200000000002,
+              "marginNorm": 0.46483083217546917
+            },
+            {
+              "groupe": 9,
+              "order": [
+                25,
+                27,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.08590600000000004,
+              "marginNorm": 0.8390814701946658
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                28,
+                30
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.072376,
+              "marginNorm": -0.37242138736949365
+            },
+            {
+              "groupe": 11,
+              "order": [
+                31,
+                32,
+                33
+              ],
+              "top1": 31,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.14512499999999995,
+              "marginNorm": 0.5234634251911701
+            },
+            {
+              "groupe": 12,
+              "order": [
+                34,
+                35,
+                36
+              ],
+              "top1": 34,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.042408,
+              "marginNorm": 0.9944891306896798
+            },
+            {
+              "groupe": 13,
+              "order": [
+                37,
+                39,
+                38
+              ],
+              "top1": 37,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0646770000000001,
+              "marginNorm": 0.9412903319701361
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                40,
+                42
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.0298250000000001,
+              "marginNorm": -0.5851710877413298
+            },
+            {
+              "groupe": 15,
+              "order": [
+                43,
+                44,
+                45
+              ],
+              "top1": 43,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.02945299999999995,
+              "marginNorm": 0.23017888822026114
+            },
+            {
+              "groupe": 16,
+              "order": [
+                48,
+                46,
+                47
+              ],
+              "top1": 48,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.02610199999999996,
+              "marginNorm": -0.20288052729350115
+            },
+            {
+              "groupe": 17,
+              "order": [
+                49,
+                50,
+                51
+              ],
+              "top1": 49,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.07167999999999997,
+              "marginNorm": 0.380598401784055
+            },
+            {
+              "groupe": 18,
+              "order": [
+                52,
+                54,
+                53
+              ],
+              "top1": 52,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.061603000000000074,
+              "marginNorm": 0.3635789535810197
+            },
+            {
+              "groupe": 19,
+              "order": [
+                55,
+                57,
+                56
+              ],
+              "top1": 55,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.00965500000000008,
+              "marginNorm": 0.07075748248468383
+            },
+            {
+              "groupe": 20,
+              "order": [
+                58,
+                60,
+                59
+              ],
+              "top1": 58,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.16056199999999998,
+              "marginNorm": 0.8194447279779528
+            },
+            {
+              "groupe": 21,
+              "order": [
+                61,
+                62,
+                63
+              ],
+              "top1": 61,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.17039000000000004,
+              "marginNorm": 0.6512408318331747
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.17526399999999998,
+              "marginNorm": 0.5581069505434141
+            },
+            {
+              "groupe": 23,
+              "order": [
+                67,
+                69,
+                68
+              ],
+              "top1": 67,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.077758,
+              "marginNorm": 0.9349284597811708
+            },
+            {
+              "groupe": 24,
+              "order": [
+                70,
+                72,
+                71
+              ],
+              "top1": 70,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.027689999999999992,
+              "marginNorm": 0.5720837981901573
+            },
+            {
+              "groupe": 25,
+              "order": [
+                73,
+                74,
+                75
+              ],
+              "top1": 73,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.07728900000000005,
+              "marginNorm": 0.8739342816436377
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.14221899999999998,
+              "marginNorm": 0.590823927249463
+            }
+          ]
+        },
+        "expected": {
+          "successAt1": 23,
+          "meanRank": 1.115,
+          "meanMargin": 0.0894,
+          "meanMarginNorm": 0.5233
+        },
+        "successOk": true,
+        "meanRankOk": true,
+        "meanMarginOk": true,
+        "meanMarginNormOk": true
+      },
+      "hybrid": {
+        "agg": {
+          "successAt1": 26,
+          "total": 26,
+          "failures": [],
+          "meanRank": 1,
+          "meanRank6": 1,
+          "meanMargin": 0.0004757126650304884,
+          "meanMargin6": 0.000476,
+          "meanMarginNorm": 0.5232630272952858,
+          "meanMarginNorm6": 0.523263,
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                1,
+                3,
+                2
+              ],
+              "top1": 1,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0
+            },
+            {
+              "groupe": 2,
+              "order": [
+                4,
+                5,
+                6
+              ],
+              "top1": 4,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                8,
+                9
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 5,
+              "order": [
+                13,
+                15,
+                14
+              ],
+              "top1": 13,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 6,
+              "order": [
+                16,
+                18,
+                17
+              ],
+              "top1": 16,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0
+            },
+            {
+              "groupe": 7,
+              "order": [
+                19,
+                20,
+                21
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 8,
+              "order": [
+                22,
+                24,
+                23
+              ],
+              "top1": 22,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 9,
+              "order": [
+                25,
+                27,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 10,
+              "order": [
+                28,
+                29,
+                30
+              ],
+              "top1": 28,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0
+            },
+            {
+              "groupe": 11,
+              "order": [
+                31,
+                32,
+                33
+              ],
+              "top1": 31,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 12,
+              "order": [
+                34,
+                35,
+                36
+              ],
+              "top1": 34,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 13,
+              "order": [
+                37,
+                38,
+                39
+              ],
+              "top1": 37,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1
+            },
+            {
+              "groupe": 14,
+              "order": [
+                40,
+                41,
+                42
+              ],
+              "top1": 40,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0
+            },
+            {
+              "groupe": 15,
+              "order": [
+                43,
+                44,
+                45
+              ],
+              "top1": 43,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1
+            },
+            {
+              "groupe": 16,
+              "order": [
+                46,
+                48,
+                47
+              ],
+              "top1": 46,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0
+            },
+            {
+              "groupe": 17,
+              "order": [
+                49,
+                50,
+                51
+              ],
+              "top1": 49,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 18,
+              "order": [
+                52,
+                54,
+                53
+              ],
+              "top1": 52,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 19,
+              "order": [
+                55,
+                57,
+                56
+              ],
+              "top1": 55,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 20,
+              "order": [
+                58,
+                60,
+                59
+              ],
+              "top1": 58,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 21,
+              "order": [
+                61,
+                62,
+                63
+              ],
+              "top1": 61,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 23,
+              "order": [
+                67,
+                68,
+                69
+              ],
+              "top1": 67,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1
+            },
+            {
+              "groupe": 24,
+              "order": [
+                70,
+                71,
+                72
+              ],
+              "top1": 70,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1
+            },
+            {
+              "groupe": 25,
+              "order": [
+                73,
+                74,
+                75
+              ],
+              "top1": 73,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                77,
+                78
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1
+            }
+          ]
+        },
+        "expected": {
+          "successAt1": 26,
+          "meanRank": 1,
+          "meanMargin": 0.000476,
+          "meanMarginNorm": 0.5233
+        },
+        "successOk": true,
+        "meanRankOk": true,
+        "meanMarginOk": true,
+        "meanMarginNormOk": true
+      },
+      "rerank": {
+        "agg": {
+          "successAt1": 22,
+          "total": 26,
+          "failures": [
+            10,
+            14,
+            16,
+            24
+          ],
+          "meanRank": 1.1538461538461537,
+          "meanRank6": 1.153846,
+          "meanMargin": 1.7588911538461542,
+          "meanMargin6": 1.758891,
+          "meanMarginNorm": 0.4735111254389804,
+          "meanMarginNorm6": 0.473511,
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                1,
+                3,
+                2
+              ],
+              "top1": 1,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.5687339999999992,
+              "marginNorm": 0.7252308371088901
+            },
+            {
+              "groupe": 2,
+              "order": [
+                4,
+                5,
+                6
+              ],
+              "top1": 4,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.3142329999999998,
+              "marginNorm": 0.6400187727313078
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                8,
+                9
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.9349300000000005,
+              "marginNorm": 0.9679663119900742
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 4.3966840000000005,
+              "marginNorm": 0.8169282220212633
+            },
+            {
+              "groupe": 5,
+              "order": [
+                13,
+                15,
+                14
+              ],
+              "top1": 13,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.966819000000001,
+              "marginNorm": 0.35998690847024994
+            },
+            {
+              "groupe": 6,
+              "order": [
+                16,
+                18,
+                17
+              ],
+              "top1": 16,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.429526000000001,
+              "marginNorm": 0.6609925759330024
+            },
+            {
+              "groupe": 7,
+              "order": [
+                19,
+                20,
+                21
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 5.1410550000000015,
+              "marginNorm": 0.5383579326732019
+            },
+            {
+              "groupe": 8,
+              "order": [
+                22,
+                24,
+                23
+              ],
+              "top1": 22,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.2931419999999996,
+              "marginNorm": 0.483426945388365
+            },
+            {
+              "groupe": 9,
+              "order": [
+                25,
+                27,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.7173370000000023,
+              "marginNorm": 0.7723171843278565
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                28,
+                30
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.8565519999999989,
+              "marginNorm": -0.2363066342818863
+            },
+            {
+              "groupe": 11,
+              "order": [
+                31,
+                32,
+                33
+              ],
+              "top1": 31,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.497153000000001,
+              "marginNorm": 0.4244798528061381
+            },
+            {
+              "groupe": 12,
+              "order": [
+                34,
+                35,
+                36
+              ],
+              "top1": 34,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.31849599999999967,
+              "marginNorm": 0.49892772271488983
+            },
+            {
+              "groupe": 13,
+              "order": [
+                37,
+                38,
+                39
+              ],
+              "top1": 37,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.4580230000000007,
+              "marginNorm": 0.6588397914881772
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                40,
+                42
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.4119030000000006,
+              "marginNorm": -0.5451012049308868
+            },
+            {
+              "groupe": 15,
+              "order": [
+                43,
+                44,
+                45
+              ],
+              "top1": 43,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.0964270000000003,
+              "marginNorm": 0.4491727133886553
+            },
+            {
+              "groupe": 16,
+              "order": [
+                48,
+                46,
+                47
+              ],
+              "top1": 48,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.48637199999999936,
+              "marginNorm": -0.17277960628564606
+            },
+            {
+              "groupe": 17,
+              "order": [
+                49,
+                50,
+                51
+              ],
+              "top1": 49,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.3113849999999996,
+              "marginNorm": 0.47650097343351333
+            },
+            {
+              "groupe": 18,
+              "order": [
+                52,
+                54,
+                53
+              ],
+              "top1": 52,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.8838229999999996,
+              "marginNorm": 0.6674360853959129
+            },
+            {
+              "groupe": 19,
+              "order": [
+                55,
+                57,
+                56
+              ],
+              "top1": 55,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.15643200000000057,
+              "marginNorm": 0.06123544243147378
+            },
+            {
+              "groupe": 20,
+              "order": [
+                58,
+                60,
+                59
+              ],
+              "top1": 58,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.260088999999999,
+              "marginNorm": 0.7944453217220765
+            },
+            {
+              "groupe": 21,
+              "order": [
+                61,
+                62,
+                63
+              ],
+              "top1": 61,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.743532,
+              "marginNorm": 0.6451553529771851
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.7662770000000005,
+              "marginNorm": 0.7320391485801895
+            },
+            {
+              "groupe": 23,
+              "order": [
+                67,
+                68,
+                69
+              ],
+              "top1": 67,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.3304229999999997,
+              "marginNorm": 0.6742532358933291
+            },
+            {
+              "groupe": 24,
+              "order": [
+                72,
+                70,
+                71
+              ],
+              "top1": 72,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.07798000000000016,
+              "marginNorm": -0.06682863913134778
+            },
+            {
+              "groupe": 25,
+              "order": [
+                73,
+                75,
+                74
+              ],
+              "top1": 73,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.7550309999999989,
+              "marginNorm": 0.5061557407435953
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.2244259999999993,
+              "marginNorm": 0.7784382738239083
+            }
+          ]
+        },
+        "expected": {
+          "successAt1": 22,
+          "meanRank": 1.154,
+          "meanMargin": 1.7589,
+          "meanMarginNorm": 0.4735
+        },
+        "successOk": true,
+        "meanRankOk": true,
+        "meanMarginOk": true,
+        "meanMarginNormOk": true
+      }
+    },
+    "fr": {
+      "dense": {
+        "agg": {
+          "successAt1": 5,
+          "total": 5,
+          "failures": [],
+          "meanRank": 1,
+          "meanRank6": 1,
+          "meanMargin": 0.12622260000000002,
+          "meanMargin6": 0.126223,
+          "meanMarginNorm": 1,
+          "meanMarginNorm6": 1,
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                19,
+                20
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.08311199999999996,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.17442800000000003,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.09326299999999998,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                25,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.090592,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.18971800000000005,
+              "marginNorm": 1
+            }
+          ]
+        },
+        "expected": {
+          "successAt1": 5
+        },
+        "successOk": true
+      },
+      "hybrid": {
+        "agg": {
+          "successAt1": 5,
+          "total": 5,
+          "failures": [],
+          "meanRank": 1,
+          "meanRank6": 1,
+          "meanMargin": 0.0005288207297726097,
+          "meanMargin6": 0.000529,
+          "meanMarginNorm": 1,
+          "meanMarginNorm6": 1,
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                19,
+                20
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                25,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 1
+            }
+          ]
+        },
+        "expected": {
+          "successAt1": 5
+        },
+        "successOk": true
+      },
+      "rerank": {
+        "agg": {
+          "successAt1": 5,
+          "total": 5,
+          "failures": [],
+          "meanRank": 1,
+          "meanRank6": 1,
+          "meanMargin": 2.2000546,
+          "meanMargin6": 2.200055,
+          "meanMarginNorm": 1,
+          "meanMarginNorm6": 1,
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                19,
+                20
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.5980230000000013,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.970992,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.5604969999999998,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                25,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.6612919999999995,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.2094690000000003,
+              "marginNorm": 1
+            }
+          ]
+        },
+        "expected": {
+          "successAt1": 5
+        },
+        "successOk": true
+      }
+    },
+    "orderMismatchesVsStoredJson": [],
+    "rrfRecalcDiffsBeyondRounding": [],
+    "disagreements": {
+      "denseVsHybrid": [
+        10,
+        14,
+        16
+      ],
+      "hybridVsRerank": [
+        10,
+        14,
+        16,
+        24
+      ],
+      "denseVsRerank": [
+        24
+      ]
+    },
+    "litiges": [
+      10,
+      14,
+      16,
+      24
+    ],
+    "run130816Vs131050": {
+      "nDiffs": 0,
+      "diffs": [],
+      "identical": true
+    }
+  },
+  "2_h1_longueur": {
+    "rows78": [
+      {
+        "groupe": 1,
+        "id": 1,
+        "label": 1,
+        "lenTotal": 66,
+        "lenCjk": 60,
+        "dense": 0.680766,
+        "colbert": 11.48058,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 1,
+        "id": 2,
+        "label": 0,
+        "lenTotal": 43,
+        "lenCjk": 40,
+        "dense": 0.592107,
+        "colbert": 10.696369,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 1,
+        "id": 3,
+        "label": 0,
+        "lenTotal": 47,
+        "lenCjk": 43,
+        "dense": 0.630872,
+        "colbert": 10.911846,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 2,
+        "id": 4,
+        "label": 1,
+        "lenTotal": 71,
+        "lenCjk": 66,
+        "dense": 0.81866,
+        "colbert": 13.473308,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 2,
+        "id": 5,
+        "label": 0,
+        "lenTotal": 41,
+        "lenCjk": 39,
+        "dense": 0.676323,
+        "colbert": 11.159075,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 2,
+        "id": 6,
+        "label": 0,
+        "lenTotal": 39,
+        "lenCjk": 37,
+        "dense": 0.604725,
+        "colbert": 9.857425,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 3,
+        "id": 7,
+        "label": 1,
+        "lenTotal": 48,
+        "lenCjk": 43,
+        "dense": 0.596214,
+        "colbert": 8.568018,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 3,
+        "id": 8,
+        "label": 0,
+        "lenTotal": 46,
+        "lenCjk": 43,
+        "dense": 0.379353,
+        "colbert": 5.633088,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 3,
+        "id": 9,
+        "label": 0,
+        "lenTotal": 39,
+        "lenCjk": 36,
+        "dense": 0.360391,
+        "colbert": 5.53596,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 4,
+        "id": 10,
+        "label": 1,
+        "lenTotal": 66,
+        "lenCjk": 57,
+        "dense": 0.811369,
+        "colbert": 12.871983,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 4,
+        "id": 11,
+        "label": 0,
+        "lenTotal": 40,
+        "lenCjk": 37,
+        "dense": 0.547381,
+        "colbert": 8.475299,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 4,
+        "id": 12,
+        "label": 0,
+        "lenTotal": 38,
+        "lenCjk": 35,
+        "dense": 0.526482,
+        "colbert": 7.490012,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 5,
+        "id": 13,
+        "label": 1,
+        "lenTotal": 52,
+        "lenCjk": 43,
+        "dense": 0.706069,
+        "colbert": 11.842083,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 5,
+        "id": 14,
+        "label": 0,
+        "lenTotal": 36,
+        "lenCjk": 34,
+        "dense": 0.546553,
+        "colbert": 9.156377,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 5,
+        "id": 15,
+        "label": 0,
+        "lenTotal": 43,
+        "lenCjk": 39,
+        "dense": 0.626721,
+        "colbert": 10.875264,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 6,
+        "id": 16,
+        "label": 1,
+        "lenTotal": 55,
+        "lenCjk": 51,
+        "dense": 0.705126,
+        "colbert": 14.139305,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 6,
+        "id": 17,
+        "label": 0,
+        "lenTotal": 44,
+        "lenCjk": 41,
+        "dense": 0.600501,
+        "colbert": 11.976609,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 6,
+        "id": 18,
+        "label": 0,
+        "lenTotal": 32,
+        "lenCjk": 30,
+        "dense": 0.619335,
+        "colbert": 12.709779,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 7,
+        "id": 19,
+        "label": 1,
+        "lenTotal": 81,
+        "lenCjk": 75,
+        "dense": 0.779421,
+        "colbert": 21.230422,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 7,
+        "id": 20,
+        "label": 0,
+        "lenTotal": 55,
+        "lenCjk": 39,
+        "dense": 0.59843,
+        "colbert": 16.089367,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 7,
+        "id": 21,
+        "label": 0,
+        "lenTotal": 37,
+        "lenCjk": 33,
+        "dense": 0.458942,
+        "colbert": 11.680911,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 8,
+        "id": 22,
+        "label": 1,
+        "lenTotal": 72,
+        "lenCjk": 66,
+        "dense": 0.732255,
+        "colbert": 14.751327,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 8,
+        "id": 23,
+        "label": 0,
+        "lenTotal": 48,
+        "lenCjk": 41,
+        "dense": 0.537212,
+        "colbert": 10.007814,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 8,
+        "id": 24,
+        "label": 0,
+        "lenTotal": 44,
+        "lenCjk": 40,
+        "dense": 0.641593,
+        "colbert": 12.458185,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 9,
+        "id": 25,
+        "label": 1,
+        "lenTotal": 83,
+        "lenCjk": 72,
+        "dense": 0.708561,
+        "colbert": 18.647359,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 9,
+        "id": 26,
+        "label": 0,
+        "lenTotal": 44,
+        "lenCjk": 41,
+        "dense": 0.60618,
+        "colbert": 15.128938,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 9,
+        "id": 27,
+        "label": 0,
+        "lenTotal": 36,
+        "lenCjk": 33,
+        "dense": 0.622655,
+        "colbert": 15.930022,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 10,
+        "id": 28,
+        "label": 1,
+        "lenTotal": 96,
+        "lenCjk": 85,
+        "dense": 0.695549,
+        "colbert": 13.331955,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 10,
+        "id": 29,
+        "label": 0,
+        "lenTotal": 44,
+        "lenCjk": 38,
+        "dense": 0.767925,
+        "colbert": 14.188507,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 10,
+        "id": 30,
+        "label": 0,
+        "lenTotal": 43,
+        "lenCjk": 40,
+        "dense": 0.573586,
+        "colbert": 10.563759,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 11,
+        "id": 31,
+        "label": 1,
+        "lenTotal": 82,
+        "lenCjk": 64,
+        "dense": 0.795476,
+        "colbert": 14.150252,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 11,
+        "id": 32,
+        "label": 0,
+        "lenTotal": 46,
+        "lenCjk": 42,
+        "dense": 0.650351,
+        "colbert": 11.653099,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 11,
+        "id": 33,
+        "label": 0,
+        "lenTotal": 52,
+        "lenCjk": 42,
+        "dense": 0.518236,
+        "colbert": 8.267398,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 12,
+        "id": 34,
+        "label": 1,
+        "lenTotal": 70,
+        "lenCjk": 64,
+        "dense": 0.613331,
+        "colbert": 9.077712,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 12,
+        "id": 35,
+        "label": 0,
+        "lenTotal": 43,
+        "lenCjk": 39,
+        "dense": 0.570923,
+        "colbert": 8.759216,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 12,
+        "id": 36,
+        "label": 0,
+        "lenTotal": 42,
+        "lenCjk": 37,
+        "dense": 0.570688,
+        "colbert": 8.439351,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 13,
+        "id": 37,
+        "label": 1,
+        "lenTotal": 82,
+        "lenCjk": 78,
+        "dense": 0.707088,
+        "colbert": 14.898936,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 13,
+        "id": 38,
+        "label": 0,
+        "lenTotal": 39,
+        "lenCjk": 35,
+        "dense": 0.638377,
+        "colbert": 13.440913,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 13,
+        "id": 39,
+        "label": 0,
+        "lenTotal": 43,
+        "lenCjk": 40,
+        "dense": 0.642411,
+        "colbert": 12.68592,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 14,
+        "id": 40,
+        "label": 1,
+        "lenTotal": 56,
+        "lenCjk": 50,
+        "dense": 0.653256,
+        "colbert": 9.356676,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 14,
+        "id": 41,
+        "label": 0,
+        "lenTotal": 38,
+        "lenCjk": 34,
+        "dense": 0.683081,
+        "colbert": 9.768579,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 14,
+        "id": 42,
+        "label": 0,
+        "lenTotal": 47,
+        "lenCjk": 45,
+        "dense": 0.632113,
+        "colbert": 9.012934,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 15,
+        "id": 43,
+        "label": 1,
+        "lenTotal": 66,
+        "lenCjk": 61,
+        "dense": 0.68072,
+        "colbert": 13.363496,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 15,
+        "id": 44,
+        "label": 0,
+        "lenTotal": 37,
+        "lenCjk": 34,
+        "dense": 0.651267,
+        "colbert": 12.267069,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 15,
+        "id": 45,
+        "label": 0,
+        "lenTotal": 42,
+        "lenCjk": 39,
+        "dense": 0.552763,
+        "colbert": 10.922504,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 16,
+        "id": 46,
+        "label": 1,
+        "lenTotal": 64,
+        "lenCjk": 62,
+        "dense": 0.70331,
+        "colbert": 11.481413,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 16,
+        "id": 47,
+        "label": 0,
+        "lenTotal": 39,
+        "lenCjk": 36,
+        "dense": 0.600755,
+        "colbert": 9.1528,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 16,
+        "id": 48,
+        "label": 0,
+        "lenTotal": 36,
+        "lenCjk": 34,
+        "dense": 0.729412,
+        "colbert": 11.967785,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 17,
+        "id": 49,
+        "label": 1,
+        "lenTotal": 60,
+        "lenCjk": 55,
+        "dense": 0.790364,
+        "colbert": 10.87196,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 17,
+        "id": 50,
+        "label": 0,
+        "lenTotal": 37,
+        "lenCjk": 34,
+        "dense": 0.718684,
+        "colbert": 9.560575,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 17,
+        "id": 51,
+        "label": 0,
+        "lenTotal": 49,
+        "lenCjk": 45,
+        "dense": 0.602029,
+        "colbert": 8.119846,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 18,
+        "id": 52,
+        "label": 1,
+        "lenTotal": 71,
+        "lenCjk": 64,
+        "dense": 0.681363,
+        "colbert": 10.64805,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 18,
+        "id": 53,
+        "label": 0,
+        "lenTotal": 36,
+        "lenCjk": 33,
+        "dense": 0.511928,
+        "colbert": 7.825573,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 18,
+        "id": 54,
+        "label": 0,
+        "lenTotal": 38,
+        "lenCjk": 35,
+        "dense": 0.61976,
+        "colbert": 8.764227,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 19,
+        "id": 55,
+        "label": 1,
+        "lenTotal": 62,
+        "lenCjk": 57,
+        "dense": 0.735357,
+        "colbert": 15.645841,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 19,
+        "id": 56,
+        "label": 0,
+        "lenTotal": 33,
+        "lenCjk": 29,
+        "dense": 0.598905,
+        "colbert": 13.091242,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 19,
+        "id": 57,
+        "label": 0,
+        "lenTotal": 33,
+        "lenCjk": 31,
+        "dense": 0.725702,
+        "colbert": 15.489409,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 20,
+        "id": 58,
+        "label": 1,
+        "lenTotal": 89,
+        "lenCjk": 84,
+        "dense": 0.708872,
+        "colbert": 13.95723,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 20,
+        "id": 59,
+        "label": 0,
+        "lenTotal": 34,
+        "lenCjk": 31,
+        "dense": 0.512932,
+        "colbert": 9.853626,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 20,
+        "id": 60,
+        "label": 0,
+        "lenTotal": 34,
+        "lenCjk": 32,
+        "dense": 0.54831,
+        "colbert": 10.697141,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 21,
+        "id": 61,
+        "label": 1,
+        "lenTotal": 65,
+        "lenCjk": 58,
+        "dense": 0.770669,
+        "colbert": 15.975669,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 21,
+        "id": 62,
+        "label": 0,
+        "lenTotal": 38,
+        "lenCjk": 36,
+        "dense": 0.600279,
+        "colbert": 12.232137,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 21,
+        "id": 63,
+        "label": 0,
+        "lenTotal": 38,
+        "lenCjk": 35,
+        "dense": 0.50903,
+        "colbert": 10.173141,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 22,
+        "id": 64,
+        "label": 1,
+        "lenTotal": 62,
+        "lenCjk": 56,
+        "dense": 0.761498,
+        "colbert": 12.674611,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 22,
+        "id": 65,
+        "label": 0,
+        "lenTotal": 41,
+        "lenCjk": 38,
+        "dense": 0.586234,
+        "colbert": 8.908334,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 22,
+        "id": 66,
+        "label": 0,
+        "lenTotal": 32,
+        "lenCjk": 29,
+        "dense": 0.447465,
+        "colbert": 7.529699,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 23,
+        "id": 67,
+        "label": 1,
+        "lenTotal": 57,
+        "lenCjk": 51,
+        "dense": 0.49901,
+        "colbert": 10.016237,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 23,
+        "id": 68,
+        "label": 0,
+        "lenTotal": 34,
+        "lenCjk": 30,
+        "dense": 0.41584,
+        "colbert": 8.685814,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 23,
+        "id": 69,
+        "label": 0,
+        "lenTotal": 40,
+        "lenCjk": 35,
+        "dense": 0.421252,
+        "colbert": 8.043057,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 24,
+        "id": 70,
+        "label": 1,
+        "lenTotal": 72,
+        "lenCjk": 64,
+        "dense": 0.440401,
+        "colbert": 5.842523,
+        "isTop1Rerank": false,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 24,
+        "id": 71,
+        "label": 0,
+        "lenTotal": 31,
+        "lenCjk": 25,
+        "dense": 0.391999,
+        "colbert": 4.753638,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 24,
+        "id": 72,
+        "label": 0,
+        "lenTotal": 38,
+        "lenCjk": 34,
+        "dense": 0.412711,
+        "colbert": 5.920503,
+        "isTop1Rerank": true,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 25,
+        "id": 73,
+        "label": 1,
+        "lenTotal": 54,
+        "lenCjk": 42,
+        "dense": 0.672316,
+        "colbert": 13.251508,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 25,
+        "id": 74,
+        "label": 0,
+        "lenTotal": 32,
+        "lenCjk": 28,
+        "dense": 0.595027,
+        "colbert": 11.759811,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 25,
+        "id": 75,
+        "label": 0,
+        "lenTotal": 31,
+        "lenCjk": 25,
+        "dense": 0.583878,
+        "colbert": 12.496477,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 26,
+        "id": 76,
+        "label": 1,
+        "lenTotal": 49,
+        "lenCjk": 41,
+        "dense": 0.551126,
+        "colbert": 9.989609,
+        "isTop1Rerank": true,
+        "isTop1Dense": true
+      },
+      {
+        "groupe": 26,
+        "id": 77,
+        "label": 0,
+        "lenTotal": 33,
+        "lenCjk": 26,
+        "dense": 0.310413,
+        "colbert": 5.847436,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      },
+      {
+        "groupe": 26,
+        "id": 78,
+        "label": 0,
+        "lenTotal": 38,
+        "lenCjk": 31,
+        "dense": 0.408907,
+        "colbert": 6.765183,
+        "isTop1Rerank": false,
+        "isTop1Dense": false
+      }
+    ],
+    "n": 78,
+    "correlations": {
+      "colbert_lenTotal": {
+        "pearson": 0.46357786996240646,
+        "spearman": 0.3647054298775922
+      },
+      "colbert_lenCjk": {
+        "pearson": 0.4578570645597432,
+        "spearman": 0.3559283804111295
+      },
+      "dense_lenTotal": {
+        "pearson": 0.5381640765954251,
+        "spearman": 0.5397868184424623
+      },
+      "dense_lenCjk": {
+        "pearson": 0.5530437746704888,
+        "spearman": 0.5614152854278318
+      }
+    },
+    "meanLengths": {
+      "all78": {
+        "total": 48.8974358974359,
+        "cjk": 43.93589743589744
+      },
+      "pertinents26": {
+        "total": 67.34615384615384,
+        "cjk": 60.34615384615385
+      },
+      "distracteurs52": {
+        "total": 39.67307692307692,
+        "cjk": 35.73076923076923
+      }
+    },
+    "longestIsPertinent": {
+      "total": 26,
+      "cjk": 26,
+      "groupsWhereNotTotal": [],
+      "groupsWhereNotCjk": []
+    },
+    "longestDocWins": {
+      "rerank_total": 22,
+      "rerank_cjk": 22,
+      "dense_total": 23,
+      "dense_cjk": 23,
+      "nGroups": 26
+    },
+    "failTables": {
+      "10": {
+        "query": "数据库里说的「事务」是什么意思？它和普通的一组操作有什么区别？",
+        "queryLenTotal": 31,
+        "queryLenCjk": 27,
+        "top1Rerank": 29,
+        "top1RerankIsPertinent": false,
+        "top1RerankIsLongestTotal": false,
+        "top1RerankIsLongestCjk": false,
+        "longestDocId": 28,
+        "candidates": [
+          {
+            "id": 28,
+            "label": 1,
+            "role": "pertinent",
+            "lenTotal": 96,
+            "lenCjk": 85,
+            "colbert": 13.331955,
+            "dense": 0.695549,
+            "rankColbert": 2,
+            "rankDense": 2,
+            "colbertMargin": -0.8565519999999989,
+            "denseMargin": -0.072376
+          },
+          {
+            "id": 29,
+            "label": 0,
+            "role": "choisi-par-rerank",
+            "lenTotal": 44,
+            "lenCjk": 38,
+            "colbert": 14.188507,
+            "dense": 0.767925,
+            "rankColbert": 1,
+            "rankDense": 1,
+            "colbertMargin": null,
+            "denseMargin": null
+          },
+          {
+            "id": 30,
+            "label": 0,
+            "role": "distracteur",
+            "lenTotal": 43,
+            "lenCjk": 40,
+            "colbert": 10.563759,
+            "dense": 0.573586,
+            "rankColbert": 3,
+            "rankDense": 3,
+            "colbertMargin": null,
+            "denseMargin": null
+          }
+        ],
+        "rerankOrder": [
+          29,
+          28,
+          30
+        ]
+      },
+      "14": {
+        "query": "我已经工作三年了，今年应该有几天带薪年假？",
+        "queryLenTotal": 21,
+        "queryLenCjk": 19,
+        "top1Rerank": 41,
+        "top1RerankIsPertinent": false,
+        "top1RerankIsLongestTotal": false,
+        "top1RerankIsLongestCjk": false,
+        "longestDocId": 40,
+        "candidates": [
+          {
+            "id": 40,
+            "label": 1,
+            "role": "pertinent",
+            "lenTotal": 56,
+            "lenCjk": 50,
+            "colbert": 9.356676,
+            "dense": 0.653256,
+            "rankColbert": 2,
+            "rankDense": 2,
+            "colbertMargin": -0.4119030000000006,
+            "denseMargin": -0.0298250000000001
+          },
+          {
+            "id": 41,
+            "label": 0,
+            "role": "choisi-par-rerank",
+            "lenTotal": 38,
+            "lenCjk": 34,
+            "colbert": 9.768579,
+            "dense": 0.683081,
+            "rankColbert": 1,
+            "rankDense": 1,
+            "colbertMargin": null,
+            "denseMargin": null
+          },
+          {
+            "id": 42,
+            "label": 0,
+            "role": "distracteur",
+            "lenTotal": 47,
+            "lenCjk": 45,
+            "colbert": 9.012934,
+            "dense": 0.632113,
+            "rankColbert": 3,
+            "rankDense": 3,
+            "colbertMargin": null,
+            "denseMargin": null
+          }
+        ],
+        "rerankOrder": [
+          41,
+          40,
+          42
+        ]
+      },
+      "16": {
+        "query": "公司说试用期工资只有正式工资的一半，这样合法吗？",
+        "queryLenTotal": 24,
+        "queryLenCjk": 22,
+        "top1Rerank": 48,
+        "top1RerankIsPertinent": false,
+        "top1RerankIsLongestTotal": false,
+        "top1RerankIsLongestCjk": false,
+        "longestDocId": 46,
+        "candidates": [
+          {
+            "id": 46,
+            "label": 1,
+            "role": "pertinent",
+            "lenTotal": 64,
+            "lenCjk": 62,
+            "colbert": 11.481413,
+            "dense": 0.70331,
+            "rankColbert": 2,
+            "rankDense": 2,
+            "colbertMargin": -0.48637199999999936,
+            "denseMargin": -0.02610199999999996
+          },
+          {
+            "id": 47,
+            "label": 0,
+            "role": "distracteur",
+            "lenTotal": 39,
+            "lenCjk": 36,
+            "colbert": 9.1528,
+            "dense": 0.600755,
+            "rankColbert": 3,
+            "rankDense": 3,
+            "colbertMargin": null,
+            "denseMargin": null
+          },
+          {
+            "id": 48,
+            "label": 0,
+            "role": "choisi-par-rerank",
+            "lenTotal": 36,
+            "lenCjk": 34,
+            "colbert": 11.967785,
+            "dense": 0.729412,
+            "rankColbert": 1,
+            "rankDense": 1,
+            "colbertMargin": null,
+            "denseMargin": null
+          }
+        ],
+        "rerankOrder": [
+          48,
+          46,
+          47
+        ]
+      },
+      "24": {
+        "query": "这次竞标失败，对我们来说是不是只有坏事？",
+        "queryLenTotal": 20,
+        "queryLenCjk": 18,
+        "top1Rerank": 72,
+        "top1RerankIsPertinent": false,
+        "top1RerankIsLongestTotal": false,
+        "top1RerankIsLongestCjk": false,
+        "longestDocId": 70,
+        "candidates": [
+          {
+            "id": 70,
+            "label": 1,
+            "role": "pertinent",
+            "lenTotal": 72,
+            "lenCjk": 64,
+            "colbert": 5.842523,
+            "dense": 0.440401,
+            "rankColbert": 2,
+            "rankDense": 1,
+            "colbertMargin": -0.07798000000000016,
+            "denseMargin": 0.027689999999999992
+          },
+          {
+            "id": 71,
+            "label": 0,
+            "role": "distracteur",
+            "lenTotal": 31,
+            "lenCjk": 25,
+            "colbert": 4.753638,
+            "dense": 0.391999,
+            "rankColbert": 3,
+            "rankDense": 3,
+            "colbertMargin": null,
+            "denseMargin": null
+          },
+          {
+            "id": 72,
+            "label": 0,
+            "role": "choisi-par-rerank",
+            "lenTotal": 38,
+            "lenCjk": 34,
+            "colbert": 5.920503,
+            "dense": 0.412711,
+            "rankColbert": 1,
+            "rankDense": 2,
+            "colbertMargin": null,
+            "denseMargin": null
+          }
+        ],
+        "rerankOrder": [
+          72,
+          70,
+          71
+        ]
+      }
+    }
+  },
+  "3_variantes": {
+    "rrf3": {
+      "zh": {
+        "successAt1": 23,
+        "total": 26,
+        "failures": [
+          10,
+          14,
+          16
+        ],
+        "meanRank": 1.1153846153846154,
+        "meanRank6": 1.115385,
+        "meanMargin": 0.0006686127786074907,
+        "meanMargin6": 0.000669,
+        "meanMarginNorm": 0.4701455323019473,
+        "meanMarginNorm6": 0.470146,
+        "perGroup": [
+          {
+            "groupe": 1,
+            "order": [
+              1,
+              3,
+              2
+            ],
+            "top1": 1,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0002644103648863083,
+            "marginNorm": 0.20388349514563303
+          },
+          {
+            "groupe": 2,
+            "order": [
+              4,
+              5,
+              6
+            ],
+            "top1": 4,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0010492474797075546,
+            "marginNorm": 0.8038585209003214
+          },
+          {
+            "groupe": 3,
+            "order": [
+              7,
+              8,
+              9
+            ],
+            "top1": 7,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0010492474797075546,
+            "marginNorm": 0.8038585209003214
+          },
+          {
+            "groupe": 4,
+            "order": [
+              10,
+              11,
+              12
+            ],
+            "top1": 10,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 5,
+            "order": [
+              13,
+              15,
+              14
+            ],
+            "top1": 13,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 6,
+            "order": [
+              16,
+              18,
+              17
+            ],
+            "top1": 16,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0002644103648863083,
+            "marginNorm": 0.20388349514563303
+          },
+          {
+            "groupe": 7,
+            "order": [
+              19,
+              20,
+              21
+            ],
+            "top1": 19,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 8,
+            "order": [
+              22,
+              24,
+              23
+            ],
+            "top1": 22,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 9,
+            "order": [
+              25,
+              27,
+              26
+            ],
+            "top1": 25,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 10,
+            "order": [
+              29,
+              28,
+              30
+            ],
+            "top1": 29,
+            "success": false,
+            "rankPertinent": 2,
+            "margin": -0.0002644103648863083,
+            "marginNorm": -0.20388349514563303
+          },
+          {
+            "groupe": 11,
+            "order": [
+              31,
+              32,
+              33
+            ],
+            "top1": 31,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 12,
+            "order": [
+              34,
+              35,
+              36
+            ],
+            "top1": 34,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 13,
+            "order": [
+              37,
+              38,
+              39
+            ],
+            "top1": 37,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0010492474797075546,
+            "marginNorm": 0.8038585209003214
+          },
+          {
+            "groupe": 14,
+            "order": [
+              41,
+              40,
+              42
+            ],
+            "top1": 41,
+            "success": false,
+            "rankPertinent": 2,
+            "margin": -0.0002644103648863083,
+            "marginNorm": -0.20388349514563303
+          },
+          {
+            "groupe": 15,
+            "order": [
+              43,
+              44,
+              45
+            ],
+            "top1": 43,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0010492474797075546,
+            "marginNorm": 0.8038585209003214
+          },
+          {
+            "groupe": 16,
+            "order": [
+              48,
+              46,
+              47
+            ],
+            "top1": 48,
+            "success": false,
+            "rankPertinent": 2,
+            "margin": -0.0002644103648863083,
+            "marginNorm": -0.20388349514563303
+          },
+          {
+            "groupe": 17,
+            "order": [
+              49,
+              50,
+              51
+            ],
+            "top1": 49,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 18,
+            "order": [
+              52,
+              54,
+              53
+            ],
+            "top1": 52,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 19,
+            "order": [
+              55,
+              57,
+              56
+            ],
+            "top1": 55,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 20,
+            "order": [
+              58,
+              60,
+              59
+            ],
+            "top1": 58,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 21,
+            "order": [
+              61,
+              62,
+              63
+            ],
+            "top1": 61,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0002644103648863083,
+            "marginNorm": 0.20388349514563303
+          },
+          {
+            "groupe": 22,
+            "order": [
+              64,
+              65,
+              66
+            ],
+            "top1": 64,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 0.5080645161290319
+          },
+          {
+            "groupe": 23,
+            "order": [
+              67,
+              68,
+              69
+            ],
+            "top1": 67,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0010492474797075546,
+            "marginNorm": 0.8038585209003214
+          },
+          {
+            "groupe": 24,
+            "order": [
+              70,
+              72,
+              71
+            ],
+            "top1": 70,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0005204267499349449,
+            "marginNorm": 0.49999999999999667
+          },
+          {
+            "groupe": 25,
+            "order": [
+              73,
+              74,
+              75
+            ],
+            "top1": 73,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0010492474797075546,
+            "marginNorm": 0.8038585209003214
+          },
+          {
+            "groupe": 26,
+            "order": [
+              76,
+              78,
+              77
+            ],
+            "top1": 76,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0010492474797075546,
+            "marginNorm": 0.8038585209003214
+          }
+        ]
+      },
+      "fr": {
+        "successAt1": 5,
+        "total": 5,
+        "failures": [],
+        "meanRank": 1,
+        "meanRank6": 1,
+        "meanMargin": 0.0007932310946589111,
+        "meanMargin6": 0.000793,
+        "meanMarginNorm": 1,
+        "meanMarginNorm6": 1,
+        "perGroup": [
+          {
+            "groupe": "FR-1",
+            "order": [
+              19,
+              20
+            ],
+            "top1": 19,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 1
+          },
+          {
+            "groupe": "FR-2",
+            "order": [
+              21,
+              22
+            ],
+            "top1": 21,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 1
+          },
+          {
+            "groupe": "FR-3",
+            "order": [
+              23,
+              24
+            ],
+            "top1": 23,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 1
+          },
+          {
+            "groupe": "FR-4",
+            "order": [
+              25,
+              26
+            ],
+            "top1": 25,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 1
+          },
+          {
+            "groupe": "FR-5",
+            "order": [
+              27,
+              28
+            ],
+            "top1": 27,
+            "success": true,
+            "rankPertinent": 1,
+            "margin": 0.0007932310946589111,
+            "marginNorm": 1
+          }
+        ]
+      }
+    },
+    "guard": {
+      "0.1": {
+        "zh": {
+          "successAt1": 23,
+          "total": 26,
+          "failures": [
+            10,
+            14,
+            16
+          ],
+          "meanRank": 1.1153846153846154,
+          "meanRank6": 1.115385,
+          "meanMargin": 1.7559242945324849,
+          "meanMargin6": 1.755924,
+          "meanMarginNorm": 0.5317287297785537,
+          "meanMarginNorm6": 0.531729,
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                1,
+                3,
+                2
+              ],
+              "top1": 1,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.5687339999999992,
+              "marginNorm": 0.7252308371088901,
+              "guardMarginNorm": 0.7252308371088901,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 2,
+              "order": [
+                4,
+                5,
+                6
+              ],
+              "top1": 4,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.3142329999999998,
+              "marginNorm": 0.6400187727313078,
+              "guardMarginNorm": 0.6400187727313078,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                8,
+                9
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.9349300000000005,
+              "marginNorm": 0.9679663119900742,
+              "guardMarginNorm": 0.9679663119900742,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 4.3966840000000005,
+              "marginNorm": 0.8169282220212633,
+              "guardMarginNorm": 0.8169282220212633,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 5,
+              "order": [
+                13,
+                15,
+                14
+              ],
+              "top1": 13,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.966819000000001,
+              "marginNorm": 0.35998690847024994,
+              "guardMarginNorm": 0.35998690847024994,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 6,
+              "order": [
+                16,
+                18,
+                17
+              ],
+              "top1": 16,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.429526000000001,
+              "marginNorm": 0.6609925759330024,
+              "guardMarginNorm": 0.6609925759330024,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 7,
+              "order": [
+                19,
+                20,
+                21
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 5.1410550000000015,
+              "marginNorm": 0.5383579326732019,
+              "guardMarginNorm": 0.5383579326732019,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 8,
+              "order": [
+                22,
+                24,
+                23
+              ],
+              "top1": 22,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.2931419999999996,
+              "marginNorm": 0.483426945388365,
+              "guardMarginNorm": 0.483426945388365,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 9,
+              "order": [
+                25,
+                27,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.7173370000000023,
+              "marginNorm": 0.7723171843278565,
+              "guardMarginNorm": 0.7723171843278565,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                28,
+                30
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.8565519999999989,
+              "marginNorm": -0.2363066342818863,
+              "guardMarginNorm": 0.2363066342818863,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 11,
+              "order": [
+                31,
+                32,
+                33
+              ],
+              "top1": 31,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.497153000000001,
+              "marginNorm": 0.4244798528061381,
+              "guardMarginNorm": 0.4244798528061381,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 12,
+              "order": [
+                34,
+                35,
+                36
+              ],
+              "top1": 34,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.31849599999999967,
+              "marginNorm": 0.49892772271488983,
+              "guardMarginNorm": 0.49892772271488983,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 13,
+              "order": [
+                37,
+                38,
+                39
+              ],
+              "top1": 37,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.4580230000000007,
+              "marginNorm": 0.6588397914881772,
+              "guardMarginNorm": 0.6588397914881772,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                40,
+                42
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.4119030000000006,
+              "marginNorm": -0.5451012049308868,
+              "guardMarginNorm": 0.5451012049308868,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 15,
+              "order": [
+                43,
+                44,
+                45
+              ],
+              "top1": 43,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.0964270000000003,
+              "marginNorm": 0.4491727133886553,
+              "guardMarginNorm": 0.4491727133886553,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 16,
+              "order": [
+                48,
+                46,
+                47
+              ],
+              "top1": 48,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.48637199999999936,
+              "marginNorm": -0.17277960628564606,
+              "guardMarginNorm": 0.17277960628564606,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 17,
+              "order": [
+                49,
+                50,
+                51
+              ],
+              "top1": 49,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.3113849999999996,
+              "marginNorm": 0.47650097343351333,
+              "guardMarginNorm": 0.47650097343351333,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 18,
+              "order": [
+                52,
+                54,
+                53
+              ],
+              "top1": 52,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.8838229999999996,
+              "marginNorm": 0.6674360853959129,
+              "guardMarginNorm": 0.6674360853959129,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 19,
+              "order": [
+                55,
+                57,
+                56
+              ],
+              "top1": 55,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033,
+              "guardMarginNorm": 0.06123544243147378,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 20,
+              "order": [
+                58,
+                60,
+                59
+              ],
+              "top1": 58,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.260088999999999,
+              "marginNorm": 0.7944453217220765,
+              "guardMarginNorm": 0.7944453217220765,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 21,
+              "order": [
+                61,
+                62,
+                63
+              ],
+              "top1": 61,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.743532,
+              "marginNorm": 0.6451553529771851,
+              "guardMarginNorm": 0.6451553529771851,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.7662770000000005,
+              "marginNorm": 0.7320391485801895,
+              "guardMarginNorm": 0.7320391485801895,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 23,
+              "order": [
+                67,
+                68,
+                69
+              ],
+              "top1": 67,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.3304229999999997,
+              "marginNorm": 0.6742532358933291,
+              "guardMarginNorm": 0.6742532358933291,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 24,
+              "order": [
+                70,
+                71,
+                72
+              ],
+              "top1": 70,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1,
+              "guardMarginNorm": 0.06682863913134778,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 25,
+              "order": [
+                73,
+                75,
+                74
+              ],
+              "top1": 73,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.7550309999999989,
+              "marginNorm": 0.5061557407435953,
+              "guardMarginNorm": 0.5061557407435953,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.2244259999999993,
+              "marginNorm": 0.7784382738239083,
+              "guardMarginNorm": 0.7784382738239083,
+              "branch": "colbert"
+            }
+          ]
+        },
+        "fr": {
+          "successAt1": 5,
+          "total": 5,
+          "failures": [],
+          "meanRank": 1,
+          "meanRank6": 1,
+          "meanMargin": 2.2000546,
+          "meanMargin6": 2.200055,
+          "meanMarginNorm": 1,
+          "meanMarginNorm6": 1,
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                19,
+                20
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.5980230000000013,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.970992,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.5604969999999998,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                25,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.6612919999999995,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.2094690000000003,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            }
+          ]
+        }
+      },
+      "0.2": {
+        "zh": {
+          "successAt1": 24,
+          "total": 26,
+          "failures": [
+            10,
+            14
+          ],
+          "meanRank": 1.0769230769230769,
+          "meanRank6": 1.076923,
+          "meanMargin": 1.7746309099171003,
+          "meanMargin6": 1.774631,
+          "meanMarginNorm": 0.5383740992510786,
+          "meanMarginNorm6": 0.538374,
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                1,
+                3,
+                2
+              ],
+              "top1": 1,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.5687339999999992,
+              "marginNorm": 0.7252308371088901,
+              "guardMarginNorm": 0.7252308371088901,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 2,
+              "order": [
+                4,
+                5,
+                6
+              ],
+              "top1": 4,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.3142329999999998,
+              "marginNorm": 0.6400187727313078,
+              "guardMarginNorm": 0.6400187727313078,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                8,
+                9
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.9349300000000005,
+              "marginNorm": 0.9679663119900742,
+              "guardMarginNorm": 0.9679663119900742,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 4.3966840000000005,
+              "marginNorm": 0.8169282220212633,
+              "guardMarginNorm": 0.8169282220212633,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 5,
+              "order": [
+                13,
+                15,
+                14
+              ],
+              "top1": 13,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.966819000000001,
+              "marginNorm": 0.35998690847024994,
+              "guardMarginNorm": 0.35998690847024994,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 6,
+              "order": [
+                16,
+                18,
+                17
+              ],
+              "top1": 16,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.429526000000001,
+              "marginNorm": 0.6609925759330024,
+              "guardMarginNorm": 0.6609925759330024,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 7,
+              "order": [
+                19,
+                20,
+                21
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 5.1410550000000015,
+              "marginNorm": 0.5383579326732019,
+              "guardMarginNorm": 0.5383579326732019,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 8,
+              "order": [
+                22,
+                24,
+                23
+              ],
+              "top1": 22,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.2931419999999996,
+              "marginNorm": 0.483426945388365,
+              "guardMarginNorm": 0.483426945388365,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 9,
+              "order": [
+                25,
+                27,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.7173370000000023,
+              "marginNorm": 0.7723171843278565,
+              "guardMarginNorm": 0.7723171843278565,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                28,
+                30
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.8565519999999989,
+              "marginNorm": -0.2363066342818863,
+              "guardMarginNorm": 0.2363066342818863,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 11,
+              "order": [
+                31,
+                32,
+                33
+              ],
+              "top1": 31,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.497153000000001,
+              "marginNorm": 0.4244798528061381,
+              "guardMarginNorm": 0.4244798528061381,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 12,
+              "order": [
+                34,
+                35,
+                36
+              ],
+              "top1": 34,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.31849599999999967,
+              "marginNorm": 0.49892772271488983,
+              "guardMarginNorm": 0.49892772271488983,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 13,
+              "order": [
+                37,
+                38,
+                39
+              ],
+              "top1": 37,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.4580230000000007,
+              "marginNorm": 0.6588397914881772,
+              "guardMarginNorm": 0.6588397914881772,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                40,
+                42
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.4119030000000006,
+              "marginNorm": -0.5451012049308868,
+              "guardMarginNorm": 0.5451012049308868,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 15,
+              "order": [
+                43,
+                44,
+                45
+              ],
+              "top1": 43,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.0964270000000003,
+              "marginNorm": 0.4491727133886553,
+              "guardMarginNorm": 0.4491727133886553,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 16,
+              "order": [
+                46,
+                48,
+                47
+              ],
+              "top1": 46,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0,
+              "guardMarginNorm": 0.17277960628564606,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 17,
+              "order": [
+                49,
+                50,
+                51
+              ],
+              "top1": 49,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.3113849999999996,
+              "marginNorm": 0.47650097343351333,
+              "guardMarginNorm": 0.47650097343351333,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 18,
+              "order": [
+                52,
+                54,
+                53
+              ],
+              "top1": 52,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.8838229999999996,
+              "marginNorm": 0.6674360853959129,
+              "guardMarginNorm": 0.6674360853959129,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 19,
+              "order": [
+                55,
+                57,
+                56
+              ],
+              "top1": 55,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033,
+              "guardMarginNorm": 0.06123544243147378,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 20,
+              "order": [
+                58,
+                60,
+                59
+              ],
+              "top1": 58,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.260088999999999,
+              "marginNorm": 0.7944453217220765,
+              "guardMarginNorm": 0.7944453217220765,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 21,
+              "order": [
+                61,
+                62,
+                63
+              ],
+              "top1": 61,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.743532,
+              "marginNorm": 0.6451553529771851,
+              "guardMarginNorm": 0.6451553529771851,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.7662770000000005,
+              "marginNorm": 0.7320391485801895,
+              "guardMarginNorm": 0.7320391485801895,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 23,
+              "order": [
+                67,
+                68,
+                69
+              ],
+              "top1": 67,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.3304229999999997,
+              "marginNorm": 0.6742532358933291,
+              "guardMarginNorm": 0.6742532358933291,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 24,
+              "order": [
+                70,
+                71,
+                72
+              ],
+              "top1": 70,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1,
+              "guardMarginNorm": 0.06682863913134778,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 25,
+              "order": [
+                73,
+                75,
+                74
+              ],
+              "top1": 73,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.7550309999999989,
+              "marginNorm": 0.5061557407435953,
+              "guardMarginNorm": 0.5061557407435953,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.2244259999999993,
+              "marginNorm": 0.7784382738239083,
+              "guardMarginNorm": 0.7784382738239083,
+              "branch": "colbert"
+            }
+          ]
+        },
+        "fr": {
+          "successAt1": 5,
+          "total": 5,
+          "failures": [],
+          "meanRank": 1,
+          "meanRank6": 1,
+          "meanMargin": 2.2000546,
+          "meanMargin6": 2.200055,
+          "meanMarginNorm": 1,
+          "meanMarginNorm6": 1,
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                19,
+                20
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.5980230000000013,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.970992,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.5604969999999998,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                25,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.6612919999999995,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.2094690000000003,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            }
+          ]
+        }
+      },
+      "0.5": {
+        "zh": {
+          "successAt1": 25,
+          "total": 26,
+          "failures": [
+            14
+          ],
+          "meanRank": 1.0384615384615385,
+          "meanRank6": 1.038462,
+          "meanMargin": 1.4814216384080114,
+          "meanMargin6": 1.481422,
+          "meanMarginNorm": 0.5800715645866648,
+          "meanMarginNorm6": 0.580072,
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                1,
+                3,
+                2
+              ],
+              "top1": 1,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.5687339999999992,
+              "marginNorm": 0.7252308371088901,
+              "guardMarginNorm": 0.7252308371088901,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 2,
+              "order": [
+                4,
+                5,
+                6
+              ],
+              "top1": 4,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.3142329999999998,
+              "marginNorm": 0.6400187727313078,
+              "guardMarginNorm": 0.6400187727313078,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                8,
+                9
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.9349300000000005,
+              "marginNorm": 0.9679663119900742,
+              "guardMarginNorm": 0.9679663119900742,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 4.3966840000000005,
+              "marginNorm": 0.8169282220212633,
+              "guardMarginNorm": 0.8169282220212633,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 5,
+              "order": [
+                13,
+                15,
+                14
+              ],
+              "top1": 13,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033,
+              "guardMarginNorm": 0.35998690847024994,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 6,
+              "order": [
+                16,
+                18,
+                17
+              ],
+              "top1": 16,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.429526000000001,
+              "marginNorm": 0.6609925759330024,
+              "guardMarginNorm": 0.6609925759330024,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 7,
+              "order": [
+                19,
+                20,
+                21
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 5.1410550000000015,
+              "marginNorm": 0.5383579326732019,
+              "guardMarginNorm": 0.5383579326732019,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 8,
+              "order": [
+                22,
+                24,
+                23
+              ],
+              "top1": 22,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033,
+              "guardMarginNorm": 0.483426945388365,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 9,
+              "order": [
+                25,
+                27,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.7173370000000023,
+              "marginNorm": 0.7723171843278565,
+              "guardMarginNorm": 0.7723171843278565,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 10,
+              "order": [
+                28,
+                29,
+                30
+              ],
+              "top1": 28,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0,
+              "guardMarginNorm": 0.2363066342818863,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 11,
+              "order": [
+                31,
+                32,
+                33
+              ],
+              "top1": 31,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033,
+              "guardMarginNorm": 0.4244798528061381,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 12,
+              "order": [
+                34,
+                35,
+                36
+              ],
+              "top1": 34,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033,
+              "guardMarginNorm": 0.49892772271488983,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 13,
+              "order": [
+                37,
+                38,
+                39
+              ],
+              "top1": 37,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.4580230000000007,
+              "marginNorm": 0.6588397914881772,
+              "guardMarginNorm": 0.6588397914881772,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                40,
+                42
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.4119030000000006,
+              "marginNorm": -0.5451012049308868,
+              "guardMarginNorm": 0.5451012049308868,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 15,
+              "order": [
+                43,
+                44,
+                45
+              ],
+              "top1": 43,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1,
+              "guardMarginNorm": 0.4491727133886553,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 16,
+              "order": [
+                46,
+                48,
+                47
+              ],
+              "top1": 46,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0,
+              "marginNorm": 0,
+              "guardMarginNorm": 0.17277960628564606,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 17,
+              "order": [
+                49,
+                50,
+                51
+              ],
+              "top1": 49,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033,
+              "guardMarginNorm": 0.47650097343351333,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 18,
+              "order": [
+                52,
+                54,
+                53
+              ],
+              "top1": 52,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.8838229999999996,
+              "marginNorm": 0.6674360853959129,
+              "guardMarginNorm": 0.6674360853959129,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 19,
+              "order": [
+                55,
+                57,
+                56
+              ],
+              "top1": 55,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0005288207297726097,
+              "marginNorm": 0.508064516129033,
+              "guardMarginNorm": 0.06123544243147378,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 20,
+              "order": [
+                58,
+                60,
+                59
+              ],
+              "top1": 58,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.260088999999999,
+              "marginNorm": 0.7944453217220765,
+              "guardMarginNorm": 0.7944453217220765,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 21,
+              "order": [
+                61,
+                62,
+                63
+              ],
+              "top1": 61,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.743532,
+              "marginNorm": 0.6451553529771851,
+              "guardMarginNorm": 0.6451553529771851,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.7662770000000005,
+              "marginNorm": 0.7320391485801895,
+              "guardMarginNorm": 0.7320391485801895,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 23,
+              "order": [
+                67,
+                68,
+                69
+              ],
+              "top1": 67,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.3304229999999997,
+              "marginNorm": 0.6742532358933291,
+              "guardMarginNorm": 0.6742532358933291,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 24,
+              "order": [
+                70,
+                71,
+                72
+              ],
+              "top1": 70,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0007848371148212532,
+              "marginNorm": 1,
+              "guardMarginNorm": 0.06682863913134778,
+              "branch": "rrf"
+            },
+            {
+              "groupe": 25,
+              "order": [
+                73,
+                75,
+                74
+              ],
+              "top1": 73,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.7550309999999989,
+              "marginNorm": 0.5061557407435953,
+              "guardMarginNorm": 0.5061557407435953,
+              "branch": "colbert"
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.2244259999999993,
+              "marginNorm": 0.7784382738239083,
+              "guardMarginNorm": 0.7784382738239083,
+              "branch": "colbert"
+            }
+          ]
+        },
+        "fr": {
+          "successAt1": 5,
+          "total": 5,
+          "failures": [],
+          "meanRank": 1,
+          "meanRank6": 1,
+          "meanMargin": 2.2000546,
+          "meanMargin6": 2.200055,
+          "meanMarginNorm": 1,
+          "meanMarginNorm6": 1,
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                19,
+                20
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.5980230000000013,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 2.970992,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 1.5604969999999998,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                25,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.6612919999999995,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 3.2094690000000003,
+              "marginNorm": 1,
+              "guardMarginNorm": 1,
+              "branch": "colbert"
+            }
+          ]
+        }
+      }
+    },
+    "meanq": {
+      "zh": {
+        "agg": {
+          "successAt1": 22,
+          "total": 26,
+          "failures": [
+            10,
+            14,
+            16,
+            24
+          ],
+          "meanRank": 1.1538461538461537,
+          "meanRank6": 1.153846,
+          "meanMargin": 0.07578757713062438,
+          "meanMargin6": 0.075788,
+          "meanMarginNorm": 0.47351112543898033,
+          "meanMarginNorm6": 0.473511,
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                1,
+                3,
+                2
+              ],
+              "top1": 1,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.025851545454545377,
+              "marginNorm": 0.7252308371088904
+            },
+            {
+              "groupe": 2,
+              "order": [
+                4,
+                5,
+                6
+              ],
+              "top1": 4,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.08571233333333333,
+              "marginNorm": 0.6400187727313078
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                8,
+                9
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.1630516666666667,
+              "marginNorm": 0.9679663119900743
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.23140442105263154,
+              "marginNorm": 0.8169282220212633
+            },
+            {
+              "groupe": 5,
+              "order": [
+                13,
+                15,
+                14
+              ],
+              "top1": 13,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.04394631818181827,
+              "marginNorm": 0.3599869084702502
+            },
+            {
+              "groupe": 6,
+              "order": [
+                16,
+                18,
+                17
+              ],
+              "top1": 16,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.06215330434782618,
+              "marginNorm": 0.6609925759330022
+            },
+            {
+              "groupe": 7,
+              "order": [
+                19,
+                20,
+                21
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.1512075,
+              "marginNorm": 0.5383579326732018
+            },
+            {
+              "groupe": 8,
+              "order": [
+                22,
+                24,
+                23
+              ],
+              "top1": 22,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.07397232258064512,
+              "marginNorm": 0.4834269453883649
+            },
+            {
+              "groupe": 9,
+              "order": [
+                25,
+                27,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.06967530769230779,
+              "marginNorm": 0.7723171843278565
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                28,
+                30
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.02763070967741932,
+              "marginNorm": -0.23630663428188628
+            },
+            {
+              "groupe": 11,
+              "order": [
+                31,
+                32,
+                33
+              ],
+              "top1": 31,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.09604434615384616,
+              "marginNorm": 0.42447985280613804
+            },
+            {
+              "groupe": 12,
+              "order": [
+                34,
+                35,
+                36
+              ],
+              "top1": 34,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.012739840000000002,
+              "marginNorm": 0.49892772271489044
+            },
+            {
+              "groupe": 13,
+              "order": [
+                37,
+                38,
+                39
+              ],
+              "top1": 37,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.05027665517241375,
+              "marginNorm": 0.6588397914881768
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                40,
+                42
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.019614428571428588,
+              "marginNorm": -0.5451012049308865
+            },
+            {
+              "groupe": 15,
+              "order": [
+                43,
+                44,
+                45
+              ],
+              "top1": 43,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.04983759090909101,
+              "marginNorm": 0.44917271338865594
+            },
+            {
+              "groupe": 16,
+              "order": [
+                48,
+                46,
+                47
+              ],
+              "top1": 48,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.020265499999999936,
+              "marginNorm": -0.17277960628564576
+            },
+            {
+              "groupe": 17,
+              "order": [
+                49,
+                50,
+                51
+              ],
+              "top1": 49,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.08742566666666662,
+              "marginNorm": 0.47650097343351333
+            },
+            {
+              "groupe": 18,
+              "order": [
+                52,
+                54,
+                53
+              ],
+              "top1": 52,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.08562831818181815,
+              "marginNorm": 0.6674360853959128
+            },
+            {
+              "groupe": 19,
+              "order": [
+                55,
+                57,
+                56
+              ],
+              "top1": 55,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.00504619354838709,
+              "marginNorm": 0.0612354424314735
+            },
+            {
+              "groupe": 20,
+              "order": [
+                58,
+                60,
+                59
+              ],
+              "top1": 58,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.1253880384615384,
+              "marginNorm": 0.7944453217220763
+            },
+            {
+              "groupe": 21,
+              "order": [
+                61,
+                62,
+                63
+              ],
+              "top1": 61,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.16276226086956525,
+              "marginNorm": 0.6451553529771852
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.20923761111111117,
+              "marginNorm": 0.7320391485801896
+            },
+            {
+              "groupe": 23,
+              "order": [
+                67,
+                68,
+                69
+              ],
+              "top1": 67,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.05784447826086958,
+              "marginNorm": 0.6742532358933295
+            },
+            {
+              "groupe": 24,
+              "order": [
+                72,
+                70,
+                71
+              ],
+              "top1": 72,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.0038990000000000413,
+              "marginNorm": -0.06682863913134833
+            },
+            {
+              "groupe": 25,
+              "order": [
+                73,
+                75,
+                74
+              ],
+              "top1": 73,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.03145962499999988,
+              "marginNorm": 0.5061557407435942
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.16122129999999996,
+              "marginNorm": 0.7784382738239084
+            }
+          ]
+        },
+        "ordersIdentical": [
+          {
+            "groupe": 1,
+            "identical": true,
+            "queryLen": 22
+          },
+          {
+            "groupe": 2,
+            "identical": true,
+            "queryLen": 27
+          },
+          {
+            "groupe": 3,
+            "identical": true,
+            "queryLen": 18
+          },
+          {
+            "groupe": 4,
+            "identical": true,
+            "queryLen": 19
+          },
+          {
+            "groupe": 5,
+            "identical": true,
+            "queryLen": 22
+          },
+          {
+            "groupe": 6,
+            "identical": true,
+            "queryLen": 23
+          },
+          {
+            "groupe": 7,
+            "identical": true,
+            "queryLen": 34
+          },
+          {
+            "groupe": 8,
+            "identical": true,
+            "queryLen": 31
+          },
+          {
+            "groupe": 9,
+            "identical": true,
+            "queryLen": 39
+          },
+          {
+            "groupe": 10,
+            "identical": true,
+            "queryLen": 31
+          },
+          {
+            "groupe": 11,
+            "identical": true,
+            "queryLen": 26
+          },
+          {
+            "groupe": 12,
+            "identical": true,
+            "queryLen": 25
+          },
+          {
+            "groupe": 13,
+            "identical": true,
+            "queryLen": 29
+          },
+          {
+            "groupe": 14,
+            "identical": true,
+            "queryLen": 21
+          },
+          {
+            "groupe": 15,
+            "identical": true,
+            "queryLen": 22
+          },
+          {
+            "groupe": 16,
+            "identical": true,
+            "queryLen": 24
+          },
+          {
+            "groupe": 17,
+            "identical": true,
+            "queryLen": 15
+          },
+          {
+            "groupe": 18,
+            "identical": true,
+            "queryLen": 22
+          },
+          {
+            "groupe": 19,
+            "identical": true,
+            "queryLen": 31
+          },
+          {
+            "groupe": 20,
+            "identical": true,
+            "queryLen": 26
+          },
+          {
+            "groupe": 21,
+            "identical": true,
+            "queryLen": 23
+          },
+          {
+            "groupe": 22,
+            "identical": true,
+            "queryLen": 18
+          },
+          {
+            "groupe": 23,
+            "identical": true,
+            "queryLen": 23
+          },
+          {
+            "groupe": 24,
+            "identical": true,
+            "queryLen": 20
+          },
+          {
+            "groupe": 25,
+            "identical": true,
+            "queryLen": 24
+          },
+          {
+            "groupe": 26,
+            "identical": true,
+            "queryLen": 20
+          }
+        ],
+        "allIdentical": true
+      },
+      "fr": {
+        "agg": {
+          "successAt1": 5,
+          "total": 5,
+          "failures": [],
+          "meanRank": 1,
+          "meanRank6": 1,
+          "meanMargin": 0.043491087379037945,
+          "meanMargin6": 0.043491,
+          "meanMarginNorm": 1,
+          "meanMarginNorm6": 1,
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                19,
+                20
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.04996198076923078,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.05941984,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.03184687755102039,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                25,
+                26
+              ],
+              "top1": 25,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.01787275675675673,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.05835398181818183,
+              "marginNorm": 1
+            }
+          ]
+        },
+        "ordersIdentical": [
+          {
+            "groupe": "FR-1",
+            "identical": true,
+            "queryLen": 52
+          },
+          {
+            "groupe": "FR-2",
+            "identical": true,
+            "queryLen": 50
+          },
+          {
+            "groupe": "FR-3",
+            "identical": true,
+            "queryLen": 49
+          },
+          {
+            "groupe": "FR-4",
+            "identical": true,
+            "queryLen": 37
+          },
+          {
+            "groupe": "FR-5",
+            "identical": true,
+            "queryLen": 55
+          }
+        ],
+        "allIdentical": true
+      }
+    }
+  },
+  "4_proxy_normalisation": {
+    "zh": {
+      "colbert_sqrt_charsTotal": {
+        "invalid": false,
+        "agg": {
+          "successAt1": 5,
+          "total": 26,
+          "failures": [
+            1,
+            2,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25
+          ],
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                2,
+                3,
+                1
+              ],
+              "top1": 2,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.21801927074248462,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 2,
+              "order": [
+                5,
+                4,
+                6
+              ],
+              "top1": 5,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.14376724098744598,
+              "marginNorm": -0.8750104531616755
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                9,
+                8
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.3502238203415796,
+              "marginNorm": 0.8623369911783474
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.2443691447832541,
+              "marginNorm": 0.6615456796329542
+            },
+            {
+              "groupe": 5,
+              "order": [
+                15,
+                13,
+                14
+              ],
+              "top1": 15,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.01626077103578094,
+              "marginNorm": -0.12281606757378818
+            },
+            {
+              "groupe": 6,
+              "order": [
+                18,
+                16,
+                17
+              ],
+              "top1": 18,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.3402492323054276,
+              "marginNorm": -0.7711013494179603
+            },
+            {
+              "groupe": 7,
+              "order": [
+                19,
+                20,
+                21
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.18944597407365293,
+              "marginNorm": 0.4319276156689599
+            },
+            {
+              "groupe": 8,
+              "order": [
+                24,
+                22,
+                23
+              ],
+              "top1": 24,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.13968149630756121,
+              "marginNorm": -0.3221150500788138
+            },
+            {
+              "groupe": 9,
+              "order": [
+                27,
+                26,
+                25
+              ],
+              "top1": 27,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.6081901052695744,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                30,
+                28
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.7783109522377176,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 11,
+              "order": [
+                32,
+                31,
+                33
+              ],
+              "top1": 32,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.15552178912302606,
+              "marginNorm": -0.2720463400935372
+            },
+            {
+              "groupe": 12,
+              "order": [
+                35,
+                36,
+                34
+              ],
+              "top1": 35,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.25077380826466267,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 13,
+              "order": [
+                38,
+                39,
+                37
+              ],
+              "top1": 38,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.5069563447733252,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                42,
+                40
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.33433434384203564,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 15,
+              "order": [
+                44,
+                45,
+                43
+              ],
+              "top1": 44,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.3717610734685932,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 16,
+              "order": [
+                48,
+                47,
+                46
+              ],
+              "top1": 48,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.5594542083333331,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 17,
+              "order": [
+                50,
+                49,
+                51
+              ],
+              "top1": 50,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.16818484736914363,
+              "marginNorm": -0.4084428224163567
+            },
+            {
+              "groupe": 18,
+              "order": [
+                54,
+                53,
+                52
+              ],
+              "top1": 54,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.15805431549949378,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 19,
+              "order": [
+                57,
+                56,
+                55
+              ],
+              "top1": 57,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.7093362168343023,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 20,
+              "order": [
+                60,
+                59,
+                58
+              ],
+              "top1": 60,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.3550811254938053,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 21,
+              "order": [
+                62,
+                61,
+                63
+              ],
+              "top1": 62,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.002776783306136954,
+              "marginNorm": -0.008313392495935459
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.21842917373783788,
+              "marginNorm": 0.7840189641499173
+            },
+            {
+              "groupe": 23,
+              "order": [
+                68,
+                67,
+                69
+              ],
+              "top1": 68,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.16292181155778485,
+              "marginNorm": -0.747739333779976
+            },
+            {
+              "groupe": 24,
+              "order": [
+                72,
+                71,
+                70
+              ],
+              "top1": 72,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.2718844717125478,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 25,
+              "order": [
+                75,
+                74,
+                73
+              ],
+              "top1": 75,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.4411316968329113,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.32962939953032433,
+              "marginNorm": 0.8055871905650075
+            }
+          ]
+        },
+        "flipsVsRaw": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25
+        ],
+        "top1FlipsVsRRF": [
+          {
+            "groupe": 1,
+            "rrfTop1": 1,
+            "proxyTop1": 2
+          },
+          {
+            "groupe": 2,
+            "rrfTop1": 4,
+            "proxyTop1": 5
+          },
+          {
+            "groupe": 5,
+            "rrfTop1": 13,
+            "proxyTop1": 15
+          },
+          {
+            "groupe": 6,
+            "rrfTop1": 16,
+            "proxyTop1": 18
+          },
+          {
+            "groupe": 8,
+            "rrfTop1": 22,
+            "proxyTop1": 24
+          },
+          {
+            "groupe": 9,
+            "rrfTop1": 25,
+            "proxyTop1": 27
+          },
+          {
+            "groupe": 10,
+            "rrfTop1": 28,
+            "proxyTop1": 29
+          },
+          {
+            "groupe": 11,
+            "rrfTop1": 31,
+            "proxyTop1": 32
+          },
+          {
+            "groupe": 12,
+            "rrfTop1": 34,
+            "proxyTop1": 35
+          },
+          {
+            "groupe": 13,
+            "rrfTop1": 37,
+            "proxyTop1": 38
+          },
+          {
+            "groupe": 14,
+            "rrfTop1": 40,
+            "proxyTop1": 41
+          },
+          {
+            "groupe": 15,
+            "rrfTop1": 43,
+            "proxyTop1": 44
+          },
+          {
+            "groupe": 16,
+            "rrfTop1": 46,
+            "proxyTop1": 48
+          },
+          {
+            "groupe": 17,
+            "rrfTop1": 49,
+            "proxyTop1": 50
+          },
+          {
+            "groupe": 18,
+            "rrfTop1": 52,
+            "proxyTop1": 54
+          },
+          {
+            "groupe": 19,
+            "rrfTop1": 55,
+            "proxyTop1": 57
+          },
+          {
+            "groupe": 20,
+            "rrfTop1": 58,
+            "proxyTop1": 60
+          },
+          {
+            "groupe": 21,
+            "rrfTop1": 61,
+            "proxyTop1": 62
+          },
+          {
+            "groupe": 23,
+            "rrfTop1": 67,
+            "proxyTop1": 68
+          },
+          {
+            "groupe": 24,
+            "rrfTop1": 70,
+            "proxyTop1": 72
+          },
+          {
+            "groupe": 25,
+            "rrfTop1": 73,
+            "proxyTop1": 75
+          }
+        ]
+      },
+      "colbert_charsTotal": {
+        "invalid": false,
+        "agg": {
+          "successAt1": 2,
+          "total": 26,
+          "failures": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                2,
+                3,
+                1
+              ],
+              "top1": 2,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.07480458562367867,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 2,
+              "order": [
+                5,
+                6,
+                4
+              ],
+              "top1": 5,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.08240765956715906,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                9,
+                8
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.036552682692307714,
+              "marginNorm": 0.6522379944469594
+            },
+            {
+              "groupe": 4,
+              "order": [
+                11,
+                12,
+                10
+              ],
+              "top1": 11,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.016852429545454517,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 5,
+              "order": [
+                14,
+                15,
+                13
+              ],
+              "top1": 14,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.026611440170940193,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 6,
+              "order": [
+                18,
+                17,
+                16
+              ],
+              "top1": 18,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.14010232102272724,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 7,
+              "order": [
+                21,
+                20,
+                19
+              ],
+              "top1": 21,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.05359632198865533,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 8,
+              "order": [
+                24,
+                23,
+                22
+              ],
+              "top1": 24,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.07826102651515154,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 9,
+              "order": [
+                27,
+                26,
+                25
+              ],
+              "top1": 27,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.21783363520749663,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                30,
+                28
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.18359153693181815,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 11,
+              "order": [
+                32,
+                31,
+                33
+              ],
+              "top1": 32,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.08076419034994697,
+              "marginNorm": -0.8560986625640192
+            },
+            {
+              "groupe": 12,
+              "order": [
+                35,
+                36,
+                34
+              ],
+              "top1": 35,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.07402109767441861,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 13,
+              "order": [
+                38,
+                39,
+                37
+              ],
+              "top1": 38,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.16294445340838024,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                42,
+                40
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.08998436842105267,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 15,
+              "order": [
+                44,
+                45,
+                43
+              ],
+              "top1": 44,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.12906519328419325,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 16,
+              "order": [
+                48,
+                47,
+                46
+              ],
+              "top1": 48,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.15304139409722223,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 17,
+              "order": [
+                50,
+                49,
+                51
+              ],
+              "top1": 50,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.07719458558558562,
+              "marginNorm": -0.8328903046034456
+            },
+            {
+              "groupe": 18,
+              "order": [
+                54,
+                53,
+                52
+              ],
+              "top1": 54,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.08066501742031135,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 19,
+              "order": [
+                57,
+                56,
+                55
+              ],
+              "top1": 57,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.21702375610948194,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 20,
+              "order": [
+                60,
+                59,
+                58
+              ],
+              "top1": 60,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.15779898512888305,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 21,
+              "order": [
+                62,
+                63,
+                61
+              ],
+              "top1": 62,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.07611881902834006,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 22,
+              "order": [
+                66,
+                65,
+                64
+              ],
+              "top1": 66,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.030873884072580626,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 23,
+              "order": [
+                68,
+                69,
+                67
+              ],
+              "top1": 68,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.07974166150670794,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 24,
+              "order": [
+                72,
+                71,
+                70
+              ],
+              "top1": 72,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.07465655774853801,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 25,
+              "order": [
+                75,
+                74,
+                73
+              ],
+              "top1": 75,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.15771386499402634,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.025838439849624056,
+              "marginNorm": 0.9686554579521334
+            }
+          ]
+        },
+        "flipsVsRaw": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "top1FlipsVsRRF": [
+          {
+            "groupe": 1,
+            "rrfTop1": 1,
+            "proxyTop1": 2
+          },
+          {
+            "groupe": 2,
+            "rrfTop1": 4,
+            "proxyTop1": 5
+          },
+          {
+            "groupe": 4,
+            "rrfTop1": 10,
+            "proxyTop1": 11
+          },
+          {
+            "groupe": 5,
+            "rrfTop1": 13,
+            "proxyTop1": 14
+          },
+          {
+            "groupe": 6,
+            "rrfTop1": 16,
+            "proxyTop1": 18
+          },
+          {
+            "groupe": 7,
+            "rrfTop1": 19,
+            "proxyTop1": 21
+          },
+          {
+            "groupe": 8,
+            "rrfTop1": 22,
+            "proxyTop1": 24
+          },
+          {
+            "groupe": 9,
+            "rrfTop1": 25,
+            "proxyTop1": 27
+          },
+          {
+            "groupe": 10,
+            "rrfTop1": 28,
+            "proxyTop1": 29
+          },
+          {
+            "groupe": 11,
+            "rrfTop1": 31,
+            "proxyTop1": 32
+          },
+          {
+            "groupe": 12,
+            "rrfTop1": 34,
+            "proxyTop1": 35
+          },
+          {
+            "groupe": 13,
+            "rrfTop1": 37,
+            "proxyTop1": 38
+          },
+          {
+            "groupe": 14,
+            "rrfTop1": 40,
+            "proxyTop1": 41
+          },
+          {
+            "groupe": 15,
+            "rrfTop1": 43,
+            "proxyTop1": 44
+          },
+          {
+            "groupe": 16,
+            "rrfTop1": 46,
+            "proxyTop1": 48
+          },
+          {
+            "groupe": 17,
+            "rrfTop1": 49,
+            "proxyTop1": 50
+          },
+          {
+            "groupe": 18,
+            "rrfTop1": 52,
+            "proxyTop1": 54
+          },
+          {
+            "groupe": 19,
+            "rrfTop1": 55,
+            "proxyTop1": 57
+          },
+          {
+            "groupe": 20,
+            "rrfTop1": 58,
+            "proxyTop1": 60
+          },
+          {
+            "groupe": 21,
+            "rrfTop1": 61,
+            "proxyTop1": 62
+          },
+          {
+            "groupe": 22,
+            "rrfTop1": 64,
+            "proxyTop1": 66
+          },
+          {
+            "groupe": 23,
+            "rrfTop1": 67,
+            "proxyTop1": 68
+          },
+          {
+            "groupe": 24,
+            "rrfTop1": 70,
+            "proxyTop1": 72
+          },
+          {
+            "groupe": 25,
+            "rrfTop1": 73,
+            "proxyTop1": 75
+          }
+        ]
+      },
+      "colbert_sqrt_charsCjk": {
+        "invalid": false,
+        "agg": {
+          "successAt1": 6,
+          "total": 26,
+          "failures": [
+            1,
+            2,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            23,
+            24,
+            25
+          ],
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                2,
+                3,
+                1
+              ],
+              "top1": 2,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.209107931854148,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 2,
+              "order": [
+                5,
+                4,
+                6
+              ],
+              "top1": 5,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.12843250777873116,
+              "marginNorm": -0.7721483443685426
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                9,
+                8
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.38395049558402294,
+              "marginNorm": 0.8578507055253503
+            },
+            {
+              "groupe": 4,
+              "order": [
+                10,
+                11,
+                12
+              ],
+              "top1": 10,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.31160522559901005,
+              "marginNorm": 0.709980430721384
+            },
+            {
+              "groupe": 5,
+              "order": [
+                13,
+                15,
+                14
+              ],
+              "top1": 13,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.06446478079711526,
+              "marginNorm": 0.2736253888388241
+            },
+            {
+              "groupe": 6,
+              "order": [
+                18,
+                16,
+                17
+              ],
+              "top1": 18,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.34057883371871833,
+              "marginNorm": -0.7567653843081115
+            },
+            {
+              "groupe": 7,
+              "order": [
+                20,
+                19,
+                21
+              ],
+              "top1": 20,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.12488266226062272,
+              "marginNorm": -0.2299970642898263
+            },
+            {
+              "groupe": 8,
+              "order": [
+                24,
+                22,
+                23
+              ],
+              "top1": 24,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.15404917123355255,
+              "marginNorm": -0.3786349752566777
+            },
+            {
+              "groupe": 9,
+              "order": [
+                27,
+                26,
+                25
+              ],
+              "top1": 27,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.575448555729364,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                30,
+                28
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.855626218379911,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 11,
+              "order": [
+                32,
+                31,
+                33
+              ],
+              "top1": 32,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.02933071313990321,
+              "marginNorm": -0.05614339433963512
+            },
+            {
+              "groupe": 12,
+              "order": [
+                35,
+                36,
+                34
+              ],
+              "top1": 35,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.2678830868599802,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 13,
+              "order": [
+                38,
+                39,
+                37
+              ],
+              "top1": 38,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.5849566552781513,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                42,
+                40
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.35206366755973995,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 15,
+              "order": [
+                44,
+                45,
+                43
+              ],
+              "top1": 44,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.39276464450979476,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 16,
+              "order": [
+                48,
+                47,
+                46
+              ],
+              "top1": 48,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.5943172856481018,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 17,
+              "order": [
+                50,
+                49,
+                51
+              ],
+              "top1": 50,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.17365029830766754,
+              "marginNorm": -0.4046001407316578
+            },
+            {
+              "groupe": 18,
+              "order": [
+                54,
+                53,
+                52
+              ],
+              "top1": 54,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.15041849769130855,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 19,
+              "order": [
+                57,
+                56,
+                55
+              ],
+              "top1": 57,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.7096377158617555,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 20,
+              "order": [
+                60,
+                59,
+                58
+              ],
+              "top1": 60,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.36814659303291153,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 21,
+              "order": [
+                61,
+                62,
+                63
+              ],
+              "top1": 61,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.059018608937650985,
+              "marginNorm": 0.15607879236353153
+            },
+            {
+              "groupe": 22,
+              "order": [
+                64,
+                65,
+                66
+              ],
+              "top1": 64,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.2485935369209471,
+              "marginNorm": 0.8413035554733143
+            },
+            {
+              "groupe": 23,
+              "order": [
+                68,
+                67,
+                69
+              ],
+              "top1": 68,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.18325170056427975,
+              "marginNorm": -0.809842557018937
+            },
+            {
+              "groupe": 24,
+              "order": [
+                72,
+                71,
+                70
+              ],
+              "top1": 72,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.2850425128319789,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 25,
+              "order": [
+                75,
+                74,
+                73
+              ],
+              "top1": 75,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.45454332355053984,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                78,
+                77
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.345052081344873,
+              "marginNorm": 0.8347934551644882
+            }
+          ]
+        },
+        "flipsVsRaw": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          23,
+          24,
+          25
+        ],
+        "top1FlipsVsRRF": [
+          {
+            "groupe": 1,
+            "rrfTop1": 1,
+            "proxyTop1": 2
+          },
+          {
+            "groupe": 2,
+            "rrfTop1": 4,
+            "proxyTop1": 5
+          },
+          {
+            "groupe": 6,
+            "rrfTop1": 16,
+            "proxyTop1": 18
+          },
+          {
+            "groupe": 7,
+            "rrfTop1": 19,
+            "proxyTop1": 20
+          },
+          {
+            "groupe": 8,
+            "rrfTop1": 22,
+            "proxyTop1": 24
+          },
+          {
+            "groupe": 9,
+            "rrfTop1": 25,
+            "proxyTop1": 27
+          },
+          {
+            "groupe": 10,
+            "rrfTop1": 28,
+            "proxyTop1": 29
+          },
+          {
+            "groupe": 11,
+            "rrfTop1": 31,
+            "proxyTop1": 32
+          },
+          {
+            "groupe": 12,
+            "rrfTop1": 34,
+            "proxyTop1": 35
+          },
+          {
+            "groupe": 13,
+            "rrfTop1": 37,
+            "proxyTop1": 38
+          },
+          {
+            "groupe": 14,
+            "rrfTop1": 40,
+            "proxyTop1": 41
+          },
+          {
+            "groupe": 15,
+            "rrfTop1": 43,
+            "proxyTop1": 44
+          },
+          {
+            "groupe": 16,
+            "rrfTop1": 46,
+            "proxyTop1": 48
+          },
+          {
+            "groupe": 17,
+            "rrfTop1": 49,
+            "proxyTop1": 50
+          },
+          {
+            "groupe": 18,
+            "rrfTop1": 52,
+            "proxyTop1": 54
+          },
+          {
+            "groupe": 19,
+            "rrfTop1": 55,
+            "proxyTop1": 57
+          },
+          {
+            "groupe": 20,
+            "rrfTop1": 58,
+            "proxyTop1": 60
+          },
+          {
+            "groupe": 23,
+            "rrfTop1": 67,
+            "proxyTop1": 68
+          },
+          {
+            "groupe": 24,
+            "rrfTop1": 70,
+            "proxyTop1": 72
+          },
+          {
+            "groupe": 25,
+            "rrfTop1": 73,
+            "proxyTop1": 75
+          }
+        ]
+      },
+      "colbert_charsCjk": {
+        "invalid": false,
+        "agg": {
+          "successAt1": 2,
+          "total": 26,
+          "failures": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "perGroup": [
+            {
+              "groupe": 1,
+              "order": [
+                2,
+                3,
+                1
+              ],
+              "top1": 2,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.07606622500000004,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 2,
+              "order": [
+                5,
+                6,
+                4
+              ],
+              "top1": 5,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.08198909790209788,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 3,
+              "order": [
+                7,
+                9,
+                8
+              ],
+              "top1": 7,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.04547956589147287,
+              "marginNorm": 0.6663263973359955
+            },
+            {
+              "groupe": 4,
+              "order": [
+                11,
+                10,
+                12
+              ],
+              "top1": 11,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.0032378719772403752,
+              "marginNorm": -0.21497255555512046
+            },
+            {
+              "groupe": 5,
+              "order": [
+                15,
+                13,
+                14
+              ],
+              "top1": 15,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.0034556440071555894,
+              "marginNorm": -0.36193405572599674
+            },
+            {
+              "groupe": 6,
+              "order": [
+                18,
+                17,
+                16
+              ],
+              "top1": 18,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.14641802549019606,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 7,
+              "order": [
+                20,
+                21,
+                19
+              ],
+              "top1": 20,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.12947557846153845,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 8,
+              "order": [
+                24,
+                23,
+                22
+              ],
+              "top1": 24,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.08794967045454544,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 9,
+              "order": [
+                27,
+                26,
+                25
+              ],
+              "top1": 27,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.22373684217171713,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 10,
+              "order": [
+                29,
+                30,
+                28
+              ],
+              "top1": 29,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.21653523374613,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 11,
+              "order": [
+                32,
+                31,
+                33
+              ],
+              "top1": 32,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.05635705059523807,
+              "marginNorm": -0.6991155229005751
+            },
+            {
+              "groupe": 12,
+              "order": [
+                36,
+                35,
+                34
+              ],
+              "top1": 36,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.08625131756756757,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 13,
+              "order": [
+                38,
+                39,
+                37
+              ],
+              "top1": 38,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.1930140857142857,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 14,
+              "order": [
+                41,
+                42,
+                40
+              ],
+              "top1": 41,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.10017762705882355,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 15,
+              "order": [
+                44,
+                45,
+                43
+              ],
+              "top1": 44,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.14172244214079074,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 16,
+              "order": [
+                48,
+                47,
+                46
+              ],
+              "top1": 48,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.16680959582542693,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 17,
+              "order": [
+                50,
+                49,
+                51
+              ],
+              "top1": 50,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.08352138235294118,
+              "marginNorm": -0.8289769316031725
+            },
+            {
+              "groupe": 18,
+              "order": [
+                54,
+                53,
+                52
+              ],
+              "top1": 54,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.0840307044642857,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 19,
+              "order": [
+                57,
+                56,
+                55
+              ],
+              "top1": 57,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.22516991624221844,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 20,
+              "order": [
+                60,
+                59,
+                58
+              ],
+              "top1": 60,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.16812815625000002,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 21,
+              "order": [
+                62,
+                63,
+                61
+              ],
+              "top1": 62,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.06433901436781608,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 22,
+              "order": [
+                66,
+                65,
+                64
+              ],
+              "top1": 66,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.033312453817733984,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 23,
+              "order": [
+                68,
+                69,
+                67
+              ],
+              "top1": 68,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.09313032941176472,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 24,
+              "order": [
+                71,
+                72,
+                70
+              ],
+              "top1": 71,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.09885609812499999,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 25,
+              "order": [
+                75,
+                74,
+                73
+              ],
+              "top1": 75,
+              "success": false,
+              "rankPertinent": 3,
+              "margin": -0.1843469847619048,
+              "marginNorm": -1
+            },
+            {
+              "groupe": 26,
+              "order": [
+                76,
+                77,
+                78
+              ],
+              "top1": 76,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.01874761538461539,
+              "marginNorm": 0.7375929985723171
+            }
+          ]
+        },
+        "flipsVsRaw": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "top1FlipsVsRRF": [
+          {
+            "groupe": 1,
+            "rrfTop1": 1,
+            "proxyTop1": 2
+          },
+          {
+            "groupe": 2,
+            "rrfTop1": 4,
+            "proxyTop1": 5
+          },
+          {
+            "groupe": 4,
+            "rrfTop1": 10,
+            "proxyTop1": 11
+          },
+          {
+            "groupe": 5,
+            "rrfTop1": 13,
+            "proxyTop1": 15
+          },
+          {
+            "groupe": 6,
+            "rrfTop1": 16,
+            "proxyTop1": 18
+          },
+          {
+            "groupe": 7,
+            "rrfTop1": 19,
+            "proxyTop1": 20
+          },
+          {
+            "groupe": 8,
+            "rrfTop1": 22,
+            "proxyTop1": 24
+          },
+          {
+            "groupe": 9,
+            "rrfTop1": 25,
+            "proxyTop1": 27
+          },
+          {
+            "groupe": 10,
+            "rrfTop1": 28,
+            "proxyTop1": 29
+          },
+          {
+            "groupe": 11,
+            "rrfTop1": 31,
+            "proxyTop1": 32
+          },
+          {
+            "groupe": 12,
+            "rrfTop1": 34,
+            "proxyTop1": 36
+          },
+          {
+            "groupe": 13,
+            "rrfTop1": 37,
+            "proxyTop1": 38
+          },
+          {
+            "groupe": 14,
+            "rrfTop1": 40,
+            "proxyTop1": 41
+          },
+          {
+            "groupe": 15,
+            "rrfTop1": 43,
+            "proxyTop1": 44
+          },
+          {
+            "groupe": 16,
+            "rrfTop1": 46,
+            "proxyTop1": 48
+          },
+          {
+            "groupe": 17,
+            "rrfTop1": 49,
+            "proxyTop1": 50
+          },
+          {
+            "groupe": 18,
+            "rrfTop1": 52,
+            "proxyTop1": 54
+          },
+          {
+            "groupe": 19,
+            "rrfTop1": 55,
+            "proxyTop1": 57
+          },
+          {
+            "groupe": 20,
+            "rrfTop1": 58,
+            "proxyTop1": 60
+          },
+          {
+            "groupe": 21,
+            "rrfTop1": 61,
+            "proxyTop1": 62
+          },
+          {
+            "groupe": 22,
+            "rrfTop1": 64,
+            "proxyTop1": 66
+          },
+          {
+            "groupe": 23,
+            "rrfTop1": 67,
+            "proxyTop1": 68
+          },
+          {
+            "groupe": 24,
+            "rrfTop1": 70,
+            "proxyTop1": 71
+          },
+          {
+            "groupe": 25,
+            "rrfTop1": 73,
+            "proxyTop1": 75
+          }
+        ]
+      }
+    },
+    "fr": {
+      "colbert_sqrt_charsTotal": {
+        "invalid": false,
+        "agg": {
+          "successAt1": 4,
+          "total": 5,
+          "failures": [
+            "FR-4"
+          ],
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                19,
+                20
+              ],
+              "top1": 19,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.10334517083216577,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.2500362966136185,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.09389303439051622,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                26,
+                25
+              ],
+              "top1": 26,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.04481438386865466,
+              "marginNorm": -1
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.30473228758792714,
+              "marginNorm": 1
+            }
+          ]
+        },
+        "flipsVsRaw": [
+          "FR-4"
+        ],
+        "top1FlipsVsRRF": [
+          {
+            "groupe": "FR-4",
+            "rrfTop1": 25,
+            "proxyTop1": 26
+          }
+        ]
+      },
+      "colbert_charsTotal": {
+        "invalid": false,
+        "agg": {
+          "successAt1": 3,
+          "total": 5,
+          "failures": [
+            "FR-1",
+            "FR-4"
+          ],
+          "perGroup": [
+            {
+              "groupe": "FR-1",
+              "order": [
+                20,
+                19
+              ],
+              "top1": 20,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.007877786111487844,
+              "marginNorm": -1
+            },
+            {
+              "groupe": "FR-2",
+              "order": [
+                21,
+                22
+              ],
+              "top1": 21,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.017921044962686566,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-3",
+              "order": [
+                23,
+                24
+              ],
+              "top1": 23,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.0009832079831932766,
+              "marginNorm": 1
+            },
+            {
+              "groupe": "FR-4",
+              "order": [
+                26,
+                25
+              ],
+              "top1": 26,
+              "success": false,
+              "rankPertinent": 2,
+              "margin": -0.01999837931034483,
+              "marginNorm": -1
+            },
+            {
+              "groupe": "FR-5",
+              "order": [
+                27,
+                28
+              ],
+              "top1": 27,
+              "success": true,
+              "rankPertinent": 1,
+              "margin": 0.02795780096385543,
+              "marginNorm": 1
+            }
+          ]
+        },
+        "flipsVsRaw": [
+          "FR-1",
+          "FR-4"
+        ],
+        "top1FlipsVsRRF": [
+          {
+            "groupe": "FR-1",
+            "rrfTop1": 19,
+            "proxyTop1": 20
+          },
+          {
+            "groupe": "FR-4",
+            "rrfTop1": 25,
+            "proxyTop1": 26
+          }
+        ]
+      },
+      "colbert_sqrt_charsCjk": {
+        "invalid": true,
+        "raison": "division par zéro : au moins un document a 0 caractère dans cette définition de longueur (textes FR sans caractère CJK)",
+        "groupesInvalides": [
+          "FR-1",
+          "FR-2",
+          "FR-3",
+          "FR-4",
+          "FR-5"
+        ],
+        "successAt1": null
+      },
+      "colbert_charsCjk": {
+        "invalid": true,
+        "raison": "division par zéro : au moins un document a 0 caractère dans cette définition de longueur (textes FR sans caractère CJK)",
+        "groupesInvalides": [
+          "FR-1",
+          "FR-2",
+          "FR-3",
+          "FR-4",
+          "FR-5"
+        ],
+        "successAt1": null
+      }
+    }
+  },
+  "5_anatomie_echecs": {
+    "10": {
+      "query": "数据库里说的「事务」是什么意思？它和普通的一组操作有什么区别？",
+      "queryLenTotal": 31,
+      "queryLenCjk": 27,
+      "candidates": [
+        {
+          "id": 28,
+          "label": 1,
+          "text80": "数据库事务是一组操作的集合，具有ACID四个特性：原子性保证全部成功或全部回滚，一致性、隔离性和持久性保证数据在并发和故障下仍然可靠；普通的一组操作没有这种要么",
+          "lenTotal": 96,
+          "lenCjk": 85,
+          "dense": 0.695549,
+          "sparse": 0.373702,
+          "rrf": 0.032522,
+          "colbert": 13.331955,
+          "charOverlapRatio": 0.6666666666666666,
+          "bigramOverlapRatio": 0.4,
+          "rankColbert": 2
+        },
+        {
+          "id": 29,
+          "label": 0,
+          "text80": "把多条SQL语句写进一个脚本一次发送给数据库执行，也叫事务，主要好处是减少网络往返次数。",
+          "lenTotal": 44,
+          "lenCjk": 38,
+          "dense": 0.767925,
+          "sparse": 0.219573,
+          "rrf": 0.032522,
+          "colbert": 14.188507,
+          "charOverlapRatio": 0.2916666666666667,
+          "bigramOverlapRatio": 0.12,
+          "rankColbert": 1
+        },
+        {
+          "id": 30,
+          "label": 0,
+          "text80": "数据库备份就是把数据复制到另一个存储位置，发生灾难时可以用备份文件恢复数据，减少损失。",
+          "lenTotal": 43,
+          "lenCjk": 40,
+          "dense": 0.573586,
+          "sparse": 0.086576,
+          "rrf": 0.031746,
+          "colbert": 10.563759,
+          "charOverlapRatio": 0.20833333333333334,
+          "bigramOverlapRatio": 0.08,
+          "rankColbert": 3
+        }
+      ]
+    },
+    "14": {
+      "query": "我已经工作三年了，今年应该有几天带薪年假？",
+      "queryLenTotal": 21,
+      "queryLenCjk": 19,
+      "candidates": [
+        {
+          "id": 40,
+          "label": 1,
+          "text80": "职工累计工作已满一年不满十年的，年休假为五天；已满十年不满二十年的，年休假为十天；已满二十年的，年休假为十五天。",
+          "lenTotal": 56,
+          "lenCjk": 50,
+          "dense": 0.653256,
+          "sparse": 0.367262,
+          "rrf": 0.032522,
+          "colbert": 9.356676,
+          "charOverlapRatio": 0.35294117647058826,
+          "bigramOverlapRatio": 0.05555555555555555,
+          "rankColbert": 2
+        },
+        {
+          "id": 41,
+          "label": 0,
+          "text80": "元旦、春节、清明节等法定节假日不计入年休假天数，年休假应当连续或者分段安排。",
+          "lenTotal": 38,
+          "lenCjk": 34,
+          "dense": 0.683081,
+          "sparse": 0.199164,
+          "rrf": 0.032522,
+          "colbert": 9.768579,
+          "charOverlapRatio": 0.23529411764705882,
+          "bigramOverlapRatio": 0,
+          "rankColbert": 1
+        },
+        {
+          "id": 42,
+          "label": 0,
+          "text80": "员工离职时如果还有未休完的年休假，公司应当按照其日工资收入的百分之三百支付未休年休假工资报酬。",
+          "lenTotal": 47,
+          "lenCjk": 45,
+          "dense": 0.632113,
+          "sparse": 0.149174,
+          "rrf": 0.031746,
+          "colbert": 9.012934,
+          "charOverlapRatio": 0.35294117647058826,
+          "bigramOverlapRatio": 0,
+          "rankColbert": 3
+        }
+      ]
+    },
+    "16": {
+      "query": "公司说试用期工资只有正式工资的一半，这样合法吗？",
+      "queryLenTotal": 24,
+      "queryLenCjk": 22,
+      "candidates": [
+        {
+          "id": 46,
+          "label": 1,
+          "text80": "劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并且不得低于用人单位所在地的最低工资标准。",
+          "lenTotal": 64,
+          "lenCjk": 62,
+          "dense": 0.70331,
+          "sparse": 0.432106,
+          "rrf": 0.032522,
+          "colbert": 11.481413,
+          "charOverlapRatio": 0.35,
+          "bigramOverlapRatio": 0.2,
+          "rankColbert": 2
+        },
+        {
+          "id": 47,
+          "label": 0,
+          "text80": "试用期的长短由劳动合同期限决定：合同期限三年以上的，试用期最长不得超过六个月。",
+          "lenTotal": 39,
+          "lenCjk": 36,
+          "dense": 0.600755,
+          "sparse": 0.273553,
+          "rrf": 0.031746,
+          "colbert": 9.1528,
+          "charOverlapRatio": 0.25,
+          "bigramOverlapRatio": 0.1,
+          "rankColbert": 3
+        },
+        {
+          "id": 48,
+          "label": 0,
+          "text80": "只要员工本人书面同意，公司就可以与员工约定低于正式工资标准的试用期工资。",
+          "lenTotal": 36,
+          "lenCjk": 34,
+          "dense": 0.729412,
+          "sparse": 0.306765,
+          "rrf": 0.032522,
+          "colbert": 11.967785,
+          "charOverlapRatio": 0.55,
+          "bigramOverlapRatio": 0.35,
+          "rankColbert": 1
+        }
+      ]
+    },
+    "24": {
+      "query": "这次竞标失败，对我们来说是不是只有坏事？",
+      "queryLenTotal": 20,
+      "queryLenCjk": 18,
+      "candidates": [
+        {
+          "id": 70,
+          "label": 1,
+          "text80": "「塞翁失马，焉知非福」讲的是边塞老人丢了马，邻居来安慰他，他却说这未必不是福气，后来走失的马果然带回了一匹骏马；祸与福在一定条件下可以互相转化。",
+          "lenTotal": 72,
+          "lenCjk": 64,
+          "dense": 0.440401,
+          "sparse": 0,
+          "rrf": 0.032787,
+          "colbert": 5.842523,
+          "charOverlapRatio": 0.35294117647058826,
+          "bigramOverlapRatio": 0.058823529411764705,
+          "rankColbert": 2
+        },
+        {
+          "id": 71,
+          "label": 0,
+          "text80": "「破釜沉舟」出自项羽的故事，比喻下定决心、不留退路、拼死一搏。",
+          "lenTotal": 31,
+          "lenCjk": 25,
+          "dense": 0.391999,
+          "sparse": 0,
+          "rrf": 0.032002,
+          "colbert": 4.753638,
+          "charOverlapRatio": 0.11764705882352941,
+          "bigramOverlapRatio": 0,
+          "rankColbert": 3
+        },
+        {
+          "id": 72,
+          "label": 0,
+          "text80": "「祸不单行」指不幸的事往往接二连三地发生，提醒人们在遭遇挫折时更要小心防范。",
+          "lenTotal": 38,
+          "lenCjk": 34,
+          "dense": 0.412711,
+          "sparse": 0,
+          "rrf": 0.032002,
+          "colbert": 5.920503,
+          "charOverlapRatio": 0.17647058823529413,
+          "bigramOverlapRatio": 0,
+          "rankColbert": 1
+        }
+      ]
+    }
+  }
+}

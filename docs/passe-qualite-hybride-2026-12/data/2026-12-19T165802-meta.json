@@ -1,0 +1,27 @@
+﻿{
+    "generatedAt":  "2026-12-19T16:59:10.1108914+01:00",
+    "hostname":  "THOMAS",
+    "port":  8858,
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "appJarSha256":  "05f4fd3e75d239a31132edea23c1f3dccc279291c5757513e96e86f9306171e8",
+    "modelSha256":  {
+                        "model_quantized_onnx":  "16de7ea1146ca427e14938ec3e9abfdcaff0e6ac76434cd693ac35d761250bcb",
+                        "sentencepiece_bpe_model":  "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+                        "tokenizer_json":  "249df0778f236f6ece390de0de746838ef25b9d6954b68c2ee71249e0a9d8fd4"
+                    },
+    "javaArgs":  "-Xms256m -Xmx1g -XX:MaxDirectMemorySize=512m -XX:MaxMetaspaceSize=256m -XX:+ExitOnOutOfMemoryError -Djava.awt.headless=true --enable-native-access=ALL-UNNAMED -Djingembed.model.dir=C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.models -Dquarkus.http.port=8858 -jar C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "java":  "openjdk version \"25.0.3\" 2026-04-21 LTS",
+    "gitCommit":  "ced14e3cc7595750c25319df4c17e1be0ae383d3",
+    "gitTagV023":  "v0.2.3",
+    "tagCommit":  "53b3d9c5f4d31c15fabb77e78c02202406b3901f",
+    "srcDiffTagToHead":  "",
+    "runs":  "sonde,variantes-zh,variantes-fr",
+    "results":  [
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-19T165802-sonde.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-19T165802-variantes-zh.json",
+                    "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-qualite-hybride-2026-12\\data\\2026-12-19T165802-variantes-fr.json"
+                ],
+    "determinisme":  "classement deterministe (memes vecteurs -\u003e memes rangs) : 1 execution par banc",
+    "command":  "java \u003cflags production\u003e -Djingembed.model.dir=\u003crepo\u003e\\.models -Dquarkus.http.port=8858 -jar target\\quarkus-app\\quarkus-run.jar ; node campagne/sonde-multivector.mjs ; node campagne/eval-zh-variants.mjs --src banc-zh|v9-rag"
+}

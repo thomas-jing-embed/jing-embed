@@ -1,0 +1,245 @@
+{
+  "titre": "Sources de la revue de litterature 03 (agent litterature, mission Champion)",
+  "date_consultation": "2026-12-19",
+  "convention_types": {
+    "papier-primaire": "Publication scientifique (arXiv/ACM/ACL/PMLR) — source primaire",
+    "code-source": "Code ou documentation officielle du projet concerne (repo de l'auteur du modele)",
+    "source-secondaire": "Benchmark tiers, blog, model card tierce, reimplementation, doc communautaire",
+    "introuvable": "Aucune source trouvee a la date indiquee"
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://arxiv.org/html/2004.12832v2",
+      "date_acces": "2026-12-19",
+      "type": "papier-primaire",
+      "citation": "Khattab & Zaharia, « ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT », SIGIR 2020 (DOI 10.1145/3397271.3401075). Eq. 3 : somme MaxSim sur les tokens de requete ; filtrage ponctuation document-only ; L2 par token ; aucune normalisation de longueur ; aucune mention de biais de verbosite."
+    },
+    {
+      "id": "S02",
+      "url": "https://arxiv.org/html/2112.01488v3",
+      "date_acces": "2026-12-19",
+      "type": "papier-primaire",
+      "citation": "Santhanam, Khattab, Saad-Falcon, Potts, Zaharia, « ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction », NAACL 2022. Eq. 1 identique a ColBERT v1 (somme, pas de normalisation) ; v2 change supervision et compression, pas le score."
+    },
+    {
+      "id": "S03",
+      "url": "https://raw.githubusercontent.com/stanford-futuredata/ColBERT/main/colbert/modeling/colbert.py",
+      "date_acces": "2026-12-19",
+      "type": "code-source",
+      "citation": "Repo officiel Stanford ColBERT : colbert_score_reduce = max puis sum, sans normalisation ; skiplist ponctuation applique dans doc() uniquement (query() : skiplist=[])."
+    },
+    {
+      "id": "S04",
+      "url": "https://raw.githubusercontent.com/stanford-futuredata/ColBERT/main/colbert/infra/config/settings.py",
+      "date_acces": "2026-12-19",
+      "type": "code-source",
+      "citation": "Repo officiel Stanford ColBERT, parametres par defaut : query_maxlen=32, doc_maxlen=220, mask_punctuation=True."
+    },
+    {
+      "id": "S05",
+      "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/master/FlagEmbedding/inference/embedder/encoder_only/m3.py",
+      "date_acces": "2026-12-19",
+      "type": "code-source",
+      "citation": "FlagEmbedding master (layout actuel), M3Embedder.colbert_score : torch.sum(scores)/q_reps.size(0) = moyenne par token de requete ; compute_score delegue a compute_colbert_score(..., q_mask)."
+    },
+    {
+      "id": "S06",
+      "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/master/research/BGE_M3/modeling.py",
+      "date_acces": "2026-12-19",
+      "type": "code-source",
+      "citation": "FlagEmbedding, BGEM3Model.colbert_score : max sur j puis scores.sum(1) / q_mask[:, 1:].sum(-1, keepdim=True), puis /temperature (1.0 par defaut). Somme MaxSim divisee par |q| effectif."
+    },
+    {
+      "id": "S07",
+      "url": "https://raw.githubusercontent.com/helena-intel/FlagEmbedding/master/FlagEmbedding/bge_m3.py",
+      "date_acces": "2026-12-19",
+      "type": "code-source",
+      "citation": "Miroir fidele du fichier FlagEmbedding/bge_m3.py de la release BGE-M3 : BGEM3FlagModel.colbert_score = torch.sum(scores)/q_reps.size(0) ; compute_score appelle le colbert_score interne du modele avec q_mask."
+    },
+    {
+      "id": "S08",
+      "url": "https://huggingface.co/BAAI/bge-m3/raw/main/README.md",
+      "date_acces": "2026-12-19",
+      "type": "code-source",
+      "citation": "README officiel BAAI/bge-m3 : exemples colbert_score (~0,78 pour ~7 tokens requete, coherent avec une moyenne) et compute_score ; aucune mention d'export ONNX dans le README."
+    },
+    {
+      "id": "S09",
+      "url": "https://ar5iv.labs.arxiv.org/html/2603.26259",
+      "date_acces": "2026-12-19",
+      "type": "papier-primaire",
+      "citation": "Edy, Conti, Mace (Illuin), « Working Notes on Late Interaction Dynamics », LIR Workshop @ ECIR 2026 (arXiv:2603.26259). Biais de longueur monotone des encodeurs causaux multi-vecteurs ; les bidirectionnels restent sensibles aux longueurs extremes (degradation nDCG@10 significative) ; pas de remede prescrit."
+    },
+    {
+      "id": "S10",
+      "url": "https://dl.acm.org/doi/10.1145/3734947.3734954",
+      "date_acces": "2026-12-19",
+      "type": "papier-primaire",
+      "citation": "Podder, Paik, Mitra, « Learning Query Token Importance for Effective Document Retrieval with Verbose Queries », FIRE 2024. ColBERT traite tous les tokens de requete a importance egale et se degrade avec des requetes verboses ; remede : ponderation apprise des tokens."
+    },
+    {
+      "id": "S11",
+      "url": "https://dl.acm.org/doi/10.1145/243199.243206",
+      "date_acces": "2026-12-19",
+      "type": "papier-primaire",
+      "citation": "Singhal, Buckley, Mitra, « Pivoted Document Length Normalization », SIGIR 1996. Ancrage IR classique du biais de longueur des documents et du remede par normalisation pivotee (base de BM25)."
+    },
+    {
+      "id": "S12",
+      "url": "https://huggingface.co/blog/k21993/spike-hijacking",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Blog Hugging Face « MaxSim, Explained: Why One Line of Text Can Hijack ColPali » : mecanisme du noise floor — similarite parasite ~0 +/- 0,09 par token de requete, plus elevee pour les documents longs."
+    },
+    {
+      "id": "S13",
+      "url": "https://raw.githubusercontent.com/huggingface/sentence-transformers/refs/heads/main/sentence_transformers/util/similarity.py",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "sentence-transformers, similarite MaxSim/MeanMaxSim : length_normalize=False par defaut (somme brute) ; option MeanMaxSim (div. par |q| reel) ; « Rankings within a query are unchanged »."
+    },
+    {
+      "id": "S14",
+      "url": "https://github.com/huggingface/sentence-transformers/blob/main/sentence_transformers/multi_vector_encoder/scoring/colbert.py",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "sentence-transformers, scoring ColBERT : parametre length_normalize (MeanMaxSim) documente, defaut False."
+    },
+    {
+      "id": "S15",
+      "url": "https://huggingface.co/gpahal/bge-m3-onnx-int8",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Model card gpahal/bge-m3-onnx-int8 : usage et export (Optimum, O2) ; AUCUNE mesure de qualite ni parite int8/fp32 documentee."
+    },
+    {
+      "id": "S16",
+      "url": "https://zilliztech.github.io/memsearch/home/embedding-evaluation/",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Benchmark memsearch (Zilliz), 955 chunks / 2172 requetes bilingues : gpahal int8 zh R@5 0,776 vs 0,783 PyTorch fp32 (-1,1 %) ; tete DENSE uniquement, aucune mesure ColBERT/sparse."
+    },
+    {
+      "id": "S17",
+      "url": "https://huggingface.co/a-ivanovitch/bge-m3-onnx",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Model card a-ivanovitch/bge-m3-onnx : fp32 3 tetes valide vs FlagEmbedding (dense cosine 1,000000 ; ColBERT MaxSim Delta rel 0,0000 % avec CLS fix ; sparse Jaccard 0,963) ; leur int8 dynamique refuse : dense cosine 0,985 et reranker top-1 overlap 0,625."
+    },
+    {
+      "id": "S18",
+      "url": "https://huggingface.co/aapot/bge-m3-onnx",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Model card aapot/bge-m3-onnx (cree 2024-02-16) : export Optimum O2, model.onnx + model.onnx.data (~2,29 Go, fp32), « outputs dense, sparse and ColBERT embedding representations all at once »."
+    },
+    {
+      "id": "S19",
+      "url": "https://huggingface.co/api/models/BAAI/bge-m3/tree/main/onnx",
+      "date_acces": "2026-12-19",
+      "type": "code-source",
+      "citation": "API Hugging Face, dossier onnx/ du repo officiel BAAI/bge-m3 : model.onnx (724 923 B) + model.onnx_data (2 266 820 608 B, fp32) + tokenizer ; non documente dans le README, tetes exposees non documentees."
+    },
+    {
+      "id": "S20",
+      "url": "https://huggingface.co/onnx-community/bge-m3-ONNX",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "onnx-community/bge-m3-ONNX : conversion automatique transformers.js (pipeline sentence-similarity) — dense uniquement, pas de tetes sparse/ColBERT."
+    },
+    {
+      "id": "S21",
+      "url": "https://pypi.org/project/bge-m3-lite/",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "bge-m3-lite (PyPI) : inference CPU onnxruntime, « All three BGE-M3 outputs are supported and match the official PyTorch implementation (FlagEmbedding) to fp32 precision »."
+    },
+    {
+      "id": "S22",
+      "url": "https://pgxn.org/dist/pg_maxsim/0.2.0/",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "pg_maxsim (PGXN) : quantification int8 a echelle fixe des vecteurs ColBERTv2 = -0,0002 nDCG@10 sur BEIR SciFact, 98,2 % de top-10 conserves (quantification des SORTIES, pas PTQ des poids)."
+    },
+    {
+      "id": "S23",
+      "url": "https://github.com/ddickmann/colsearch/blob/916cb12ad06431f25b97fb4350e75cd0dd80f556/docs/posts/sub-2-bit-late-interaction.md",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Blog technique colsearch : int8 par-vecteur = -0,0 a -0,3 pt NDCG@10 vs FP16 sur BEIR (quantification des sorties)."
+    },
+    {
+      "id": "S24",
+      "url": "https://proceedings.mlr.press/v306/salla26a.html",
+      "date_acces": "2026-12-19",
+      "type": "papier-primaire",
+      "citation": "CrossQ (ICML 2026, PMLR v306) : « ranking depends critically on preserving scores of sparse 'winner' tokens » — argument de fragilite de MaxSim aux erreurs de quantification (pas une mesure PTQ int8)."
+    },
+    {
+      "id": "S25",
+      "url": "https://aclanthology.org/2022.acl-long.51.pdf",
+      "date_acces": "2026-12-19",
+      "type": "papier-primaire",
+      "citation": "ACL 2022 (long.51) : quantification produit (PQ) des vecteurs ColBERT avec pertes moderees selon le schema et correlation Kendall tau mesuree (compression de stockage, pas PTQ int8 des poids)."
+    },
+    {
+      "id": "S26",
+      "url": "https://dl.acm.org/doi/10.1145/1571941.1572114",
+      "date_acces": "2026-12-19",
+      "type": "papier-primaire",
+      "citation": "Cormack, Clarke, Buttcher, « Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods », SIGIR 2009, pp. 758-759. PDF auteur : https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf (PDF non analysable par notre outil)."
+    },
+    {
+      "id": "S27",
+      "url": "https://raw.githubusercontent.com/ai-engineering-curriculum/rag-engineer-learning/refs/heads/main/lessons/mod-106-hybrid-retrieval-fusion-query-rewriting/02-reciprocal-rank-fusion.md",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Cours communautaire rag-engineer-learning : « The Cormack paper used k=60 and demonstrated that value works across many collections; it remains the industry default »."
+    },
+    {
+      "id": "S28",
+      "url": "https://pkg.go.dev/go.kenn.io/kit@v0.29.0/search/rrf",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Package Go rrf : « The constant 60 is common in the literature » ; egalites departagees par ordre de liste puis position."
+    },
+    {
+      "id": "S29",
+      "url": "https://gitlab.com/jy9726/mathamr-plus/-/commit/5816bbcabf0aca6a9f3c2618cf5daba7c85ffba7",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Repo tiers mathamr-plus : argument (theorie des valeurs extremes) qu'un max sur |d| similarites croit comme sqrt(2 ln |d|), que les corrections lineaire/sqrt sur-corrigent — piste faible, non validee."
+    },
+    {
+      "id": "S30",
+      "url": "https://github.com/superlinked/sie/blob/main/packages/sie_server/src/sie_server/adapters/bge_m3_score_mixin.py",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "superlinked/sie : mode colbert « ColBERT-style MaxSim ..., normalized by query length (matches FlagEmbedding's colbert_score) » — reconnaissance tierce de la normalisation |q| de FlagEmbedding."
+    },
+    {
+      "id": "S31",
+      "url": "https://mdproctor.github.io/notes/mdp02-baking-three-heads-into-one-graph/",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Notes techniques mdproctor : les exports 3-tetes existants (dont aapot) exposent une sortie sparse per-token ; la logique custom (dense CLS, scatter sparse, projection ColBERT) ne survit pas a l'export standard."
+    },
+    {
+      "id": "S32",
+      "url": "https://github.com/justsearch-app/justsearch/blob/a07eb770d626ed707748b9ce0d42ddda29816290/docs/tempdocs/249-open-source-investigation.md",
+      "date_acces": "2026-12-19",
+      "type": "source-secondaire",
+      "citation": "Doc tierce relayant des benchmarks Vespa : « Compressed int8 ColBERT is at parity or better than full-precision on trec-covid » — source faible, a recouper."
+    }
+  ],
+  "introuvables_2026-12-19": [
+    "Mesure de qualite ou parite int8/fp32 dans la model card de gpahal/bge-m3-onnx-int8 (aucune donnee de qualite documentee)",
+    "Papier primaire mesurant la degradation de tetes ColBERT/late-interaction par PTQ int8 des POIDS de l'encodeur",
+    "Travaux publies dedies au RRF a 3 listes",
+    "Traitement theorique des egalites RRF dans la litterature",
+    "Export ONNX documente de BAAI/bge-m3 sur ModelScope",
+    "Repo Hugging Face gpahal/bge-m3-onnx (fp32, sans int8) : inexistant (404)",
+    "Mention d'un biais de verbosite ou d'une normalisation de longueur dans le papier ColBERT v1"
+  ]
+}

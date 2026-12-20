@@ -1,0 +1,3851 @@
+{
+  "generatedAt": "2026-12-20T12:31:43.681Z",
+  "script": "eval-zh.mjs (docs/passe-qualite-hybride-2026-12/campagne/)",
+  "source": "banc-zh",
+  "sourcePath": "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\passe-perfection-2026-12-08\\data\\banc-zh.json",
+  "url": "http://127.0.0.1:8858",
+  "k": 60,
+  "modes": [
+    "dense",
+    "hybrid",
+    "rerank"
+  ],
+  "integrity": {
+    "lignes": 78,
+    "groupes": 26,
+    "positifs": 26,
+    "negatifs": 52
+  },
+  "groups": [
+    {
+      "groupe": 1,
+      "registre": "courant",
+      "difficulte": "facile",
+      "query": "我在网上买的电饭煲用了三天就坏了，能退货吗？",
+      "candidates": [
+        {
+          "id": 1,
+          "label": 1,
+          "text": "平台规定，家用电器自签收之日起七日内出现非人为的性能故障，支持退货退款，运费由商家承担；超过七日但仍在保修期内的，只能申请免费维修。"
+        },
+        {
+          "id": 2,
+          "label": 0,
+          "text": "食品生鲜类商品属于易腐商品，一经售出通常不接受七天无理由退货，以免变质后无法再次销售。"
+        },
+        {
+          "id": 3,
+          "label": 0,
+          "text": "如果商品损坏是消费者自己使用不当造成的，比如进水或者摔落，属于人为原因，商家有权拒绝退货退款。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            1,
+            3,
+            2
+          ],
+          "top1": 1,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.049894,
+          "marginNorm": 0.562759,
+          "candidates": [
+            {
+              "id": 1,
+              "label": 1,
+              "dense": 0.680766,
+              "sparse": 0.086748,
+              "rrf": 0.032522,
+              "colbert": 11.48058
+            },
+            {
+              "id": 2,
+              "label": 0,
+              "dense": 0.592107,
+              "sparse": 0.075498,
+              "rrf": 0.031746,
+              "colbert": 10.696369
+            },
+            {
+              "id": 3,
+              "label": 0,
+              "dense": 0.630872,
+              "sparse": 0.102166,
+              "rrf": 0.032522,
+              "colbert": 10.911846
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            1,
+            3,
+            2
+          ],
+          "top1": 1,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0,
+          "marginNorm": 0,
+          "candidates": [
+            {
+              "id": 1,
+              "label": 1,
+              "dense": 0.680766,
+              "sparse": 0.086748,
+              "rrf": 0.032522,
+              "colbert": 11.48058
+            },
+            {
+              "id": 2,
+              "label": 0,
+              "dense": 0.592107,
+              "sparse": 0.075498,
+              "rrf": 0.031746,
+              "colbert": 10.696369
+            },
+            {
+              "id": 3,
+              "label": 0,
+              "dense": 0.630872,
+              "sparse": 0.102166,
+              "rrf": 0.032522,
+              "colbert": 10.911846
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            1,
+            3,
+            2
+          ],
+          "top1": 1,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.568734,
+          "marginNorm": 0.725231,
+          "candidates": [
+            {
+              "id": 1,
+              "label": 1,
+              "dense": 0.680766,
+              "sparse": 0.086748,
+              "rrf": 0.032522,
+              "colbert": 11.48058
+            },
+            {
+              "id": 2,
+              "label": 0,
+              "dense": 0.592107,
+              "sparse": 0.075498,
+              "rrf": 0.031746,
+              "colbert": 10.696369
+            },
+            {
+              "id": 3,
+              "label": 0,
+              "dense": 0.630872,
+              "sparse": 0.102166,
+              "rrf": 0.032522,
+              "colbert": 10.911846
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 2,
+      "registre": "courant",
+      "difficulte": "facile",
+      "query": "我的包裹显示已经签收了，可是我并没有收到，是怎么回事？",
+      "candidates": [
+        {
+          "id": 4,
+          "label": 1,
+          "text": "快递显示已签收但本人没有收到，常见原因是快递员提前扫描或者把包裹放在了代收点、快递柜；可以先查看取件短信，再联系快递员核实实际签收地点和时间。"
+        },
+        {
+          "id": 5,
+          "label": 0,
+          "text": "如果包裹在运输途中连续三天没有物流更新，买家可以联系商家催件或者申请物流异常查询。"
+        },
+        {
+          "id": 6,
+          "label": 0,
+          "text": "寄件人可以在包裹到达分拨中心之前修改收件地址，改址一般需要支付一定的服务费用。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            4,
+            5,
+            6
+          ],
+          "top1": 4,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.142336,
+          "marginNorm": 0.665326,
+          "candidates": [
+            {
+              "id": 4,
+              "label": 1,
+              "dense": 0.81866,
+              "sparse": 0.338042,
+              "rrf": 0.032787,
+              "colbert": 13.473308
+            },
+            {
+              "id": 5,
+              "label": 0,
+              "dense": 0.676323,
+              "sparse": 0.06508,
+              "rrf": 0.032002,
+              "colbert": 11.159075
+            },
+            {
+              "id": 6,
+              "label": 0,
+              "dense": 0.604725,
+              "sparse": 0.072858,
+              "rrf": 0.032002,
+              "colbert": 9.857425
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            4,
+            5,
+            6
+          ],
+          "top1": 4,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000785,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 4,
+              "label": 1,
+              "dense": 0.81866,
+              "sparse": 0.338042,
+              "rrf": 0.032787,
+              "colbert": 13.473308
+            },
+            {
+              "id": 5,
+              "label": 0,
+              "dense": 0.676323,
+              "sparse": 0.06508,
+              "rrf": 0.032002,
+              "colbert": 11.159075
+            },
+            {
+              "id": 6,
+              "label": 0,
+              "dense": 0.604725,
+              "sparse": 0.072858,
+              "rrf": 0.032002,
+              "colbert": 9.857425
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            4,
+            5,
+            6
+          ],
+          "top1": 4,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.314233,
+          "marginNorm": 0.640019,
+          "candidates": [
+            {
+              "id": 4,
+              "label": 1,
+              "dense": 0.81866,
+              "sparse": 0.338042,
+              "rrf": 0.032787,
+              "colbert": 13.473308
+            },
+            {
+              "id": 5,
+              "label": 0,
+              "dense": 0.676323,
+              "sparse": 0.06508,
+              "rrf": 0.032002,
+              "colbert": 11.159075
+            },
+            {
+              "id": 6,
+              "label": 0,
+              "dense": 0.604725,
+              "sparse": 0.072858,
+              "rrf": 0.032002,
+              "colbert": 9.857425
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 3,
+      "registre": "courant",
+      "difficulte": "facile",
+      "query": "明天要去爬长城，穿什么衣服比较合适？",
+      "candidates": [
+        {
+          "id": 7,
+          "label": 1,
+          "text": "明天北京山区气温比市区低五到六度，风力四到五级；建议穿防风外套和防滑运动鞋，山顶风大，注意保暖。"
+        },
+        {
+          "id": 8,
+          "label": 0,
+          "text": "夏季去海边游玩要注意防晒，紫外线最强的时段是上午十点到下午三点，需要涂抹防晒霜并戴好遮阳帽。"
+        },
+        {
+          "id": 9,
+          "label": 0,
+          "text": "故宫博物院每周一闭馆，其他日期开放；参观前需要提前在网上用身份证实名预约门票。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            7,
+            8,
+            9
+          ],
+          "top1": 7,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.216861,
+          "marginNorm": 0.919594,
+          "candidates": [
+            {
+              "id": 7,
+              "label": 1,
+              "dense": 0.596214,
+              "sparse": 0.08461,
+              "rrf": 0.032787,
+              "colbert": 8.568018
+            },
+            {
+              "id": 8,
+              "label": 0,
+              "dense": 0.379353,
+              "sparse": 0.002034,
+              "rrf": 0.032002,
+              "colbert": 5.633088
+            },
+            {
+              "id": 9,
+              "label": 0,
+              "dense": 0.360391,
+              "sparse": 0.002945,
+              "rrf": 0.032002,
+              "colbert": 5.53596
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            7,
+            8,
+            9
+          ],
+          "top1": 7,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000785,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 7,
+              "label": 1,
+              "dense": 0.596214,
+              "sparse": 0.08461,
+              "rrf": 0.032787,
+              "colbert": 8.568018
+            },
+            {
+              "id": 8,
+              "label": 0,
+              "dense": 0.379353,
+              "sparse": 0.002034,
+              "rrf": 0.032002,
+              "colbert": 5.633088
+            },
+            {
+              "id": 9,
+              "label": 0,
+              "dense": 0.360391,
+              "sparse": 0.002945,
+              "rrf": 0.032002,
+              "colbert": 5.53596
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            7,
+            8,
+            9
+          ],
+          "top1": 7,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.93493,
+          "marginNorm": 0.967966,
+          "candidates": [
+            {
+              "id": 7,
+              "label": 1,
+              "dense": 0.596214,
+              "sparse": 0.08461,
+              "rrf": 0.032787,
+              "colbert": 8.568018
+            },
+            {
+              "id": 8,
+              "label": 0,
+              "dense": 0.379353,
+              "sparse": 0.002034,
+              "rrf": 0.032002,
+              "colbert": 5.633088
+            },
+            {
+              "id": 9,
+              "label": 0,
+              "dense": 0.360391,
+              "sparse": 0.002945,
+              "rrf": 0.032002,
+              "colbert": 5.53596
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 4,
+      "registre": "courant",
+      "difficulte": "facile",
+      "query": "手机欠费停机了，怎样才能最快恢复通话？",
+      "candidates": [
+        {
+          "id": 10,
+          "label": 1,
+          "text": "手机欠费停机后，通过微信、支付宝或运营商APP完成话费充值，系统通常会在几分钟内自动恢复通信；如果迟迟没有恢复，可以重启手机后再试。"
+        },
+        {
+          "id": 11,
+          "label": 0,
+          "text": "手机连不上无线网络时，可以先检查路由器的指示灯是否正常，再尝试重启路由器和手机。"
+        },
+        {
+          "id": 12,
+          "label": 0,
+          "text": "更换新手机时，旧手机里的照片和联系人可以提前备份到云端，再一键迁移到新设备。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            10,
+            11,
+            12
+          ],
+          "top1": 10,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.263988,
+          "marginNorm": 0.926639,
+          "candidates": [
+            {
+              "id": 10,
+              "label": 1,
+              "dense": 0.811369,
+              "sparse": 0.401136,
+              "rrf": 0.032787,
+              "colbert": 12.871983
+            },
+            {
+              "id": 11,
+              "label": 0,
+              "dense": 0.547381,
+              "sparse": 0.084818,
+              "rrf": 0.032258,
+              "colbert": 8.475299
+            },
+            {
+              "id": 12,
+              "label": 0,
+              "dense": 0.526482,
+              "sparse": 0.064789,
+              "rrf": 0.031746,
+              "colbert": 7.490012
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            10,
+            11,
+            12
+          ],
+          "top1": 10,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 10,
+              "label": 1,
+              "dense": 0.811369,
+              "sparse": 0.401136,
+              "rrf": 0.032787,
+              "colbert": 12.871983
+            },
+            {
+              "id": 11,
+              "label": 0,
+              "dense": 0.547381,
+              "sparse": 0.084818,
+              "rrf": 0.032258,
+              "colbert": 8.475299
+            },
+            {
+              "id": 12,
+              "label": 0,
+              "dense": 0.526482,
+              "sparse": 0.064789,
+              "rrf": 0.031746,
+              "colbert": 7.490012
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            10,
+            11,
+            12
+          ],
+          "top1": 10,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 4.396684,
+          "marginNorm": 0.816928,
+          "candidates": [
+            {
+              "id": 10,
+              "label": 1,
+              "dense": 0.811369,
+              "sparse": 0.401136,
+              "rrf": 0.032787,
+              "colbert": 12.871983
+            },
+            {
+              "id": 11,
+              "label": 0,
+              "dense": 0.547381,
+              "sparse": 0.084818,
+              "rrf": 0.032258,
+              "colbert": 8.475299
+            },
+            {
+              "id": 12,
+              "label": 0,
+              "dense": 0.526482,
+              "sparse": 0.064789,
+              "rrf": 0.031746,
+              "colbert": 7.490012
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 5,
+      "registre": "courant",
+      "difficulte": "moyenne",
+      "query": "高铁票买错了日期，还能改签吗？需要手续费吗？",
+      "candidates": [
+        {
+          "id": 13,
+          "label": 1,
+          "text": "车票在开车前48小时以上改签免收改签费；48小时以内改签按梯次收取费用。开车后改签需在当日24点前办理。"
+        },
+        {
+          "id": 14,
+          "label": 0,
+          "text": "学生凭学生证购买学生票可以享受优惠，但乘车时必须随身携带学生证以备查验。"
+        },
+        {
+          "id": 15,
+          "label": 0,
+          "text": "退票费按距离开车时间分档收取，距开车时间越近退票费越高；开车后一般不能退票，只能改签。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            13,
+            15,
+            14
+          ],
+          "top1": 13,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.079347,
+          "marginNorm": 0.497425,
+          "candidates": [
+            {
+              "id": 13,
+              "label": 1,
+              "dense": 0.706069,
+              "sparse": 0.49748,
+              "rrf": 0.032787,
+              "colbert": 11.842083
+            },
+            {
+              "id": 14,
+              "label": 0,
+              "dense": 0.546553,
+              "sparse": 0.050407,
+              "rrf": 0.031746,
+              "colbert": 9.156377
+            },
+            {
+              "id": 15,
+              "label": 0,
+              "dense": 0.626721,
+              "sparse": 0.304206,
+              "rrf": 0.032258,
+              "colbert": 10.875264
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            13,
+            15,
+            14
+          ],
+          "top1": 13,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 13,
+              "label": 1,
+              "dense": 0.706069,
+              "sparse": 0.49748,
+              "rrf": 0.032787,
+              "colbert": 11.842083
+            },
+            {
+              "id": 14,
+              "label": 0,
+              "dense": 0.546553,
+              "sparse": 0.050407,
+              "rrf": 0.031746,
+              "colbert": 9.156377
+            },
+            {
+              "id": 15,
+              "label": 0,
+              "dense": 0.626721,
+              "sparse": 0.304206,
+              "rrf": 0.032258,
+              "colbert": 10.875264
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            13,
+            15,
+            14
+          ],
+          "top1": 13,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.96682,
+          "marginNorm": 0.359987,
+          "candidates": [
+            {
+              "id": 13,
+              "label": 1,
+              "dense": 0.706069,
+              "sparse": 0.49748,
+              "rrf": 0.032787,
+              "colbert": 11.842083
+            },
+            {
+              "id": 14,
+              "label": 0,
+              "dense": 0.546553,
+              "sparse": 0.050407,
+              "rrf": 0.031746,
+              "colbert": 9.156377
+            },
+            {
+              "id": 15,
+              "label": 0,
+              "dense": 0.626721,
+              "sparse": 0.304206,
+              "rrf": 0.032258,
+              "colbert": 10.875264
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 6,
+      "registre": "courant",
+      "difficulte": "facile",
+      "query": "点了一份外卖，骑手送来时汤全洒了，应该怎么办？",
+      "candidates": [
+        {
+          "id": 16,
+          "label": 1,
+          "text": "收到外卖后发现餐品洒漏或损坏，先拍照保留证据，再在平台订单页面申请售后；商家或平台核实后会安排退款或重新配送。"
+        },
+        {
+          "id": 17,
+          "label": 0,
+          "text": "外卖下单后十分钟内可以免费取消；超过十分钟商家已接单，取消订单可能需要支付部分餐损费用。"
+        },
+        {
+          "id": 18,
+          "label": 0,
+          "text": "骑手送餐超时时，平台一般会根据超时时长发放无门槛优惠券作为补偿。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            16,
+            18,
+            17
+          ],
+          "top1": 16,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.085791,
+          "marginNorm": 0.819988,
+          "candidates": [
+            {
+              "id": 16,
+              "label": 1,
+              "dense": 0.705126,
+              "sparse": 0.119713,
+              "rrf": 0.032522,
+              "colbert": 14.139305
+            },
+            {
+              "id": 17,
+              "label": 0,
+              "dense": 0.600501,
+              "sparse": 0.073807,
+              "rrf": 0.031746,
+              "colbert": 11.976609
+            },
+            {
+              "id": 18,
+              "label": 0,
+              "dense": 0.619335,
+              "sparse": 0.140492,
+              "rrf": 0.032522,
+              "colbert": 12.709779
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            16,
+            18,
+            17
+          ],
+          "top1": 16,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0,
+          "marginNorm": 0,
+          "candidates": [
+            {
+              "id": 16,
+              "label": 1,
+              "dense": 0.705126,
+              "sparse": 0.119713,
+              "rrf": 0.032522,
+              "colbert": 14.139305
+            },
+            {
+              "id": 17,
+              "label": 0,
+              "dense": 0.600501,
+              "sparse": 0.073807,
+              "rrf": 0.031746,
+              "colbert": 11.976609
+            },
+            {
+              "id": 18,
+              "label": 0,
+              "dense": 0.619335,
+              "sparse": 0.140492,
+              "rrf": 0.032522,
+              "colbert": 12.709779
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            16,
+            18,
+            17
+          ],
+          "top1": 16,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.429525,
+          "marginNorm": 0.660992,
+          "candidates": [
+            {
+              "id": 16,
+              "label": 1,
+              "dense": 0.705126,
+              "sparse": 0.119713,
+              "rrf": 0.032522,
+              "colbert": 14.139305
+            },
+            {
+              "id": 17,
+              "label": 0,
+              "dense": 0.600501,
+              "sparse": 0.073807,
+              "rrf": 0.031746,
+              "colbert": 11.976609
+            },
+            {
+              "id": 18,
+              "label": 0,
+              "dense": 0.619335,
+              "sparse": 0.140492,
+              "rrf": 0.032522,
+              "colbert": 12.709779
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 7,
+      "registre": "technique",
+      "difficulte": "moyenne",
+      "query": "写了半天的文档还没来得及保存，电脑突然死机重启了，内容还能找回来吗？",
+      "candidates": [
+        {
+          "id": 19,
+          "label": 1,
+          "text": "如果文档从未保存过，内容只存放在内存里，电脑死机重启后内存数据会全部丢失，无法找回；如果开启了自动保存或者之前手动保存过，可以从磁盘上的恢复副本中找回大部分内容。"
+        },
+        {
+          "id": 20,
+          "label": 0,
+          "text": "电脑死机时可以先按Ctrl加Alt加Delete打开任务管理器，结束没有响应的程序，很多时候不必强制重启电脑。"
+        },
+        {
+          "id": 21,
+          "label": 0,
+          "text": "固态硬盘没有机械部件，读写速度比机械硬盘快，也更加抗震，但同容量价格更高。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            19,
+            20,
+            21
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.180991,
+          "marginNorm": 0.564751,
+          "candidates": [
+            {
+              "id": 19,
+              "label": 1,
+              "dense": 0.779421,
+              "sparse": 0.441101,
+              "rrf": 0.032787,
+              "colbert": 21.230422
+            },
+            {
+              "id": 20,
+              "label": 0,
+              "dense": 0.59843,
+              "sparse": 0.159606,
+              "rrf": 0.032258,
+              "colbert": 16.089367
+            },
+            {
+              "id": 21,
+              "label": 0,
+              "dense": 0.458942,
+              "sparse": 0.026576,
+              "rrf": 0.031746,
+              "colbert": 11.680911
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            19,
+            20,
+            21
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 19,
+              "label": 1,
+              "dense": 0.779421,
+              "sparse": 0.441101,
+              "rrf": 0.032787,
+              "colbert": 21.230422
+            },
+            {
+              "id": 20,
+              "label": 0,
+              "dense": 0.59843,
+              "sparse": 0.159606,
+              "rrf": 0.032258,
+              "colbert": 16.089367
+            },
+            {
+              "id": 21,
+              "label": 0,
+              "dense": 0.458942,
+              "sparse": 0.026576,
+              "rrf": 0.031746,
+              "colbert": 11.680911
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            19,
+            20,
+            21
+          ],
+          "top1": 19,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 5.141056,
+          "marginNorm": 0.538358,
+          "candidates": [
+            {
+              "id": 19,
+              "label": 1,
+              "dense": 0.779421,
+              "sparse": 0.441101,
+              "rrf": 0.032787,
+              "colbert": 21.230422
+            },
+            {
+              "id": 20,
+              "label": 0,
+              "dense": 0.59843,
+              "sparse": 0.159606,
+              "rrf": 0.032258,
+              "colbert": 16.089367
+            },
+            {
+              "id": 21,
+              "label": 0,
+              "dense": 0.458942,
+              "sparse": 0.026576,
+              "rrf": 0.031746,
+              "colbert": 11.680911
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 8,
+      "registre": "technique",
+      "difficulte": "moyenne",
+      "query": "为什么网站注册时总是要求密码同时包含大写字母、数字和特殊符号？",
+      "candidates": [
+        {
+          "id": 22,
+          "label": 1,
+          "text": "密码包含的字符种类越多，暴力破解需要尝试的组合数量就越大，破解难度成倍增加；要求大小写字母、数字和符号，是为了降低账号被猜中或被撞库攻击的风险。"
+        },
+        {
+          "id": 23,
+          "label": 0,
+          "text": "网站使用HTTPS协议加密传输数据，浏览器地址栏的小锁图标表示浏览器与服务器之间的通信是加密的。"
+        },
+        {
+          "id": 24,
+          "label": 0,
+          "text": "开启双因素认证后，登录时除了密码还要输入手机验证码，即使密码泄露，攻击者也很难登录账号。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            22,
+            24,
+            23
+          ],
+          "top1": 22,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.090662,
+          "marginNorm": 0.46483,
+          "candidates": [
+            {
+              "id": 22,
+              "label": 1,
+              "dense": 0.732255,
+              "sparse": 0.28744,
+              "rrf": 0.032787,
+              "colbert": 14.751327
+            },
+            {
+              "id": 23,
+              "label": 0,
+              "dense": 0.537212,
+              "sparse": 0.033275,
+              "rrf": 0.031746,
+              "colbert": 10.007814
+            },
+            {
+              "id": 24,
+              "label": 0,
+              "dense": 0.641593,
+              "sparse": 0.124708,
+              "rrf": 0.032258,
+              "colbert": 12.458185
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            22,
+            24,
+            23
+          ],
+          "top1": 22,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 22,
+              "label": 1,
+              "dense": 0.732255,
+              "sparse": 0.28744,
+              "rrf": 0.032787,
+              "colbert": 14.751327
+            },
+            {
+              "id": 23,
+              "label": 0,
+              "dense": 0.537212,
+              "sparse": 0.033275,
+              "rrf": 0.031746,
+              "colbert": 10.007814
+            },
+            {
+              "id": 24,
+              "label": 0,
+              "dense": 0.641593,
+              "sparse": 0.124708,
+              "rrf": 0.032258,
+              "colbert": 12.458185
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            22,
+            24,
+            23
+          ],
+          "top1": 22,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.293142,
+          "marginNorm": 0.483427,
+          "candidates": [
+            {
+              "id": 22,
+              "label": 1,
+              "dense": 0.732255,
+              "sparse": 0.28744,
+              "rrf": 0.032787,
+              "colbert": 14.751327
+            },
+            {
+              "id": 23,
+              "label": 0,
+              "dense": 0.537212,
+              "sparse": 0.033275,
+              "rrf": 0.031746,
+              "colbert": 10.007814
+            },
+            {
+              "id": 24,
+              "label": 0,
+              "dense": 0.641593,
+              "sparse": 0.124708,
+              "rrf": 0.032258,
+              "colbert": 12.458185
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 9,
+      "registre": "technique",
+      "difficulte": "difficile",
+      "query": "一个处理客户名单的程序，名单人数翻了一倍，运行时间却变成了原来的四倍，为什么？",
+      "candidates": [
+        {
+          "id": 25,
+          "label": 1,
+          "text": "这类程序很可能把客户两两配对比较，例如计算每一对客户之间的相似度；人数从N增加到2N时，需要处理的组合对数大约从N的平方增长到4倍的N的平方，所以时间接近原来的四倍。"
+        },
+        {
+          "id": 26,
+          "label": 0,
+          "text": "程序变慢可能是因为电脑同时打开了太多软件，内存被占满，系统开始频繁读写硬盘上的虚拟内存。"
+        },
+        {
+          "id": 27,
+          "label": 0,
+          "text": "如果程序需要从网络上下载大量数据，网速慢的时候，整体处理时间会明显变长。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            25,
+            27,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.085906,
+          "marginNorm": 0.839089,
+          "candidates": [
+            {
+              "id": 25,
+              "label": 1,
+              "dense": 0.708561,
+              "sparse": 0.362676,
+              "rrf": 0.032787,
+              "colbert": 18.647359
+            },
+            {
+              "id": 26,
+              "label": 0,
+              "dense": 0.60618,
+              "sparse": 0.055001,
+              "rrf": 0.031746,
+              "colbert": 15.128938
+            },
+            {
+              "id": 27,
+              "label": 0,
+              "dense": 0.622655,
+              "sparse": 0.130521,
+              "rrf": 0.032258,
+              "colbert": 15.930022
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            25,
+            27,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 25,
+              "label": 1,
+              "dense": 0.708561,
+              "sparse": 0.362676,
+              "rrf": 0.032787,
+              "colbert": 18.647359
+            },
+            {
+              "id": 26,
+              "label": 0,
+              "dense": 0.60618,
+              "sparse": 0.055001,
+              "rrf": 0.031746,
+              "colbert": 15.128938
+            },
+            {
+              "id": 27,
+              "label": 0,
+              "dense": 0.622655,
+              "sparse": 0.130521,
+              "rrf": 0.032258,
+              "colbert": 15.930022
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            25,
+            27,
+            26
+          ],
+          "top1": 25,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.717337,
+          "marginNorm": 0.772317,
+          "candidates": [
+            {
+              "id": 25,
+              "label": 1,
+              "dense": 0.708561,
+              "sparse": 0.362676,
+              "rrf": 0.032787,
+              "colbert": 18.647359
+            },
+            {
+              "id": 26,
+              "label": 0,
+              "dense": 0.60618,
+              "sparse": 0.055001,
+              "rrf": 0.031746,
+              "colbert": 15.128938
+            },
+            {
+              "id": 27,
+              "label": 0,
+              "dense": 0.622655,
+              "sparse": 0.130521,
+              "rrf": 0.032258,
+              "colbert": 15.930022
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 10,
+      "registre": "technique",
+      "difficulte": "difficile",
+      "query": "数据库里说的「事务」是什么意思？它和普通的一组操作有什么区别？",
+      "candidates": [
+        {
+          "id": 28,
+          "label": 1,
+          "text": "数据库事务是一组操作的集合，具有ACID四个特性：原子性保证全部成功或全部回滚，一致性、隔离性和持久性保证数据在并发和故障下仍然可靠；普通的一组操作没有这种要么全部生效、要么全部不生效的保证。"
+        },
+        {
+          "id": 29,
+          "label": 0,
+          "text": "把多条SQL语句写进一个脚本一次发送给数据库执行，也叫事务，主要好处是减少网络往返次数。"
+        },
+        {
+          "id": 30,
+          "label": 0,
+          "text": "数据库备份就是把数据复制到另一个存储位置，发生灾难时可以用备份文件恢复数据，减少损失。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            29,
+            28,
+            30
+          ],
+          "top1": 29,
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.072376,
+          "marginNorm": -0.372422,
+          "candidates": [
+            {
+              "id": 28,
+              "label": 1,
+              "dense": 0.695549,
+              "sparse": 0.373702,
+              "rrf": 0.032522,
+              "colbert": 13.331955
+            },
+            {
+              "id": 29,
+              "label": 0,
+              "dense": 0.767925,
+              "sparse": 0.219573,
+              "rrf": 0.032522,
+              "colbert": 14.188507
+            },
+            {
+              "id": 30,
+              "label": 0,
+              "dense": 0.573586,
+              "sparse": 0.086576,
+              "rrf": 0.031746,
+              "colbert": 10.563759
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            28,
+            29,
+            30
+          ],
+          "top1": 28,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0,
+          "marginNorm": 0,
+          "candidates": [
+            {
+              "id": 28,
+              "label": 1,
+              "dense": 0.695549,
+              "sparse": 0.373702,
+              "rrf": 0.032522,
+              "colbert": 13.331955
+            },
+            {
+              "id": 29,
+              "label": 0,
+              "dense": 0.767925,
+              "sparse": 0.219573,
+              "rrf": 0.032522,
+              "colbert": 14.188507
+            },
+            {
+              "id": 30,
+              "label": 0,
+              "dense": 0.573586,
+              "sparse": 0.086576,
+              "rrf": 0.031746,
+              "colbert": 10.563759
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            29,
+            28,
+            30
+          ],
+          "top1": 29,
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.856552,
+          "marginNorm": -0.236307,
+          "candidates": [
+            {
+              "id": 28,
+              "label": 1,
+              "dense": 0.695549,
+              "sparse": 0.373702,
+              "rrf": 0.032522,
+              "colbert": 13.331955
+            },
+            {
+              "id": 29,
+              "label": 0,
+              "dense": 0.767925,
+              "sparse": 0.219573,
+              "rrf": 0.032522,
+              "colbert": 14.188507
+            },
+            {
+              "id": 30,
+              "label": 0,
+              "dense": 0.573586,
+              "sparse": 0.086576,
+              "rrf": 0.031746,
+              "colbert": 10.563759
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 11,
+      "registre": "technique",
+      "difficulte": "difficile",
+      "query": "我们的聊天内容用Base64「加密」了，这样安全吗？",
+      "candidates": [
+        {
+          "id": 31,
+          "label": 1,
+          "text": "Base64只是一种编码方式，不是加密算法；它把二进制数据转换成文本，没有任何密钥保护，任何人拿到编码后的内容都可以直接还原，因此不能用Base64来保护聊天隐私。"
+        },
+        {
+          "id": 32,
+          "label": 0,
+          "text": "使用端到端加密的聊天软件，消息在发送端加密，只有接收方能够解密，连服务器也无法查看聊天内容。"
+        },
+        {
+          "id": 33,
+          "label": 0,
+          "text": "哈希函数如SHA-256可以把任意长度的内容变成固定长度的摘要，而且无法从摘要还原原文，常用于保存密码。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            31,
+            32,
+            33
+          ],
+          "top1": 31,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.145125,
+          "marginNorm": 0.523461,
+          "candidates": [
+            {
+              "id": 31,
+              "label": 1,
+              "dense": 0.795476,
+              "sparse": 0.463111,
+              "rrf": 0.032787,
+              "colbert": 14.150252
+            },
+            {
+              "id": 32,
+              "label": 0,
+              "dense": 0.650351,
+              "sparse": 0.262653,
+              "rrf": 0.032258,
+              "colbert": 11.653099
+            },
+            {
+              "id": 33,
+              "label": 0,
+              "dense": 0.518236,
+              "sparse": 0.002621,
+              "rrf": 0.031746,
+              "colbert": 8.267398
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            31,
+            32,
+            33
+          ],
+          "top1": 31,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 31,
+              "label": 1,
+              "dense": 0.795476,
+              "sparse": 0.463111,
+              "rrf": 0.032787,
+              "colbert": 14.150252
+            },
+            {
+              "id": 32,
+              "label": 0,
+              "dense": 0.650351,
+              "sparse": 0.262653,
+              "rrf": 0.032258,
+              "colbert": 11.653099
+            },
+            {
+              "id": 33,
+              "label": 0,
+              "dense": 0.518236,
+              "sparse": 0.002621,
+              "rrf": 0.031746,
+              "colbert": 8.267398
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            31,
+            32,
+            33
+          ],
+          "top1": 31,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 2.497153,
+          "marginNorm": 0.42448,
+          "candidates": [
+            {
+              "id": 31,
+              "label": 1,
+              "dense": 0.795476,
+              "sparse": 0.463111,
+              "rrf": 0.032787,
+              "colbert": 14.150252
+            },
+            {
+              "id": 32,
+              "label": 0,
+              "dense": 0.650351,
+              "sparse": 0.262653,
+              "rrf": 0.032258,
+              "colbert": 11.653099
+            },
+            {
+              "id": 33,
+              "label": 0,
+              "dense": 0.518236,
+              "sparse": 0.002621,
+              "rrf": 0.031746,
+              "colbert": 8.267398
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 12,
+      "registre": "technique",
+      "difficulte": "moyenne",
+      "query": "同一个网页，第二次打开比第一次快很多，是什么原因？",
+      "candidates": [
+        {
+          "id": 34,
+          "label": 1,
+          "text": "浏览器会把图片、样式表等静态资源缓存到本地，第二次访问时直接使用本地副本，无需重新下载；服务器端也会把常用数据放进缓存，减少数据库查询次数。"
+        },
+        {
+          "id": 35,
+          "label": 0,
+          "text": "网站在访问高峰期用户太多，服务器响应变慢，这是典型的性能瓶颈，可以通过扩容服务器缓解。"
+        },
+        {
+          "id": 36,
+          "label": 0,
+          "text": "内容分发网络CDN把网站资源部署到离用户更近的节点，可以显著加快用户的首次访问速度。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            34,
+            35,
+            36
+          ],
+          "top1": 34,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.042408,
+          "marginNorm": 0.99448,
+          "candidates": [
+            {
+              "id": 34,
+              "label": 1,
+              "dense": 0.613331,
+              "sparse": 0.042845,
+              "rrf": 0.032787,
+              "colbert": 9.077712
+            },
+            {
+              "id": 35,
+              "label": 0,
+              "dense": 0.570923,
+              "sparse": 0.003902,
+              "rrf": 0.032258,
+              "colbert": 8.759216
+            },
+            {
+              "id": 36,
+              "label": 0,
+              "dense": 0.570688,
+              "sparse": 0.000971,
+              "rrf": 0.031746,
+              "colbert": 8.439351
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            34,
+            35,
+            36
+          ],
+          "top1": 34,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 34,
+              "label": 1,
+              "dense": 0.613331,
+              "sparse": 0.042845,
+              "rrf": 0.032787,
+              "colbert": 9.077712
+            },
+            {
+              "id": 35,
+              "label": 0,
+              "dense": 0.570923,
+              "sparse": 0.003902,
+              "rrf": 0.032258,
+              "colbert": 8.759216
+            },
+            {
+              "id": 36,
+              "label": 0,
+              "dense": 0.570688,
+              "sparse": 0.000971,
+              "rrf": 0.031746,
+              "colbert": 8.439351
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            34,
+            35,
+            36
+          ],
+          "top1": 34,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.318496,
+          "marginNorm": 0.498928,
+          "candidates": [
+            {
+              "id": 34,
+              "label": 1,
+              "dense": 0.613331,
+              "sparse": 0.042845,
+              "rrf": 0.032787,
+              "colbert": 9.077712
+            },
+            {
+              "id": 35,
+              "label": 0,
+              "dense": 0.570923,
+              "sparse": 0.003902,
+              "rrf": 0.032258,
+              "colbert": 8.759216
+            },
+            {
+              "id": 36,
+              "label": 0,
+              "dense": 0.570688,
+              "sparse": 0.000971,
+              "rrf": 0.031746,
+              "colbert": 8.439351
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 13,
+      "registre": "juridique-travail",
+      "difficulte": "difficile",
+      "query": "入职快一年了，公司一直没跟我签劳动合同，我能得到什么赔偿？",
+      "candidates": [
+        {
+          "id": 37,
+          "label": 1,
+          "text": "用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资；用工满一年仍未订立书面合同的，视为双方已订立无固定期限劳动合同。"
+        },
+        {
+          "id": 38,
+          "label": 0,
+          "text": "试用期内，公司认为员工不符合录用条件的，可以解除劳动合同，无需支付经济补偿金。"
+        },
+        {
+          "id": 39,
+          "label": 0,
+          "text": "员工自己主动提出辞职的，公司一般不需要支付经济补偿金，除非公司存在拖欠工资等法定过错。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            37,
+            39,
+            38
+          ],
+          "top1": 37,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.064677,
+          "marginNorm": 0.941288,
+          "candidates": [
+            {
+              "id": 37,
+              "label": 1,
+              "dense": 0.707088,
+              "sparse": 0.311571,
+              "rrf": 0.032787,
+              "colbert": 14.898936
+            },
+            {
+              "id": 38,
+              "label": 0,
+              "dense": 0.638377,
+              "sparse": 0.082173,
+              "rrf": 0.032002,
+              "colbert": 13.440913
+            },
+            {
+              "id": 39,
+              "label": 0,
+              "dense": 0.642411,
+              "sparse": 0.04142,
+              "rrf": 0.032002,
+              "colbert": 12.68592
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            37,
+            38,
+            39
+          ],
+          "top1": 37,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000785,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 37,
+              "label": 1,
+              "dense": 0.707088,
+              "sparse": 0.311571,
+              "rrf": 0.032787,
+              "colbert": 14.898936
+            },
+            {
+              "id": 38,
+              "label": 0,
+              "dense": 0.638377,
+              "sparse": 0.082173,
+              "rrf": 0.032002,
+              "colbert": 13.440913
+            },
+            {
+              "id": 39,
+              "label": 0,
+              "dense": 0.642411,
+              "sparse": 0.04142,
+              "rrf": 0.032002,
+              "colbert": 12.68592
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            37,
+            38,
+            39
+          ],
+          "top1": 37,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.458024,
+          "marginNorm": 0.65884,
+          "candidates": [
+            {
+              "id": 37,
+              "label": 1,
+              "dense": 0.707088,
+              "sparse": 0.311571,
+              "rrf": 0.032787,
+              "colbert": 14.898936
+            },
+            {
+              "id": 38,
+              "label": 0,
+              "dense": 0.638377,
+              "sparse": 0.082173,
+              "rrf": 0.032002,
+              "colbert": 13.440913
+            },
+            {
+              "id": 39,
+              "label": 0,
+              "dense": 0.642411,
+              "sparse": 0.04142,
+              "rrf": 0.032002,
+              "colbert": 12.68592
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 14,
+      "registre": "juridique-travail",
+      "difficulte": "moyenne",
+      "query": "我已经工作三年了，今年应该有几天带薪年假？",
+      "candidates": [
+        {
+          "id": 40,
+          "label": 1,
+          "text": "职工累计工作已满一年不满十年的，年休假为五天；已满十年不满二十年的，年休假为十天；已满二十年的，年休假为十五天。"
+        },
+        {
+          "id": 41,
+          "label": 0,
+          "text": "元旦、春节、清明节等法定节假日不计入年休假天数，年休假应当连续或者分段安排。"
+        },
+        {
+          "id": 42,
+          "label": 0,
+          "text": "员工离职时如果还有未休完的年休假，公司应当按照其日工资收入的百分之三百支付未休年休假工资报酬。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            41,
+            40,
+            42
+          ],
+          "top1": 41,
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.029825,
+          "marginNorm": -0.585174,
+          "candidates": [
+            {
+              "id": 40,
+              "label": 1,
+              "dense": 0.653256,
+              "sparse": 0.367262,
+              "rrf": 0.032522,
+              "colbert": 9.356676
+            },
+            {
+              "id": 41,
+              "label": 0,
+              "dense": 0.683081,
+              "sparse": 0.199164,
+              "rrf": 0.032522,
+              "colbert": 9.768579
+            },
+            {
+              "id": 42,
+              "label": 0,
+              "dense": 0.632113,
+              "sparse": 0.149174,
+              "rrf": 0.031746,
+              "colbert": 9.012934
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            40,
+            41,
+            42
+          ],
+          "top1": 40,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0,
+          "marginNorm": 0,
+          "candidates": [
+            {
+              "id": 40,
+              "label": 1,
+              "dense": 0.653256,
+              "sparse": 0.367262,
+              "rrf": 0.032522,
+              "colbert": 9.356676
+            },
+            {
+              "id": 41,
+              "label": 0,
+              "dense": 0.683081,
+              "sparse": 0.199164,
+              "rrf": 0.032522,
+              "colbert": 9.768579
+            },
+            {
+              "id": 42,
+              "label": 0,
+              "dense": 0.632113,
+              "sparse": 0.149174,
+              "rrf": 0.031746,
+              "colbert": 9.012934
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            41,
+            40,
+            42
+          ],
+          "top1": 41,
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.411903,
+          "marginNorm": -0.545101,
+          "candidates": [
+            {
+              "id": 40,
+              "label": 1,
+              "dense": 0.653256,
+              "sparse": 0.367262,
+              "rrf": 0.032522,
+              "colbert": 9.356676
+            },
+            {
+              "id": 41,
+              "label": 0,
+              "dense": 0.683081,
+              "sparse": 0.199164,
+              "rrf": 0.032522,
+              "colbert": 9.768579
+            },
+            {
+              "id": 42,
+              "label": 0,
+              "dense": 0.632113,
+              "sparse": 0.149174,
+              "rrf": 0.031746,
+              "colbert": 9.012934
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 15,
+      "registre": "juridique-travail",
+      "difficulte": "moyenne",
+      "query": "上班时间在公司楼梯上摔伤了腿，这能算工伤吗？",
+      "candidates": [
+        {
+          "id": 43,
+          "label": 1,
+          "text": "在工作时间和工作场所内，因工作原因受到事故伤害的，应当认定为工伤；在上下班途中受到非本人主要责任的交通事故伤害的，也应当认定为工伤。"
+        },
+        {
+          "id": 44,
+          "label": 0,
+          "text": "职工在工作时间和工作岗位突发疾病，四十八小时内经抢救无效死亡的，视同工伤。"
+        },
+        {
+          "id": 45,
+          "label": 0,
+          "text": "工伤职工需要暂停工作接受治疗的，停工留薪期内原工资福利待遇不变，由所在单位按月支付。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            43,
+            44,
+            45
+          ],
+          "top1": 43,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.029453,
+          "marginNorm": 0.230179,
+          "candidates": [
+            {
+              "id": 43,
+              "label": 1,
+              "dense": 0.68072,
+              "sparse": 0.280949,
+              "rrf": 0.032787,
+              "colbert": 13.363496
+            },
+            {
+              "id": 44,
+              "label": 0,
+              "dense": 0.651267,
+              "sparse": 0.122275,
+              "rrf": 0.032002,
+              "colbert": 12.267069
+            },
+            {
+              "id": 45,
+              "label": 0,
+              "dense": 0.552763,
+              "sparse": 0.128643,
+              "rrf": 0.032002,
+              "colbert": 10.922504
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            43,
+            44,
+            45
+          ],
+          "top1": 43,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000785,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 43,
+              "label": 1,
+              "dense": 0.68072,
+              "sparse": 0.280949,
+              "rrf": 0.032787,
+              "colbert": 13.363496
+            },
+            {
+              "id": 44,
+              "label": 0,
+              "dense": 0.651267,
+              "sparse": 0.122275,
+              "rrf": 0.032002,
+              "colbert": 12.267069
+            },
+            {
+              "id": 45,
+              "label": 0,
+              "dense": 0.552763,
+              "sparse": 0.128643,
+              "rrf": 0.032002,
+              "colbert": 10.922504
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            43,
+            44,
+            45
+          ],
+          "top1": 43,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.096427,
+          "marginNorm": 0.449173,
+          "candidates": [
+            {
+              "id": 43,
+              "label": 1,
+              "dense": 0.68072,
+              "sparse": 0.280949,
+              "rrf": 0.032787,
+              "colbert": 13.363496
+            },
+            {
+              "id": 44,
+              "label": 0,
+              "dense": 0.651267,
+              "sparse": 0.122275,
+              "rrf": 0.032002,
+              "colbert": 12.267069
+            },
+            {
+              "id": 45,
+              "label": 0,
+              "dense": 0.552763,
+              "sparse": 0.128643,
+              "rrf": 0.032002,
+              "colbert": 10.922504
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 16,
+      "registre": "juridique-travail",
+      "difficulte": "facile",
+      "query": "公司说试用期工资只有正式工资的一半，这样合法吗？",
+      "candidates": [
+        {
+          "id": 46,
+          "label": 1,
+          "text": "劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并且不得低于用人单位所在地的最低工资标准。"
+        },
+        {
+          "id": 47,
+          "label": 0,
+          "text": "试用期的长短由劳动合同期限决定：合同期限三年以上的，试用期最长不得超过六个月。"
+        },
+        {
+          "id": 48,
+          "label": 0,
+          "text": "只要员工本人书面同意，公司就可以与员工约定低于正式工资标准的试用期工资。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            48,
+            46,
+            47
+          ],
+          "top1": 48,
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.026103,
+          "marginNorm": -0.202884,
+          "candidates": [
+            {
+              "id": 46,
+              "label": 1,
+              "dense": 0.70331,
+              "sparse": 0.432106,
+              "rrf": 0.032522,
+              "colbert": 11.481413
+            },
+            {
+              "id": 47,
+              "label": 0,
+              "dense": 0.600755,
+              "sparse": 0.273553,
+              "rrf": 0.031746,
+              "colbert": 9.1528
+            },
+            {
+              "id": 48,
+              "label": 0,
+              "dense": 0.729412,
+              "sparse": 0.306765,
+              "rrf": 0.032522,
+              "colbert": 11.967785
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            46,
+            48,
+            47
+          ],
+          "top1": 46,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0,
+          "marginNorm": 0,
+          "candidates": [
+            {
+              "id": 46,
+              "label": 1,
+              "dense": 0.70331,
+              "sparse": 0.432106,
+              "rrf": 0.032522,
+              "colbert": 11.481413
+            },
+            {
+              "id": 47,
+              "label": 0,
+              "dense": 0.600755,
+              "sparse": 0.273553,
+              "rrf": 0.031746,
+              "colbert": 9.1528
+            },
+            {
+              "id": 48,
+              "label": 0,
+              "dense": 0.729412,
+              "sparse": 0.306765,
+              "rrf": 0.032522,
+              "colbert": 11.967785
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            48,
+            46,
+            47
+          ],
+          "top1": 48,
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.486372,
+          "marginNorm": -0.17278,
+          "candidates": [
+            {
+              "id": 46,
+              "label": 1,
+              "dense": 0.70331,
+              "sparse": 0.432106,
+              "rrf": 0.032522,
+              "colbert": 11.481413
+            },
+            {
+              "id": 47,
+              "label": 0,
+              "dense": 0.600755,
+              "sparse": 0.273553,
+              "rrf": 0.031746,
+              "colbert": 9.1528
+            },
+            {
+              "id": 48,
+              "label": 0,
+              "dense": 0.729412,
+              "sparse": 0.306765,
+              "rrf": 0.032522,
+              "colbert": 11.967785
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 17,
+      "registre": "juridique-travail",
+      "difficulte": "facile",
+      "query": "女员工生完孩子能休多少天产假？",
+      "candidates": [
+        {
+          "id": 49,
+          "label": 1,
+          "text": "女职工生育享受九十八天产假，其中产前可以休假十五天；难产的增加产假十五天，生育多胞胎的，每多生育一个婴儿增加产假十五天。"
+        },
+        {
+          "id": 50,
+          "label": 0,
+          "text": "男职工的陪产假天数由各地自行规定，多数地区为十五天左右，休假期间工资照发。"
+        },
+        {
+          "id": 51,
+          "label": 0,
+          "text": "哺乳未满一周岁婴儿的女职工，每天享有一小时哺乳时间；生育多胞胎的，每多哺乳一个婴儿每天增加一小时。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            49,
+            50,
+            51
+          ],
+          "top1": 49,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.07168,
+          "marginNorm": 0.380597,
+          "candidates": [
+            {
+              "id": 49,
+              "label": 1,
+              "dense": 0.790364,
+              "sparse": 0.431719,
+              "rrf": 0.032787,
+              "colbert": 10.87196
+            },
+            {
+              "id": 50,
+              "label": 0,
+              "dense": 0.718684,
+              "sparse": 0.20179,
+              "rrf": 0.032258,
+              "colbert": 9.560575
+            },
+            {
+              "id": 51,
+              "label": 0,
+              "dense": 0.602029,
+              "sparse": 0.018773,
+              "rrf": 0.031746,
+              "colbert": 8.119846
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            49,
+            50,
+            51
+          ],
+          "top1": 49,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 49,
+              "label": 1,
+              "dense": 0.790364,
+              "sparse": 0.431719,
+              "rrf": 0.032787,
+              "colbert": 10.87196
+            },
+            {
+              "id": 50,
+              "label": 0,
+              "dense": 0.718684,
+              "sparse": 0.20179,
+              "rrf": 0.032258,
+              "colbert": 9.560575
+            },
+            {
+              "id": 51,
+              "label": 0,
+              "dense": 0.602029,
+              "sparse": 0.018773,
+              "rrf": 0.031746,
+              "colbert": 8.119846
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            49,
+            50,
+            51
+          ],
+          "top1": 49,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.311385,
+          "marginNorm": 0.476501,
+          "candidates": [
+            {
+              "id": 49,
+              "label": 1,
+              "dense": 0.790364,
+              "sparse": 0.431719,
+              "rrf": 0.032787,
+              "colbert": 10.87196
+            },
+            {
+              "id": 50,
+              "label": 0,
+              "dense": 0.718684,
+              "sparse": 0.20179,
+              "rrf": 0.032258,
+              "colbert": 9.560575
+            },
+            {
+              "id": 51,
+              "label": 0,
+              "dense": 0.602029,
+              "sparse": 0.018773,
+              "rrf": 0.031746,
+              "colbert": 8.119846
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 18,
+      "registre": "medical",
+      "difficulte": "facile",
+      "query": "孩子半夜发烧到三十九度，家长应该马上做什么？",
+      "candidates": [
+        {
+          "id": 52,
+          "label": 1,
+          "text": "孩子体温超过三十八度五，可以按说明书剂量服用儿童退烧药，同时多喝温水、减少衣物帮助散热；如果出现抽搐、精神萎靡或者高烧持续不退，应当立即就医。"
+        },
+        {
+          "id": 53,
+          "label": 0,
+          "text": "普通感冒大多由病毒引起，抗生素对病毒无效，孩子感冒一般不需要使用抗生素。"
+        },
+        {
+          "id": 54,
+          "label": 0,
+          "text": "用酒精大面积擦拭身体给孩子物理降温，可能引起皮肤吸收中毒，现在已经不再推荐。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            52,
+            54,
+            53
+          ],
+          "top1": 52,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.061603,
+          "marginNorm": 0.36358,
+          "candidates": [
+            {
+              "id": 52,
+              "label": 1,
+              "dense": 0.681363,
+              "sparse": 0.190998,
+              "rrf": 0.032787,
+              "colbert": 10.64805
+            },
+            {
+              "id": 53,
+              "label": 0,
+              "dense": 0.511928,
+              "sparse": 0.053131,
+              "rrf": 0.031746,
+              "colbert": 7.825573
+            },
+            {
+              "id": 54,
+              "label": 0,
+              "dense": 0.61976,
+              "sparse": 0.068347,
+              "rrf": 0.032258,
+              "colbert": 8.764227
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            52,
+            54,
+            53
+          ],
+          "top1": 52,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 52,
+              "label": 1,
+              "dense": 0.681363,
+              "sparse": 0.190998,
+              "rrf": 0.032787,
+              "colbert": 10.64805
+            },
+            {
+              "id": 53,
+              "label": 0,
+              "dense": 0.511928,
+              "sparse": 0.053131,
+              "rrf": 0.031746,
+              "colbert": 7.825573
+            },
+            {
+              "id": 54,
+              "label": 0,
+              "dense": 0.61976,
+              "sparse": 0.068347,
+              "rrf": 0.032258,
+              "colbert": 8.764227
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            52,
+            54,
+            53
+          ],
+          "top1": 52,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.883823,
+          "marginNorm": 0.667436,
+          "candidates": [
+            {
+              "id": 52,
+              "label": 1,
+              "dense": 0.681363,
+              "sparse": 0.190998,
+              "rrf": 0.032787,
+              "colbert": 10.64805
+            },
+            {
+              "id": 53,
+              "label": 0,
+              "dense": 0.511928,
+              "sparse": 0.053131,
+              "rrf": 0.031746,
+              "colbert": 7.825573
+            },
+            {
+              "id": 54,
+              "label": 0,
+              "dense": 0.61976,
+              "sparse": 0.068347,
+              "rrf": 0.032258,
+              "colbert": 8.764227
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 19,
+      "registre": "medical",
+      "difficulte": "moyenne",
+      "query": "医生开的抗生素吃了三天，症状好了很多，剩下的药还要继续吃完吗？",
+      "candidates": [
+        {
+          "id": 55,
+          "label": 1,
+          "text": "抗生素应当按照医嘱完成整个疗程，即使症状好转也不能提前停药；提前停药可能导致细菌没有被完全清除，产生耐药菌，感染也容易复发。"
+        },
+        {
+          "id": 56,
+          "label": 0,
+          "text": "服用抗生素期间应避免饮酒，否则可能引起头晕、恶心、心慌等不适反应。"
+        },
+        {
+          "id": 57,
+          "label": 0,
+          "text": "家里剩下的抗生素可以留着下次感冒时再吃，这样能省下挂号和买药的钱。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            55,
+            57,
+            56
+          ],
+          "top1": 55,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.009655,
+          "marginNorm": 0.07076,
+          "candidates": [
+            {
+              "id": 55,
+              "label": 1,
+              "dense": 0.735357,
+              "sparse": 0.18459,
+              "rrf": 0.032787,
+              "colbert": 15.645841
+            },
+            {
+              "id": 56,
+              "label": 0,
+              "dense": 0.598905,
+              "sparse": 0.075134,
+              "rrf": 0.031746,
+              "colbert": 13.091242
+            },
+            {
+              "id": 57,
+              "label": 0,
+              "dense": 0.725702,
+              "sparse": 0.114747,
+              "rrf": 0.032258,
+              "colbert": 15.489409
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            55,
+            57,
+            56
+          ],
+          "top1": 55,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 55,
+              "label": 1,
+              "dense": 0.735357,
+              "sparse": 0.18459,
+              "rrf": 0.032787,
+              "colbert": 15.645841
+            },
+            {
+              "id": 56,
+              "label": 0,
+              "dense": 0.598905,
+              "sparse": 0.075134,
+              "rrf": 0.031746,
+              "colbert": 13.091242
+            },
+            {
+              "id": 57,
+              "label": 0,
+              "dense": 0.725702,
+              "sparse": 0.114747,
+              "rrf": 0.032258,
+              "colbert": 15.489409
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            55,
+            57,
+            56
+          ],
+          "top1": 55,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.156432,
+          "marginNorm": 0.061236,
+          "candidates": [
+            {
+              "id": 55,
+              "label": 1,
+              "dense": 0.735357,
+              "sparse": 0.18459,
+              "rrf": 0.032787,
+              "colbert": 15.645841
+            },
+            {
+              "id": 56,
+              "label": 0,
+              "dense": 0.598905,
+              "sparse": 0.075134,
+              "rrf": 0.031746,
+              "colbert": 13.091242
+            },
+            {
+              "id": 57,
+              "label": 0,
+              "dense": 0.725702,
+              "sparse": 0.114747,
+              "rrf": 0.032258,
+              "colbert": 15.489409
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 20,
+      "registre": "medical",
+      "difficulte": "moyenne",
+      "query": "量了几次血压都偏高，是不是以后一辈子都要吃降压药了？",
+      "candidates": [
+        {
+          "id": 58,
+          "label": 1,
+          "text": "确诊高血压后，轻度患者可以先通过低盐饮食、规律运动和控制体重等生活方式调整三到六个月；血压仍然不达标时再开始药物治疗，部分患者坚持健康生活方式后可以在医生评估下减少甚至停用药物。"
+        },
+        {
+          "id": 59,
+          "label": 0,
+          "text": "糖尿病患者需要定期监测血糖，主食尽量选择粗粮，并减少含糖饮料的摄入。"
+        },
+        {
+          "id": 60,
+          "label": 0,
+          "text": "家用血压计分为臂式和腕式两种，臂式血压计的测量结果通常比腕式更准确。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            58,
+            60,
+            59
+          ],
+          "top1": 58,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.160562,
+          "marginNorm": 0.819447,
+          "candidates": [
+            {
+              "id": 58,
+              "label": 1,
+              "dense": 0.708872,
+              "sparse": 0.34222,
+              "rrf": 0.032787,
+              "colbert": 13.95723
+            },
+            {
+              "id": 59,
+              "label": 0,
+              "dense": 0.512932,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 9.853626
+            },
+            {
+              "id": 60,
+              "label": 0,
+              "dense": 0.54831,
+              "sparse": 0.285914,
+              "rrf": 0.032258,
+              "colbert": 10.697141
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            58,
+            60,
+            59
+          ],
+          "top1": 58,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 58,
+              "label": 1,
+              "dense": 0.708872,
+              "sparse": 0.34222,
+              "rrf": 0.032787,
+              "colbert": 13.95723
+            },
+            {
+              "id": 59,
+              "label": 0,
+              "dense": 0.512932,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 9.853626
+            },
+            {
+              "id": 60,
+              "label": 0,
+              "dense": 0.54831,
+              "sparse": 0.285914,
+              "rrf": 0.032258,
+              "colbert": 10.697141
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            58,
+            60,
+            59
+          ],
+          "top1": 58,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.260089,
+          "marginNorm": 0.794445,
+          "candidates": [
+            {
+              "id": 58,
+              "label": 1,
+              "dense": 0.708872,
+              "sparse": 0.34222,
+              "rrf": 0.032787,
+              "colbert": 13.95723
+            },
+            {
+              "id": 59,
+              "label": 0,
+              "dense": 0.512932,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 9.853626
+            },
+            {
+              "id": 60,
+              "label": 0,
+              "dense": 0.54831,
+              "sparse": 0.285914,
+              "rrf": 0.032258,
+              "colbert": 10.697141
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 21,
+      "registre": "medical",
+      "difficulte": "facile",
+      "query": "打完疫苗后胳膊又红又肿，还有点低烧，这正常吗？",
+      "candidates": [
+        {
+          "id": 61,
+          "label": 1,
+          "text": "接种疫苗后出现局部红肿、疼痛和低热，是常见的免疫反应，一般一两天内自行缓解；可以用冷敷缓解局部不适，如果症状持续加重，应及时就医。"
+        },
+        {
+          "id": 62,
+          "label": 0,
+          "text": "接种疫苗前应如实告知医生自己的过敏史，对疫苗成分严重过敏的人不能接种该疫苗。"
+        },
+        {
+          "id": 63,
+          "label": 0,
+          "text": "被狗咬伤后，要尽快用肥皂水和流动清水冲洗伤口，并在二十四小时内接种狂犬疫苗。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            61,
+            62,
+            63
+          ],
+          "top1": 61,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.170389,
+          "marginNorm": 0.65124,
+          "candidates": [
+            {
+              "id": 61,
+              "label": 1,
+              "dense": 0.770669,
+              "sparse": 0.217464,
+              "rrf": 0.032522,
+              "colbert": 15.975669
+            },
+            {
+              "id": 62,
+              "label": 0,
+              "dense": 0.600279,
+              "sparse": 0.251141,
+              "rrf": 0.032522,
+              "colbert": 12.232137
+            },
+            {
+              "id": 63,
+              "label": 0,
+              "dense": 0.50903,
+              "sparse": 0.061234,
+              "rrf": 0.031746,
+              "colbert": 10.173141
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            61,
+            62,
+            63
+          ],
+          "top1": 61,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0,
+          "marginNorm": 0,
+          "candidates": [
+            {
+              "id": 61,
+              "label": 1,
+              "dense": 0.770669,
+              "sparse": 0.217464,
+              "rrf": 0.032522,
+              "colbert": 15.975669
+            },
+            {
+              "id": 62,
+              "label": 0,
+              "dense": 0.600279,
+              "sparse": 0.251141,
+              "rrf": 0.032522,
+              "colbert": 12.232137
+            },
+            {
+              "id": 63,
+              "label": 0,
+              "dense": 0.50903,
+              "sparse": 0.061234,
+              "rrf": 0.031746,
+              "colbert": 10.173141
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            61,
+            62,
+            63
+          ],
+          "top1": 61,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.743533,
+          "marginNorm": 0.645155,
+          "candidates": [
+            {
+              "id": 61,
+              "label": 1,
+              "dense": 0.770669,
+              "sparse": 0.217464,
+              "rrf": 0.032522,
+              "colbert": 15.975669
+            },
+            {
+              "id": 62,
+              "label": 0,
+              "dense": 0.600279,
+              "sparse": 0.251141,
+              "rrf": 0.032522,
+              "colbert": 12.232137
+            },
+            {
+              "id": 63,
+              "label": 0,
+              "dense": 0.50903,
+              "sparse": 0.061234,
+              "rrf": 0.031746,
+              "colbert": 10.173141
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 22,
+      "registre": "medical",
+      "difficulte": "moyenne",
+      "query": "中老年人光吃钙片，能预防骨质疏松吗？",
+      "candidates": [
+        {
+          "id": 64,
+          "label": 1,
+          "text": "预防骨质疏松不能光靠吃钙片：还需要维生素D帮助钙吸收，并配合负重运动和适量蛋白质；吸烟、过量饮酒和长期不运动会加速骨量流失。"
+        },
+        {
+          "id": 65,
+          "label": 0,
+          "text": "补钙过量可能引起便秘，还会增加肾结石的风险，每日钙摄入量应根据年龄和饮食情况调整。"
+        },
+        {
+          "id": 66,
+          "label": 0,
+          "text": "维生素C有助于铁的吸收，缺铁性贫血患者可以在医生指导下补充铁剂。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            64,
+            65,
+            66
+          ],
+          "top1": 64,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.175264,
+          "marginNorm": 0.558105,
+          "candidates": [
+            {
+              "id": 64,
+              "label": 1,
+              "dense": 0.761498,
+              "sparse": 0.387913,
+              "rrf": 0.032787,
+              "colbert": 12.674611
+            },
+            {
+              "id": 65,
+              "label": 0,
+              "dense": 0.586234,
+              "sparse": 0.142233,
+              "rrf": 0.032258,
+              "colbert": 8.908334
+            },
+            {
+              "id": 66,
+              "label": 0,
+              "dense": 0.447465,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 7.529699
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            64,
+            65,
+            66
+          ],
+          "top1": 64,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 64,
+              "label": 1,
+              "dense": 0.761498,
+              "sparse": 0.387913,
+              "rrf": 0.032787,
+              "colbert": 12.674611
+            },
+            {
+              "id": 65,
+              "label": 0,
+              "dense": 0.586234,
+              "sparse": 0.142233,
+              "rrf": 0.032258,
+              "colbert": 8.908334
+            },
+            {
+              "id": 66,
+              "label": 0,
+              "dense": 0.447465,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 7.529699
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            64,
+            65,
+            66
+          ],
+          "top1": 64,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.766276,
+          "marginNorm": 0.732039,
+          "candidates": [
+            {
+              "id": 64,
+              "label": 1,
+              "dense": 0.761498,
+              "sparse": 0.387913,
+              "rrf": 0.032787,
+              "colbert": 12.674611
+            },
+            {
+              "id": 65,
+              "label": 0,
+              "dense": 0.586234,
+              "sparse": 0.142233,
+              "rrf": 0.032258,
+              "colbert": 8.908334
+            },
+            {
+              "id": 66,
+              "label": 0,
+              "dense": 0.447465,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 7.529699
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 23,
+      "registre": "litteraire",
+      "difficulte": "moyenne",
+      "query": "项目出过一次事故，现在再补安全措施还来得及吗？",
+      "candidates": [
+        {
+          "id": 67,
+          "label": 1,
+          "text": "「亡羊补牢」的意思是羊丢了以后修补羊圈，比喻出了问题以后及时补救，可以防止损失继续扩大，所以任何时候补救都不算晚。"
+        },
+        {
+          "id": 68,
+          "label": 0,
+          "text": "「画蛇添足」比喻做了多余的事反而把事情弄糟，提醒人们做事要适可而止。"
+        },
+        {
+          "id": 69,
+          "label": 0,
+          "text": "「未雨绸缪」的意思是趁着天还没下雨就修缮房屋门窗，比喻提前做好准备，防患于未然。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            67,
+            69,
+            68
+          ],
+          "top1": 67,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.077759,
+          "marginNorm": 0.934928,
+          "candidates": [
+            {
+              "id": 67,
+              "label": 1,
+              "dense": 0.49901,
+              "sparse": 0.202862,
+              "rrf": 0.032787,
+              "colbert": 10.016237
+            },
+            {
+              "id": 68,
+              "label": 0,
+              "dense": 0.41584,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 8.685814
+            },
+            {
+              "id": 69,
+              "label": 0,
+              "dense": 0.421252,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 8.043057
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            67,
+            68,
+            69
+          ],
+          "top1": 67,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000785,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 67,
+              "label": 1,
+              "dense": 0.49901,
+              "sparse": 0.202862,
+              "rrf": 0.032787,
+              "colbert": 10.016237
+            },
+            {
+              "id": 68,
+              "label": 0,
+              "dense": 0.41584,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 8.685814
+            },
+            {
+              "id": 69,
+              "label": 0,
+              "dense": 0.421252,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 8.043057
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            67,
+            68,
+            69
+          ],
+          "top1": 67,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 1.330424,
+          "marginNorm": 0.674253,
+          "candidates": [
+            {
+              "id": 67,
+              "label": 1,
+              "dense": 0.49901,
+              "sparse": 0.202862,
+              "rrf": 0.032787,
+              "colbert": 10.016237
+            },
+            {
+              "id": 68,
+              "label": 0,
+              "dense": 0.41584,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 8.685814
+            },
+            {
+              "id": 69,
+              "label": 0,
+              "dense": 0.421252,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 8.043057
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 24,
+      "registre": "litteraire",
+      "difficulte": "difficile",
+      "query": "这次竞标失败，对我们来说是不是只有坏事？",
+      "candidates": [
+        {
+          "id": 70,
+          "label": 1,
+          "text": "「塞翁失马，焉知非福」讲的是边塞老人丢了马，邻居来安慰他，他却说这未必不是福气，后来走失的马果然带回了一匹骏马；祸与福在一定条件下可以互相转化。"
+        },
+        {
+          "id": 71,
+          "label": 0,
+          "text": "「破釜沉舟」出自项羽的故事，比喻下定决心、不留退路、拼死一搏。"
+        },
+        {
+          "id": 72,
+          "label": 0,
+          "text": "「祸不单行」指不幸的事往往接二连三地发生，提醒人们在遭遇挫折时更要小心防范。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            70,
+            72,
+            71
+          ],
+          "top1": 70,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.02769,
+          "marginNorm": 0.572077,
+          "candidates": [
+            {
+              "id": 70,
+              "label": 1,
+              "dense": 0.440401,
+              "sparse": 0,
+              "rrf": 0.032787,
+              "colbert": 5.842523
+            },
+            {
+              "id": 71,
+              "label": 0,
+              "dense": 0.391999,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 4.753638
+            },
+            {
+              "id": 72,
+              "label": 0,
+              "dense": 0.412711,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 5.920503
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            70,
+            71,
+            72
+          ],
+          "top1": 70,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000785,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 70,
+              "label": 1,
+              "dense": 0.440401,
+              "sparse": 0,
+              "rrf": 0.032787,
+              "colbert": 5.842523
+            },
+            {
+              "id": 71,
+              "label": 0,
+              "dense": 0.391999,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 4.753638
+            },
+            {
+              "id": 72,
+              "label": 0,
+              "dense": 0.412711,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 5.920503
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            72,
+            70,
+            71
+          ],
+          "top1": 72,
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.077979,
+          "marginNorm": -0.066828,
+          "candidates": [
+            {
+              "id": 70,
+              "label": 1,
+              "dense": 0.440401,
+              "sparse": 0,
+              "rrf": 0.032787,
+              "colbert": 5.842523
+            },
+            {
+              "id": 71,
+              "label": 0,
+              "dense": 0.391999,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 4.753638
+            },
+            {
+              "id": 72,
+              "label": 0,
+              "dense": 0.412711,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 5.920503
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 25,
+      "registre": "litteraire",
+      "difficulte": "difficile",
+      "query": "同事说这顿饭他「买单」，是让他付钱还是让我付钱？",
+      "candidates": [
+        {
+          "id": 73,
+          "label": 1,
+          "text": "「买单」在口语里表示结账付钱，「我买单」就是「我来付钱」，由说话人承担费用；这个词原本在粤语里写作「埋单」。"
+        },
+        {
+          "id": 74,
+          "label": 0,
+          "text": "「点单」指顾客在餐厅挑选菜品并告诉服务员，之后厨房才会开始准备。"
+        },
+        {
+          "id": 75,
+          "label": 0,
+          "text": "「AA制」指大家一起吃饭时各人支付自己那一份费用，谁也不请谁。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            73,
+            74,
+            75
+          ],
+          "top1": 73,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.077289,
+          "marginNorm": 0.873932,
+          "candidates": [
+            {
+              "id": 73,
+              "label": 1,
+              "dense": 0.672316,
+              "sparse": 0.483833,
+              "rrf": 0.032787,
+              "colbert": 13.251508
+            },
+            {
+              "id": 74,
+              "label": 0,
+              "dense": 0.595027,
+              "sparse": 0.091735,
+              "rrf": 0.032258,
+              "colbert": 11.759811
+            },
+            {
+              "id": 75,
+              "label": 0,
+              "dense": 0.583878,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 12.496477
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            73,
+            74,
+            75
+          ],
+          "top1": 73,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065,
+          "candidates": [
+            {
+              "id": 73,
+              "label": 1,
+              "dense": 0.672316,
+              "sparse": 0.483833,
+              "rrf": 0.032787,
+              "colbert": 13.251508
+            },
+            {
+              "id": 74,
+              "label": 0,
+              "dense": 0.595027,
+              "sparse": 0.091735,
+              "rrf": 0.032258,
+              "colbert": 11.759811
+            },
+            {
+              "id": 75,
+              "label": 0,
+              "dense": 0.583878,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 12.496477
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            73,
+            75,
+            74
+          ],
+          "top1": 73,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.755031,
+          "marginNorm": 0.506156,
+          "candidates": [
+            {
+              "id": 73,
+              "label": 1,
+              "dense": 0.672316,
+              "sparse": 0.483833,
+              "rrf": 0.032787,
+              "colbert": 13.251508
+            },
+            {
+              "id": 74,
+              "label": 0,
+              "dense": 0.595027,
+              "sparse": 0.091735,
+              "rrf": 0.032258,
+              "colbert": 11.759811
+            },
+            {
+              "id": 75,
+              "label": 0,
+              "dense": 0.583878,
+              "sparse": 0,
+              "rrf": 0.031746,
+              "colbert": 12.496477
+            }
+          ]
+        }
+      }
+    },
+    {
+      "groupe": 26,
+      "registre": "litteraire",
+      "difficulte": "moyenne",
+      "query": "老师夸小明「举一反三」，这是在夸他什么？",
+      "candidates": [
+        {
+          "id": 76,
+          "label": 1,
+          "text": "「举一反三」出自《论语》，指从一件事物类推而知道许多其他事物，形容人善于触类旁通、由此及彼地推理。"
+        },
+        {
+          "id": 77,
+          "label": 0,
+          "text": "「三心二意」形容人拿不定主意、心思不专一，与「专心致志」意思相反。"
+        },
+        {
+          "id": 78,
+          "label": 0,
+          "text": "「温故知新」也出自《论语》，指温习旧知识可以获得新的理解，强调复习的重要性。"
+        }
+      ],
+      "modes": {
+        "dense": {
+          "order": [
+            76,
+            78,
+            77
+          ],
+          "top1": 76,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.142219,
+          "marginNorm": 0.590824,
+          "candidates": [
+            {
+              "id": 76,
+              "label": 1,
+              "dense": 0.551126,
+              "sparse": 0.210821,
+              "rrf": 0.032787,
+              "colbert": 9.989609
+            },
+            {
+              "id": 77,
+              "label": 0,
+              "dense": 0.310413,
+              "sparse": 0.050963,
+              "rrf": 0.032002,
+              "colbert": 5.847436
+            },
+            {
+              "id": 78,
+              "label": 0,
+              "dense": 0.408907,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 6.765183
+            }
+          ]
+        },
+        "hybrid": {
+          "order": [
+            76,
+            77,
+            78
+          ],
+          "top1": 76,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000785,
+          "marginNorm": 1,
+          "candidates": [
+            {
+              "id": 76,
+              "label": 1,
+              "dense": 0.551126,
+              "sparse": 0.210821,
+              "rrf": 0.032787,
+              "colbert": 9.989609
+            },
+            {
+              "id": 77,
+              "label": 0,
+              "dense": 0.310413,
+              "sparse": 0.050963,
+              "rrf": 0.032002,
+              "colbert": 5.847436
+            },
+            {
+              "id": 78,
+              "label": 0,
+              "dense": 0.408907,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 6.765183
+            }
+          ]
+        },
+        "rerank": {
+          "order": [
+            76,
+            78,
+            77
+          ],
+          "top1": 76,
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.224427,
+          "marginNorm": 0.778438,
+          "candidates": [
+            {
+              "id": 76,
+              "label": 1,
+              "dense": 0.551126,
+              "sparse": 0.210821,
+              "rrf": 0.032787,
+              "colbert": 9.989609
+            },
+            {
+              "id": 77,
+              "label": 0,
+              "dense": 0.310413,
+              "sparse": 0.050963,
+              "rrf": 0.032002,
+              "colbert": 5.847436
+            },
+            {
+              "id": 78,
+              "label": 0,
+              "dense": 0.408907,
+              "sparse": 0,
+              "rrf": 0.032002,
+              "colbert": 6.765183
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "aggregates": {
+    "byMode": {
+      "dense": {
+        "successAt1": 23,
+        "total": 26,
+        "ratio": 0.884615,
+        "meanRank": 1.115385,
+        "meanMargin": 0.089356,
+        "meanMarginNorm": 0.523262,
+        "failures": [
+          10,
+          14,
+          16
+        ]
+      },
+      "hybrid": {
+        "successAt1": 26,
+        "total": 26,
+        "ratio": 1,
+        "meanRank": 1,
+        "meanMargin": 0.000476,
+        "meanMarginNorm": 0.523263,
+        "failures": []
+      },
+      "rerank": {
+        "successAt1": 22,
+        "total": 26,
+        "ratio": 0.846154,
+        "meanRank": 1.153846,
+        "meanMargin": 1.758891,
+        "meanMarginNorm": 0.473511,
+        "failures": [
+          10,
+          14,
+          16,
+          24
+        ]
+      }
+    },
+    "byRegistre": {
+      "courant": {
+        "n": 6,
+        "dense": 6,
+        "hybrid": 6,
+        "rerank": 6
+      },
+      "technique": {
+        "n": 6,
+        "dense": 5,
+        "hybrid": 6,
+        "rerank": 5
+      },
+      "juridique-travail": {
+        "n": 5,
+        "dense": 3,
+        "hybrid": 5,
+        "rerank": 3
+      },
+      "medical": {
+        "n": 5,
+        "dense": 5,
+        "hybrid": 5,
+        "rerank": 5
+      },
+      "litteraire": {
+        "n": 4,
+        "dense": 4,
+        "hybrid": 4,
+        "rerank": 3
+      }
+    },
+    "byDifficulte": {
+      "facile": {
+        "n": 9,
+        "dense": 8,
+        "hybrid": 9,
+        "rerank": 8
+      },
+      "moyenne": {
+        "n": 11,
+        "dense": 10,
+        "hybrid": 11,
+        "rerank": 10
+      },
+      "difficile": {
+        "n": 6,
+        "dense": 5,
+        "hybrid": 6,
+        "rerank": 4
+      }
+    },
+    "pairesLexicales": {
+      "5": {
+        "dense": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.079347,
+          "marginNorm": 0.497425
+        },
+        "hybrid": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065
+        },
+        "rerank": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.96682,
+          "marginNorm": 0.359987
+        }
+      },
+      "14": {
+        "dense": {
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.029825,
+          "marginNorm": -0.585174
+        },
+        "hybrid": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0,
+          "marginNorm": 0
+        },
+        "rerank": {
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.411903,
+          "marginNorm": -0.545101
+        }
+      },
+      "16": {
+        "dense": {
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.026103,
+          "marginNorm": -0.202884
+        },
+        "hybrid": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0,
+          "marginNorm": 0
+        },
+        "rerank": {
+          "success": false,
+          "rankPertinent": 2,
+          "margin": -0.486372,
+          "marginNorm": -0.17278
+        }
+      },
+      "20": {
+        "dense": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.160562,
+          "marginNorm": 0.819447
+        },
+        "hybrid": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065
+        },
+        "rerank": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 3.260089,
+          "marginNorm": 0.794445
+        }
+      },
+      "25": {
+        "dense": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.077289,
+          "marginNorm": 0.873932
+        },
+        "hybrid": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.000529,
+          "marginNorm": 0.508065
+        },
+        "rerank": {
+          "success": true,
+          "rankPertinent": 1,
+          "margin": 0.755031,
+          "marginNorm": 0.506156
+        }
+      }
+    },
+    "disagreements": {
+      "denseVshybrid": [
+        10,
+        14,
+        16
+      ],
+      "hybridVsrerank": [
+        10,
+        14,
+        16,
+        24
+      ],
+      "denseVsrerank": [
+        24
+      ]
+    },
+    "litiges": [
+      10,
+      14,
+      16,
+      24
+    ]
+  }
+}

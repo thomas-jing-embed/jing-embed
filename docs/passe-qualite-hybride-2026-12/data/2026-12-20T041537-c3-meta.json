@@ -1,0 +1,11 @@
+﻿{
+    "generatedAt":  "2026-12-20T04:15:57.6918661+01:00",
+    "hostname":  "THOMAS",
+    "port":  8858,
+    "branchJarSha256":  "82a43bfacbe92703fa43c72ca44fac8f4b3ab98d40dd499f458e2ae89db6dd80",
+    "modelId":  "a-ivanovitch/bge-m3-onnx",
+    "modelFile":  "model_fp32.onnx",
+    "gitCommit":  "c82566541ccfe573e444224e25ca35eede6489ff",
+    "c3ProbeExit":  0,
+    "command":  "java \u003cflags production + jingembed.model.* fp32 non renomme\u003e -jar .work-rerank\\target\\quarkus-app\\quarkus-run.jar ; node campagne/c3-dense.mjs ; node campagne/c3-probe.mjs"
+}

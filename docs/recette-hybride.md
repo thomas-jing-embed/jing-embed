@@ -87,11 +87,13 @@ stocké : tout est recalculé à chaque appel (stateless de bout en bout).
 
 ## 7. Limites honnêtes
 
-- La qualité de l'hybride est mesurée (2026-12-19, banc-zh 26 groupes ZH + 5 FR, binaire
-  v0.2.3 gelé — `docs/passe-qualite-hybride-2026-12/01-resultats.md`) : dense 23/26, RRF k=60
-  26/26, RRF+rerank 22/26. C'est un SIGNAL (31 groupes), pas une preuve.
-- Le rerank ColBERT MaxSim est **expérimental** : mesuré 22/26 (export int8) et 23/26
-  (export fp32 3-têtes tiers), contre 26/26 pour le RRF seul — le rerank DÉGRADE le classement
+- La qualité de l'hybride est mesurée (2026-12-19, banc-zh soldé par décision de Thomas le
+  2026-12-21 : 24 groupes ZH + 5 FR, binaire v0.2.3 gelé — `docs/passe-qualite-hybride-2026-12/01-resultats.md`
+  et `09-rejugement-paires-2026-12-21.md`) : dense 22/24, RRF k=60 24/24, RRF+rerank 22/24.
+  C'est un SIGNAL (29 groupes), pas une preuve ; les paires 14 (non tranchée) et 24 (Thomas
+  maintient que le doc 71 répond) ont été retirées le 2026-12-21.
+- Le rerank ColBERT MaxSim est **expérimental** : mesuré 22/24 (export int8) et 22/24
+  (export fp32 3-têtes tiers), contre 24/24 pour le RRF seul — le rerank DÉGRADE le classement
   sur ce banc dans les deux précisions ; ne l'activer (`--rerank`) qu'en connaissance de cause,
   jamais le présenter comme un gain de qualité garanti.
 - L'export fp32 officiel (BAAI/bge-m3, celui de ModelScope) ne sert QUE le dense :
@@ -103,4 +105,4 @@ stocké : tout est recalculé à chaque appel (stateless de bout en bout).
   delta est la FORME : un seul binaire, zéro Python, MCP natif.
 
 *Document écrit le 2026-12-10 (passe Excellence acte 2, marche 2), mis à jour le 2026-12-20
-(C7 : rerank expérimental, faits d'export int8) et le 2026-12-21 (titre v0.2.2, coûts T20).*
+(C7 : rerank expérimental, faits d'export int8) et le 2026-12-21 (titre v0.2.2, coûts T20, banc soldé par décision de Thomas).*

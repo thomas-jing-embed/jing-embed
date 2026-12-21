@@ -547,12 +547,12 @@ the measured worst case (`proxy_read_timeout 65s` vs `jingembed.batching.wait-ms
   **Measured 2026-12-13** (same machine, 3 reps, warmup 50): sparse p50 135-138 ms on
   ~29-token texts / 2,250-2,265 ms on 512-token texts (payload 1,001 B / 1,590 B);
   ColBERT p50 141-147 ms / 2,477-2,868 ms (payload 356,027 B / 6,483,281 B) — details in
-  `docs/passe-nuit-excellence-2026-12-13/flash/01-performance-flash.md`. **Measured 2026-12-19**
-  (26 ZH groups + 5 FR, frozen v0.2.3 — `docs/passe-qualite-hybride-2026-12/01-resultats.md`):
-  success@1 dense 23/26, RRF k=60 26/26, RRF+rerank 22/26 — **the ColBERT MaxSim rerank
-  degrades ranking on this bench** (int8; 23/26 with a third-party fp32 3-head export) and is
+  `docs/passe-nuit-excellence-2026-12-13/flash/01-performance-flash.md`. **Measured 2026-12-19, bench settled by Thomas on 2026-12-21** (24 ZH groups + 5 FR, frozen v0.2.3 — `docs/passe-qualite-hybride-2026-12/01-resultats.md` and `09-rejugement-paires-2026-12-21.md`):
+  success@1 dense 22/24, RRF k=60 24/24, RRF+rerank 22/24 — **the ColBERT MaxSim rerank
+  degrades ranking on this bench** (int8; 22/24 with a third-party fp32 3-head export) and is
   therefore **EXPERIMENTAL**: enable it knowingly, it is not a guaranteed quality gain. Signal,
-  not proof (31-group bench, 3 pairs unjudged/contested). Reference recipe: RRF k=60
+  not proof (29-group bench); pairs 14 (left unjudged) and 24 (Thomas maintains that doc 71
+  answers) were withdrawn on 2026-12-21. Reference recipe: RRF k=60
   (dense+sparse) → top-K → optional MaxSim rerank.
 
 - **GPU (CUDA).** Experimental build exists (`-P gpu`), fail-fast, but **not

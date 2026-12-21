@@ -1,0 +1,59 @@
+﻿{
+    "generatedAt":  "2026-12-20T23:39:24.2009311+01:00",
+    "startedAt":  "2026-12-20T23:38:16.4506081+01:00",
+    "hostname":  "THOMAS",
+    "machine":  "Ryzen 5 7520U / 16 Go / JDK 25 / Windows 10 / CPU only",
+    "port":  8858,
+    "protocol":  "solo pur : concurrency 1, 80 requetes dont 50 de chauffe -\u003e 30 mesurees, 3 reps, prechauffe 16c x64 (corrige le run ou warmup 50 avait absorbe les 30 requetes)",
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "appJarSha256":  "05f4fd3e75d239a31132edea23c1f3dccc279291c5757513e96e86f9306171e8",
+    "gitCommit":  "3ee316822391303a652201a2f60ae30479cddb2a",
+    "runs":  [
+                 {
+                     "rep":  1,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\verification-6-axes-2026-12-20\\data\\solo-2026-12-20T233816\\solo-rep1.json",
+                     "ok":  30,
+                     "all":  30,
+                     "p50":  145.2697,
+                     "p95":  201.0053,
+                     "p99":  210.1516,
+                     "max":  210.1516,
+                     "goodput":  null,
+                     "warmup":  50,
+                     "workingSetBytes":  1254133760,
+                     "privateBytes":  1348141056
+                 },
+                 {
+                     "rep":  2,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\verification-6-axes-2026-12-20\\data\\solo-2026-12-20T233816\\solo-rep2.json",
+                     "ok":  30,
+                     "all":  30,
+                     "p50":  156.4454,
+                     "p95":  234.0935,
+                     "p99":  316.6668,
+                     "max":  316.6668,
+                     "goodput":  null,
+                     "warmup":  50,
+                     "workingSetBytes":  1255333888,
+                     "privateBytes":  1349066752
+                 },
+                 {
+                     "rep":  3,
+                     "file":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\docs\\verification-6-axes-2026-12-20\\data\\solo-2026-12-20T233816\\solo-rep3.json",
+                     "ok":  30,
+                     "all":  30,
+                     "p50":  201.5422,
+                     "p95":  306.5383,
+                     "p99":  368.6195,
+                     "max":  368.6195,
+                     "goodput":  null,
+                     "warmup":  50,
+                     "workingSetBytes":  1257680896,
+                     "privateBytes":  1350025216
+                 }
+             ],
+    "reference":  {
+                      "solo_20261130":  "~134 ms (temoins : 134 ms le 2026-12-07, min 135,5 ms le 2026-12-08)"
+                  }
+}

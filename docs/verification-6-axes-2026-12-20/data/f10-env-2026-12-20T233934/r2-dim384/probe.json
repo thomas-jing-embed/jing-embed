@@ -1,0 +1,7 @@
+{
+  "action": "models",
+  "generatedAt": "2026-12-20T22:39:49.091Z",
+  "url": "http://127.0.0.1:8858",
+  "status": 200,
+  "body": "{\"data\":[{\"created\":1797806386,\"id\":\"hash-384\",\"object\":\"model\",\"owned_by\":\"jing-embed\",\"type\":\"embedding\"}],\"object\":\"list\"}"
+}

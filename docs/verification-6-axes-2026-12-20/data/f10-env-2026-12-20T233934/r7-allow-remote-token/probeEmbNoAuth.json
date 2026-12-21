@@ -1,0 +1,16 @@
+{
+  "action": "embNoAuth",
+  "generatedAt": "2026-12-20T22:40:54.594Z",
+  "url": "http://127.0.0.1:8858",
+  "res": {
+    "status": 401,
+    "parsed": {
+      "error": {
+        "type": "invalid_request_error",
+        "message": "Unauthorized: Authorization: Bearer <token> header required (jingembed.api-token)",
+        "code": "invalid_api_key"
+      }
+    },
+    "raw": "{\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Unauthorized: Authorization: Bearer <token> header required (jingembed.api-token)\",\"code\":\"invalid_api_key\"}}"
+  }
+}

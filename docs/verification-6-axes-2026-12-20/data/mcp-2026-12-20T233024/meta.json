@@ -1,0 +1,54 @@
+﻿{
+    "generatedAt":  "2026-12-20T23:30:34.8041098+01:00",
+    "startedAt":  "2026-12-20T23:30:24.8431819+01:00",
+    "hostname":  "THOMAS",
+    "machine":  "Ryzen 5 7520U / 16 Go / JDK 25 / Windows 10 / CPU only",
+    "port":  8858,
+    "protocol":  "probes-mcp.mjs (initialize evil/localhost/sans Origin + tools/call embed 16385 chars + temoin court) - binaire GELE, config par defaut (loopback, sans jeton)",
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "appJarSha256":  "05f4fd3e75d239a31132edea23c1f3dccc279291c5757513e96e86f9306171e8",
+    "gitCommit":  "3ee316822391303a652201a2f60ae30479cddb2a",
+    "readyS":  7.7,
+    "probe":  {
+                  "generatedAt":  "2026-12-20T22:30:34.052Z",
+                  "url":  "http://127.0.0.1:8858",
+                  "results":  {
+                                  "initEvil":  {
+                                                   "status":  403,
+                                                   "ms":  88,
+                                                   "mcpSessionId":  null,
+                                                   "contentType":  null,
+                                                   "body":  ""
+                                               },
+                                  "initLocalhost":  {
+                                                        "status":  200,
+                                                        "ms":  233,
+                                                        "mcpSessionId":  "OTk2ZTc0NzEtZDdiZC00MGM3LTk0NDEtZjNiNTI3YTk1YTg3",
+                                                        "contentType":  "application/json",
+                                                        "body":  "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"capabilities\":{\"logging\":{},\"tools\":{}},\"serverInfo\":{\"name\":\"jing-embed\",\"version\":\"0.2.0-SNAPSHOT\",\"title\":\"jing-embed\"},\"protocolVersion\":\"2025-03-26\",\"resultType\":\"complete\"}}"
+                                                    },
+                                  "initNoOrigin":  {
+                                                       "status":  200,
+                                                       "ms":  11,
+                                                       "mcpSessionId":  "OGExYjE0YzgtMDZmZS00NjFiLWFmZTktZDIyZmZlOGU5YmNi",
+                                                       "contentType":  "application/json",
+                                                       "body":  "{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"capabilities\":{\"logging\":{},\"tools\":{}},\"serverInfo\":{\"name\":\"jing-embed\",\"version\":\"0.2.0-SNAPSHOT\",\"title\":\"jing-embed\"},\"protocolVersion\":\"2025-03-26\",\"resultType\":\"complete\"}}"
+                                                   },
+                                  "toolEmbedTooLong":  {
+                                                           "status":  200,
+                                                           "ms":  116,
+                                                           "mcpSessionId":  null,
+                                                           "contentType":  "application/json",
+                                                           "body":  "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"isError\":false,\"content\":[{\"text\":\"{\\\"error\\\":\\\"text too long (max 16384 characters)\\\"}\",\"type\":\"text\"}],\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"jing-embed\",\"version\":\"0.2.0-SNAPSHOT\"}}}}"
+                                                       },
+                                  "toolEmbedShort":  {
+                                                         "status":  200,
+                                                         "ms":  115,
+                                                         "mcpSessionId":  null,
+                                                         "contentType":  "application/json",
+                                                         "body":  "{\"jsonrpc\":\"2.0\",\"id\":5,\"result\":{\"isError\":false,\"content\":[{\"text\":\"{\\\"dimension\\\":1024,\\\"model\\\":\\\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\\\",\\\"embedding\\\":[-0.036970083,0.03916772,-0.048437346,0.0021532853,-0.020866219,0.0049387403,0.03329645,-0.042379756,-0.01583764,-0.054513615,-0.013303607,2.9132608E-4,-0.012297927,-0.0030702502,0.035462294,-0.023094568,0.022626463,-0.024742765,-0.014448482,0.007925621,-0.021059344,-0.016616717,0.040392403,0.030076379,-0.022395432,0.019804578,0.036725"
+                                                     }
+                              }
+              }
+}

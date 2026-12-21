@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-20T22:27:41.324Z",
+  "label": "main",
+  "port": 8858,
+  "tokenUsed": true,
+  "results": {
+    "models": {
+      "status": 200,
+      "xContentTypeOptions": "nosniff",
+      "cacheControl": "no-store",
+      "contentType": "application/json;charset=UTF-8",
+      "body": "{\"object\":\"list\",\"data\":[{\"type\":\"embedding\",\"owned_by\":\"jing-embed\",\"object\":\"model\",\"id\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"created\":1797805656}]}"
+    },
+    "health": {
+      "status": 200,
+      "xContentTypeOptions": "nosniff",
+      "cacheControl": "no-store",
+      "body": "{\"status\":\"ok\",\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\"}"
+    },
+    "gzipPost": {
+      "status": 200,
+      "contentEncoding": "gzip",
+      "xContentTypeOptions": "nosniff",
+      "cacheControl": "no-store",
+      "rawBytes": 5519,
+      "gunzipOk": true
+    },
+    "corsPostEvil": {
+      "status": 403,
+      "acao": null,
+      "body": ""
+    },
+    "corsOptionsLocalhost": {
+      "status": 200,
+      "acao": "http://localhost:5173",
+      "acam": "POST",
+      "acah": "content-type",
+      "body": ""
+    },
+    "corsOptionsEvil": {
+      "status": 403,
+      "acao": null,
+      "body": ""
+    },
+    "body4MB": {
+      "status": 413,
+      "retryAfter": null,
+      "body": ""
+    },
+    "traversal": {
+      "encSlashEmbeddings": {
+        "path": "/v1/embeddings%2F..%2F..%2Fetc%2Fpasswd",
+        "status": 404,
+        "body": "<html><body><h1>Resource not found</h1></body></html>"
+      },
+      "encV1Models": {
+        "path": "/v1%2F..%2Fmodels",
+        "status": 404,
+        "body": "<html><body><h1>Resource not found</h1></body></html>"
+      },
+      "mcpDotDot": {
+        "path": "/mcp/../v1/models",
+        "status": 200,
+        "body": "{\"object\":\"list\",\"data\":[{\"type\":\"embedding\",\"owned_by\":\"jing-embed\",\"object\":\"model\",\"id\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"created\":17"
+      },
+      "encDotDotHealth": {
+        "path": "/%2e%2e/%2e%2e/v1/health",
+        "status": 200,
+        "body": "{\"status\":\"ok\",\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\"}"
+      }
+    },
+    "methods": {
+      "putEmbeddings": {
+        "status": 405,
+        "body": ""
+      },
+      "deleteModels": {
+        "status": 405,
+        "body": ""
+      },
+      "postTextPlain": {
+        "status": 415,
+        "body": ""
+      }
+    },
+    "metricsNoAuth": {
+      "status": 401,
+      "body": "{\"error\":{\"message\":\"Unauthorized: Authorization: Bearer <token> header required (jingembed.api-token)\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}"
+    },
+    "metricsAuth": {
+      "status": 200,
+      "typeFamilyCount": 79,
+      "duplicateTypeFamilies": [],
+      "jvmGcPauseTypeLines": 1,
+      "jvmGcPauseSeriesLines": 0,
+      "contentLength": 25885
+    },
+    "uniqueTextSent": {
+      "status": 200,
+      "text": "SECU-SONDE-UNIQUE-42"
+    },
+    "healthAfter": {
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\"}"
+    }
+  }
+}

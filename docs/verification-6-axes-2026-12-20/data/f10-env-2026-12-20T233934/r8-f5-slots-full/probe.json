@@ -1,0 +1,22 @@
+{
+  "action": "slotsFull",
+  "generatedAt": "2026-12-20T22:41:07.674Z",
+  "url": "http://127.0.0.1:8858",
+  "req1": {},
+  "req2": {
+    "status": 503,
+    "retryAfter": null,
+    "raw": "{\"error\":{\"message\":\"server busy, retry shortly\",\"cause\":\"slots_full\",\"type\":\"server_error\",\"code\":\"overloaded\"}}"
+  },
+  "third": {
+    "status": 503,
+    "retryAfter": "1",
+    "errorCause": null
+  },
+  "fourth": {
+    "status": 503,
+    "retryAfter": "1",
+    "errorCause": "slots_full",
+    "body": "{\"error\":{\"message\":\"server busy, retry shortly\",\"cause\":\"slots_full\",\"type\":\"server_error\",\"code\":\"overloaded\"}}"
+  }
+}

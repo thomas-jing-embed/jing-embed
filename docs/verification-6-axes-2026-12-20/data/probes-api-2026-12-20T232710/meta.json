@@ -1,0 +1,257 @@
+﻿{
+    "generatedAt":  "2026-12-20T23:27:49.0192163+01:00",
+    "startedAt":  "2026-12-20T23:27:10.6352247+01:00",
+    "hostname":  "THOMAS",
+    "machine":  "Ryzen 5 7520U / 16 Go / JDK 25 / Windows 10 / CPU only",
+    "port":  8858,
+    "protocol":  "probes-api.mjs (models/health/gzip/CORS x3/4Mo/traversal/405/415/metrics token+dups/texte unique) - allow-remote=true + api-token - frozen puis main",
+    "frozenJarSha256Before":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "frozenAppJarSha256Before":  "05f4fd3e75d239a31132edea23c1f3dccc279291c5757513e96e86f9306171e8",
+    "frozenJarIntact":  true,
+    "mainJarSha256Before":  "1e7b1ee07b5add3dd02dcdad511f836ae5130ca016fd64e9bc8ca0e8e13c6ff0",
+    "mainJarSha256After":  "1e7b1ee07b5add3dd02dcdad511f836ae5130ca016fd64e9bc8ca0e8e13c6ff0",
+    "gitCommit":  "3ee316822391303a652201a2f60ae30479cddb2a",
+    "workRerankCommit":  "83837169db1f22bd8bc7c156d5369f24f2f5651c",
+    "legs":  [
+                 {
+                     "label":  "frozen",
+                     "jar":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+                     "jarSha256":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+                     "readyS":  9.3,
+                     "probe":  {
+                                   "generatedAt":  "2026-12-20T22:27:21.349Z",
+                                   "label":  "frozen",
+                                   "port":  8858,
+                                   "tokenUsed":  true,
+                                   "results":  {
+                                                   "models":  {
+                                                                  "status":  200,
+                                                                  "xContentTypeOptions":  "nosniff",
+                                                                  "cacheControl":  "no-store",
+                                                                  "contentType":  "application/json;charset=UTF-8",
+                                                                  "body":  "{\"data\":[{\"object\":\"model\",\"id\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"created\":1797805634,\"type\":\"embedding\",\"owned_by\":\"jing-embed\"}],\"object\":\"list\"}"
+                                                              },
+                                                   "health":  {
+                                                                  "status":  200,
+                                                                  "xContentTypeOptions":  "nosniff",
+                                                                  "cacheControl":  "no-store",
+                                                                  "body":  "{\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"status\":\"ok\"}"
+                                                              },
+                                                   "gzipPost":  {
+                                                                    "status":  200,
+                                                                    "contentEncoding":  "gzip",
+                                                                    "xContentTypeOptions":  "nosniff",
+                                                                    "cacheControl":  "no-store",
+                                                                    "rawBytes":  5518,
+                                                                    "gunzipOk":  true
+                                                                },
+                                                   "corsPostEvil":  {
+                                                                        "status":  403,
+                                                                        "acao":  null,
+                                                                        "body":  ""
+                                                                    },
+                                                   "corsOptionsLocalhost":  {
+                                                                                "status":  200,
+                                                                                "acao":  "http://localhost:5173",
+                                                                                "acam":  "POST",
+                                                                                "acah":  "content-type",
+                                                                                "body":  ""
+                                                                            },
+                                                   "corsOptionsEvil":  {
+                                                                           "status":  403,
+                                                                           "acao":  null,
+                                                                           "body":  ""
+                                                                       },
+                                                   "body4MB":  {
+                                                                   "status":  413,
+                                                                   "retryAfter":  null,
+                                                                   "body":  ""
+                                                               },
+                                                   "traversal":  {
+                                                                     "encSlashEmbeddings":  {
+                                                                                                "path":  "/v1/embeddings%2F..%2F..%2Fetc%2Fpasswd",
+                                                                                                "status":  404,
+                                                                                                "body":  "\u003chtml\u003e\u003cbody\u003e\u003ch1\u003eResource not found\u003c/h1\u003e\u003c/body\u003e\u003c/html\u003e"
+                                                                                            },
+                                                                     "encV1Models":  {
+                                                                                         "path":  "/v1%2F..%2Fmodels",
+                                                                                         "status":  404,
+                                                                                         "body":  "\u003chtml\u003e\u003cbody\u003e\u003ch1\u003eResource not found\u003c/h1\u003e\u003c/body\u003e\u003c/html\u003e"
+                                                                                     },
+                                                                     "mcpDotDot":  {
+                                                                                       "path":  "/mcp/../v1/models",
+                                                                                       "status":  200,
+                                                                                       "body":  "{\"data\":[{\"object\":\"model\",\"id\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"created\":1797805634,\"type\":\"embedding\",\"owned_by\":\"jing-embed\"}],\"obje"
+                                                                                   },
+                                                                     "encDotDotHealth":  {
+                                                                                             "path":  "/%2e%2e/%2e%2e/v1/health",
+                                                                                             "status":  200,
+                                                                                             "body":  "{\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"status\":\"ok\"}"
+                                                                                         }
+                                                                 },
+                                                   "methods":  {
+                                                                   "putEmbeddings":  {
+                                                                                         "status":  405,
+                                                                                         "body":  ""
+                                                                                     },
+                                                                   "deleteModels":  {
+                                                                                        "status":  405,
+                                                                                        "body":  ""
+                                                                                    },
+                                                                   "postTextPlain":  {
+                                                                                         "status":  415,
+                                                                                         "body":  ""
+                                                                                     }
+                                                               },
+                                                   "metricsNoAuth":  {
+                                                                         "status":  401,
+                                                                         "body":  "{\"error\":{\"message\":\"Unauthorized: Authorization: Bearer \u003ctoken\u003e header required (jingembed.api-token)\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}"
+                                                                     },
+                                                   "metricsAuth":  {
+                                                                       "status":  200,
+                                                                       "typeFamilyCount":  79,
+                                                                       "duplicateTypeFamilies":  [
+
+                                                                                                 ],
+                                                                       "jvmGcPauseTypeLines":  1,
+                                                                       "jvmGcPauseSeriesLines":  0,
+                                                                       "contentLength":  25906
+                                                                   },
+                                                   "uniqueTextSent":  {
+                                                                          "status":  200,
+                                                                          "text":  "SECU-SONDE-UNIQUE-42"
+                                                                      },
+                                                   "healthAfter":  {
+                                                                       "status":  200,
+                                                                       "body":  "{\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"status\":\"ok\"}"
+                                                                   }
+                                               }
+                               },
+                     "logLeak":  {
+                                     "uniqueTextLeaked":  false,
+                                     "tokenLeaked":  false,
+                                     "uniqueText":  "SECU-SONDE-UNIQUE-42"
+                                 }
+                 },
+                 {
+                     "label":  "main",
+                     "jar":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.work-rerank\\target\\quarkus-app\\quarkus-run.jar",
+                     "jarSha256":  "1e7b1ee07b5add3dd02dcdad511f836ae5130ca016fd64e9bc8ca0e8e13c6ff0",
+                     "readyS":  7.2,
+                     "probe":  {
+                                   "generatedAt":  "2026-12-20T22:27:41.324Z",
+                                   "label":  "main",
+                                   "port":  8858,
+                                   "tokenUsed":  true,
+                                   "results":  {
+                                                   "models":  {
+                                                                  "status":  200,
+                                                                  "xContentTypeOptions":  "nosniff",
+                                                                  "cacheControl":  "no-store",
+                                                                  "contentType":  "application/json;charset=UTF-8",
+                                                                  "body":  "{\"object\":\"list\",\"data\":[{\"type\":\"embedding\",\"owned_by\":\"jing-embed\",\"object\":\"model\",\"id\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"created\":1797805656}]}"
+                                                              },
+                                                   "health":  {
+                                                                  "status":  200,
+                                                                  "xContentTypeOptions":  "nosniff",
+                                                                  "cacheControl":  "no-store",
+                                                                  "body":  "{\"status\":\"ok\",\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\"}"
+                                                              },
+                                                   "gzipPost":  {
+                                                                    "status":  200,
+                                                                    "contentEncoding":  "gzip",
+                                                                    "xContentTypeOptions":  "nosniff",
+                                                                    "cacheControl":  "no-store",
+                                                                    "rawBytes":  5519,
+                                                                    "gunzipOk":  true
+                                                                },
+                                                   "corsPostEvil":  {
+                                                                        "status":  403,
+                                                                        "acao":  null,
+                                                                        "body":  ""
+                                                                    },
+                                                   "corsOptionsLocalhost":  {
+                                                                                "status":  200,
+                                                                                "acao":  "http://localhost:5173",
+                                                                                "acam":  "POST",
+                                                                                "acah":  "content-type",
+                                                                                "body":  ""
+                                                                            },
+                                                   "corsOptionsEvil":  {
+                                                                           "status":  403,
+                                                                           "acao":  null,
+                                                                           "body":  ""
+                                                                       },
+                                                   "body4MB":  {
+                                                                   "status":  413,
+                                                                   "retryAfter":  null,
+                                                                   "body":  ""
+                                                               },
+                                                   "traversal":  {
+                                                                     "encSlashEmbeddings":  {
+                                                                                                "path":  "/v1/embeddings%2F..%2F..%2Fetc%2Fpasswd",
+                                                                                                "status":  404,
+                                                                                                "body":  "\u003chtml\u003e\u003cbody\u003e\u003ch1\u003eResource not found\u003c/h1\u003e\u003c/body\u003e\u003c/html\u003e"
+                                                                                            },
+                                                                     "encV1Models":  {
+                                                                                         "path":  "/v1%2F..%2Fmodels",
+                                                                                         "status":  404,
+                                                                                         "body":  "\u003chtml\u003e\u003cbody\u003e\u003ch1\u003eResource not found\u003c/h1\u003e\u003c/body\u003e\u003c/html\u003e"
+                                                                                     },
+                                                                     "mcpDotDot":  {
+                                                                                       "path":  "/mcp/../v1/models",
+                                                                                       "status":  200,
+                                                                                       "body":  "{\"object\":\"list\",\"data\":[{\"type\":\"embedding\",\"owned_by\":\"jing-embed\",\"object\":\"model\",\"id\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\",\"created\":17"
+                                                                                   },
+                                                                     "encDotDotHealth":  {
+                                                                                             "path":  "/%2e%2e/%2e%2e/v1/health",
+                                                                                             "status":  200,
+                                                                                             "body":  "{\"status\":\"ok\",\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\"}"
+                                                                                         }
+                                                                 },
+                                                   "methods":  {
+                                                                   "putEmbeddings":  {
+                                                                                         "status":  405,
+                                                                                         "body":  ""
+                                                                                     },
+                                                                   "deleteModels":  {
+                                                                                        "status":  405,
+                                                                                        "body":  ""
+                                                                                    },
+                                                                   "postTextPlain":  {
+                                                                                         "status":  415,
+                                                                                         "body":  ""
+                                                                                     }
+                                                               },
+                                                   "metricsNoAuth":  {
+                                                                         "status":  401,
+                                                                         "body":  "{\"error\":{\"message\":\"Unauthorized: Authorization: Bearer \u003ctoken\u003e header required (jingembed.api-token)\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}"
+                                                                     },
+                                                   "metricsAuth":  {
+                                                                       "status":  200,
+                                                                       "typeFamilyCount":  79,
+                                                                       "duplicateTypeFamilies":  [
+
+                                                                                                 ],
+                                                                       "jvmGcPauseTypeLines":  1,
+                                                                       "jvmGcPauseSeriesLines":  0,
+                                                                       "contentLength":  25885
+                                                                   },
+                                                   "uniqueTextSent":  {
+                                                                          "status":  200,
+                                                                          "text":  "SECU-SONDE-UNIQUE-42"
+                                                                      },
+                                                   "healthAfter":  {
+                                                                       "status":  200,
+                                                                       "body":  "{\"status\":\"ok\",\"dimension\":1024,\"model\":\"gpahal/bge-m3-onnx-int8/model_quantized.onnx\"}"
+                                                                   }
+                                               }
+                               },
+                     "logLeak":  {
+                                     "uniqueTextLeaked":  false,
+                                     "tokenLeaked":  false,
+                                     "uniqueText":  "SECU-SONDE-UNIQUE-42"
+                                 }
+                 }
+             ]
+}

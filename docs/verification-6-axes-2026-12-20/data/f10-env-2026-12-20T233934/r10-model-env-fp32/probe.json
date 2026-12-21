@@ -1,0 +1,35 @@
+{
+  "action": "sparseOk",
+  "generatedAt": "2026-12-20T22:41:47.452Z",
+  "url": "http://127.0.0.1:8858",
+  "res": {
+    "status": 200,
+    "parsed": {
+      "object": "list",
+      "data": [
+        {
+          "object": "embedding",
+          "index": 0,
+          "sparse": [
+            {
+              "index": 6,
+              "value": 0.0636929
+            },
+            {
+              "index": 49125,
+              "value": 0.36082786
+            }
+          ]
+        }
+      ],
+      "model": "a-ivanovitch/bge-m3-onnx/model_fp32.renamed.onnx",
+      "usage": {
+        "prompt_tokens": 4,
+        "total_tokens": 4,
+        "truncated": false
+      }
+    },
+    "raw": "{\"object\":\"list\",\"data\":[{\"object\":\"embedding\",\"index\":0,\"sparse\":[{\"index\":6,\"value\":0.0636929},{\"index\":49125,\"value\":0.36082786}]}],\"model\":\"a-ivanovitch/bge-m3-onnx/model_fp32.renamed.onnx\",\"usage\":{\"prompt_tokens\":4,\"total_tokens\":4,\"truncated\":false}}"
+  },
+  "entries": 2
+}

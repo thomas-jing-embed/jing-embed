@@ -1,0 +1,16 @@
+{
+  "action": "chars101",
+  "generatedAt": "2026-12-20T22:40:14.407Z",
+  "url": "http://127.0.0.1:8858",
+  "res": {
+    "status": 400,
+    "parsed": {
+      "error": {
+        "type": "invalid_request_error",
+        "message": "Entry too long (101 characters) — maximum is 100 (jingembed.max-chars)",
+        "code": "invalid_input"
+      }
+    },
+    "raw": "{\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Entry too long (101 characters) — maximum is 100 (jingembed.max-chars)\",\"code\":\"invalid_input\"}}"
+  }
+}

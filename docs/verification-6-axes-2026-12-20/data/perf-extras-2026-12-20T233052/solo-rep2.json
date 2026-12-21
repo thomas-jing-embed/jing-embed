@@ -1,0 +1,47 @@
+{
+  "benchVersion": 2,
+  "generatedAt": "2026-12-20T22:37:39.140Z",
+  "nodeVersion": "v24.14.0",
+  "hostname": "Thomas",
+  "gitCommit": "3ee316822391303a652201a2f60ae30479cddb2a",
+  "url": "http://127.0.0.1:8858/v1/embeddings",
+  "concurrency": 1,
+  "requests": 30,
+  "batch": 1,
+  "openLoop": false,
+  "rate": 12,
+  "warmup": 50,
+  "warmupSec": 0,
+  "timeoutMs": 70000,
+  "measuredAll": 0,
+  "measuredOk": 0,
+  "errors": 0,
+  "statusCounts": {
+    "200": 30
+  },
+  "maxDriftMs": 0,
+  "emissionWindowS": null,
+  "latenciesAllMs": {
+    "min": null,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "tailSamples": 0
+  },
+  "latenciesOkMs": {
+    "min": null,
+    "p50": null,
+    "p90": null,
+    "p95": null,
+    "p99": null,
+    "max": null,
+    "tailSamples": 0
+  },
+  "goodputReqS": 0,
+  "goodputTextsS": 0,
+  "totalTimeS": 5.0886685,
+  "latenciesRawAllMs": [],
+  "latenciesRawOkMs": []
+}

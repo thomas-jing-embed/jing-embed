@@ -1,0 +1,16 @@
+{
+  "action": "batch3",
+  "generatedAt": "2026-12-20T22:40:01.666Z",
+  "url": "http://127.0.0.1:8858",
+  "res": {
+    "status": 400,
+    "parsed": {
+      "error": {
+        "type": "invalid_request_error",
+        "message": "Too many entries (3) — maximum is 2 for encoding_format float (jingembed.max-batch)",
+        "code": "invalid_input"
+      }
+    },
+    "raw": "{\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Too many entries (3) — maximum is 2 for encoding_format float (jingembed.max-batch)\",\"code\":\"invalid_input\"}}"
+  }
+}

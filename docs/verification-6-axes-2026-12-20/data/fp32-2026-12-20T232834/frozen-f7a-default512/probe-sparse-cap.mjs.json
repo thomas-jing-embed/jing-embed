@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-20T22:29:29.947Z",
+  "label": "frozen-f7a-default512",
+  "url": "http://127.0.0.1:8858",
+  "results": {
+    "big2500": {
+      "key": "big2500",
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 512,
+        "truncated": true,
+        "total_tokens": 512
+      },
+      "textChars": 2500,
+      "sparseEntries": 279,
+      "firstIndices": [
+        514,
+        562,
+        852,
+        1147,
+        1189
+      ],
+      "lastIndex": 249816,
+      "ascending": true,
+      "nonNegative": true,
+      "raw": "{\"object\":\"list\",\"data\":[{\"object\":\"embedding\",\"index\":0,\"sparse\":[{\"index\":514,\"value\":0.029733755},{\"index\":562,\"value\":0.10385991},{\"index\":852,\"value\":0.038309887},{\"index\":1147,\"value\":0.07768659},{\"index\":1189,\"value\":0.11164375},{\"index\":1420,\"value\":0.0061161965},{\"index\":1965,\"value\":0.08860892},{\"index\":1971,\"value\":0.15727498},{\"index\":3195,\"value\":0.06153311},{\"index\":3270,\"value\":0.00"
+    },
+    "control100": {
+      "key": "control100",
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 32,
+        "truncated": false,
+        "total_tokens": 32
+      },
+      "textChars": 100,
+      "sparseEntries": 16,
+      "firstIndices": [
+        37530,
+        48563,
+        62670,
+        70100,
+        88012
+      ],
+      "lastIndex": 249337,
+      "ascending": true,
+      "nonNegative": true,
+      "raw": "{\"object\":\"list\",\"data\":[{\"object\":\"embedding\",\"index\":0,\"sparse\":[{\"index\":37530,\"value\":0.097724564},{\"index\":48563,\"value\":0.17070907},{\"index\":62670,\"value\":0.14986561},{\"index\":70100,\"value\":0.107550256},{\"index\":88012,\"value\":0.17128251},{\"index\":108281,\"value\":0.16090894},{\"index\":118585,\"value\":0.16163963},{\"index\":178859,\"value\":0.17299503},{\"index\":185808,\"value\":0.19317423},{\"index\":243"
+    }
+  }
+}

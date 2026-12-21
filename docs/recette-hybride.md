@@ -1,4 +1,4 @@
-# Recette hybride Jing-Embed — dense + sparse + ColBERT (v0.3)
+# Recette hybride Jing-Embed — dense + sparse + ColBERT (v0.2.2)
 
 *Documentation de la brique de référence. C'est une RECETTE, pas un index : Jing-Embed
 reste sans état — les ingrédients sortent de l'API, la fusion s'exécute chez l'utilisateur
@@ -54,8 +54,9 @@ MaxSim(q, d) = Σ_{i=1..|q|}  max_{j=1..|d|}  ( q_i · d_j )
   sur la requête. Source : Khattab & Zaharia, *ColBERT… Late Interaction over BERT*,
   SIGIR 2020 (arXiv:2004.12832).
 - Coût par paire : |q| × |d| × 1024 multiplications-accumulations (bge-m3 garde 1024 floats
-  par token — PAS les 128 du papier ColBERT ; mesuré 2026-12-07). 32 × 512 tokens ≈ 1-5 ms
-  mono-thread (ordre de grandeur à mesurer).
+  par token — PAS les 128 du papier ColBERT ; mesuré 2026-12-07). Ordre de grandeur mesuré
+  depuis (2026-12-14, T20) : un appel `rerank` pire cas (requête 512 + 20 docs × 512) =
+  **55,8-59,6 s de bout en bout** (inférence 46,6-50,0 s) — voir README, section Performance.
 
 ## 4. Le pipeline complet
 
@@ -77,7 +78,7 @@ colbert_score?` (`?` = seulement avec `--rerank`). Complexité : dense O(N·1024
 sparse O(N·m), RRF O(N log N), MaxSim O(R·|q|·|d|·1024) sur R candidats. Rien n'est
 stocké : tout est recalculé à chaque appel (stateless de bout en bout).
 
-## 6. Outils MCP ajoutés (v0.3)
+## 6. Outils MCP ajoutés (v0.2.2)
 
 - `embed_sparse(text)` → `{"model":…, "sparse":[{"index":0,"value":0.47},…]}`
 - `similarity_sparse(a, b)` → produit scalaire des poids partagés — score **NON borné**
@@ -101,4 +102,5 @@ stocké : tout est recalculé à chaque appel (stateless de bout en bout).
 - Vespa sert l'hybride M3 en plateforme lourde depuis 2024 (Python/Docker) — notre
   delta est la FORME : un seul binaire, zéro Python, MCP natif.
 
-*Document écrit le 2026-12-10 (passe Excellence acte 2, marche 2).*
+*Document écrit le 2026-12-10 (passe Excellence acte 2, marche 2), mis à jour le 2026-12-20
+(C7 : rerank expérimental, faits d'export int8) et le 2026-12-21 (titre v0.2.2, coûts T20).*

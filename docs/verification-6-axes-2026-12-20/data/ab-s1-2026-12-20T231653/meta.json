@@ -1,0 +1,119 @@
+﻿{
+    "generatedAt":  "2026-12-20T23:21:53.2932597+01:00",
+    "startedAt":  "2026-12-20T23:16:53.1774218+01:00",
+    "hostname":  "THOMAS",
+    "machine":  "Ryzen 5 7520U / 16 Go / JDK 25 / Windows 10 / CPU only",
+    "processorCount":  8,
+    "port":  8858,
+    "protocol":  "A/B meme jour S1 dense : prechauffe 16c x64 (warmup 0) puis bench.js --open-loop --rate 3 --requests 120 --warmup 0, 3 reps, drift \u003c= 50 ms",
+    "frozenJarSha256Before":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "frozenAppJarSha256Before":  "05f4fd3e75d239a31132edea23c1f3dccc279291c5757513e96e86f9306171e8",
+    "frozenJarIntact":  true,
+    "mainJarSha256Before":  "1e7b1ee07b5add3dd02dcdad511f836ae5130ca016fd64e9bc8ca0e8e13c6ff0",
+    "mainJarSha256After":  "1e7b1ee07b5add3dd02dcdad511f836ae5130ca016fd64e9bc8ca0e8e13c6ff0",
+    "mainJarExpected":  "1e7b1ee07b5add3dd02dcdad511f836ae5130ca016fd64e9bc8ca0e8e13c6ff0",
+    "mainJarMatch":  true,
+    "gitCommit":  "3ee316822391303a652201a2f60ae30479cddb2a",
+    "workRerankCommit":  "83837169db1f22bd8bc7c156d5369f24f2f5651c",
+    "legs":  [
+                 {
+                     "label":  "frozen",
+                     "jar":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+                     "jarSha256":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+                     "readyS":  9.5,
+                     "warm":  {
+                                  "ok":  64,
+                                  "all":  64,
+                                  "p50":  1640.3536
+                              },
+                     "runs":  [
+                                  {
+                                      "rep":  1,
+                                      "attempt":  1,
+                                      "ok":  120,
+                                      "all":  120,
+                                      "p50":  148.334467,
+                                      "p99":  412.332633,
+                                      "goodput":  null,
+                                      "drift":  21.12,
+                                      "workingSetBytes":  1242927104,
+                                      "privateBytes":  1338892288
+                                  },
+                                  {
+                                      "rep":  2,
+                                      "attempt":  1,
+                                      "ok":  120,
+                                      "all":  120,
+                                      "p50":  154.3533,
+                                      "p99":  293.114833,
+                                      "goodput":  null,
+                                      "drift":  17.12,
+                                      "workingSetBytes":  1249091584,
+                                      "privateBytes":  1342402560
+                                  },
+                                  {
+                                      "rep":  3,
+                                      "attempt":  1,
+                                      "ok":  120,
+                                      "all":  120,
+                                      "p50":  167.1437,
+                                      "p99":  352.4692,
+                                      "goodput":  null,
+                                      "drift":  16.01,
+                                      "workingSetBytes":  1268477952,
+                                      "privateBytes":  1343336448
+                                  }
+                              ]
+                 },
+                 {
+                     "label":  "main",
+                     "jar":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\.work-rerank\\target\\quarkus-app\\quarkus-run.jar",
+                     "jarSha256":  "1e7b1ee07b5add3dd02dcdad511f836ae5130ca016fd64e9bc8ca0e8e13c6ff0",
+                     "readyS":  9.2,
+                     "warm":  {
+                                  "ok":  64,
+                                  "all":  64,
+                                  "p50":  2503.3647
+                              },
+                     "runs":  [
+                                  {
+                                      "rep":  1,
+                                      "attempt":  1,
+                                      "ok":  120,
+                                      "all":  120,
+                                      "p50":  170.226367,
+                                      "p99":  373.7211,
+                                      "goodput":  null,
+                                      "drift":  33.28,
+                                      "workingSetBytes":  1255522304,
+                                      "privateBytes":  1358864384
+                                  },
+                                  {
+                                      "rep":  2,
+                                      "attempt":  1,
+                                      "ok":  120,
+                                      "all":  120,
+                                      "p50":  166.3348,
+                                      "p99":  286.537333,
+                                      "goodput":  null,
+                                      "drift":  32.91,
+                                      "workingSetBytes":  1267326976,
+                                      "privateBytes":  1361014784
+                                  },
+                                  {
+                                      "rep":  3,
+                                      "attempt":  1,
+                                      "ok":  120,
+                                      "all":  120,
+                                      "p50":  167.0301,
+                                      "p99":  307.646433,
+                                      "goodput":  null,
+                                      "drift":  19.18,
+                                      "workingSetBytes":  1278599168,
+                                      "privateBytes":  1361948672
+                                  }
+                              ]
+                 }
+             ],
+    "command":  "2 x (java \u003cflags production\u003e -jar \u003cjar\u003e ; prechauffe 16c x64 ; bench.js S1 x3) - frozen puis main, dos a dos"
+}

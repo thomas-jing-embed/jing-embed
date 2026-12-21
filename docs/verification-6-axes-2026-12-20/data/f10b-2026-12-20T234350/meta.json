@@ -1,0 +1,38 @@
+﻿{
+    "generatedAt":  "2026-12-20T23:44:56.4267888+01:00",
+    "startedAt":  "2026-12-20T23:43:50.8726037+01:00",
+    "hostname":  "THOMAS",
+    "machine":  "Ryzen 5 7520U / 16 Go / JDK 25 / Windows 10 / CPU only",
+    "port":  8858,
+    "protocol":  "F10b : preuves complementaires (hote non-loopback refuse sans jeton ; base-url injoignable mentionnee) - canal env uniquement",
+    "artifact":  "C:\\Users\\thoma\\Projets\\DeepSeekHarness\\AppliDeFolie\\target\\quarkus-app\\quarkus-run.jar",
+    "artifactSha256":  "f82be2a4e2663979366d14f7dbb881298ec86276e3232e9de7cdc5f898ecc9f8",
+    "appJarSha256":  "05f4fd3e75d239a31132edea23c1f3dccc279291c5757513e96e86f9306171e8",
+    "gitCommit":  "3ee316822391303a652201a2f60ae30479cddb2a",
+    "runs":  [
+                 {
+                     "run":  "r6b",
+                     "key":  "QUARKUS_HTTP_HOST + JINGEMBED_ALLOW_REMOTE",
+                     "value":  "0.0.0.0 + true (sans token)",
+                     "refused":  true,
+                     "matched":  true,
+                     "detail":  "2026-12-20 23:43:59,510 ERROR [io.quarkus.runtime.Application] (main) Failed to start application: java.lang.RuntimeException: Failed to start quarkus | Caused by: java.lang.IllegalStateException: jingembed.allow-remote=true requires jingembed.api-token (shared token � REST and MCP will require Authorization: Bearer \u003ctoken\u003e, health exempt). Bare exposure is refused by design."
+                 },
+                 {
+                     "run":  "r6c",
+                     "key":  "QUARKUS_HTTP_HOST",
+                     "value":  "0.0.0.0 (allow-remote absent)",
+                     "refused":  true,
+                     "matched":  true,
+                     "detail":  "2026-12-20 23:44:17,904 ERROR [io.quarkus.runtime.Application] (main) Failed to start application: java.lang.RuntimeException: Failed to start quarkus | Caused by: java.lang.IllegalStateException: quarkus.http.host=0.0.0.0 would expose the server on the network WITHOUT authentication. Stay on 127.0.0.1, or set jingembed.allow-remote=true ONLY if an authenticated proxy protects the service."
+                 },
+                 {
+                     "run":  "r12b",
+                     "key":  "JINGEMBED_MODEL_BASE_URL",
+                     "value":  "http://127.0.0.1:9 (repo valide, dir vide)",
+                     "refused":  true,
+                     "matched":  true,
+                     "detail":  "2026-12-20 23:44:31,205 INFO  [io.jingembed.model.ModelDownloader] (main) Downloading model_quantized.onnx from http://127.0.0.1:9/gpahal/bge-m3-onnx-int8� | 2026-12-20 23:44:31,285 WARN  [io.jingembed.model.ModelDownloader] (main) Download of model_quantized.onnx failed (attempt 1/3): null � retrying in 2 s | 2026-12-20 23:44:33,291 INFO  [io.jingembed.model.ModelDownloader] (main) Downloading model_quantized.onnx from http://127.0.0.1:9/gpahal/bge-m3-onnx-int8� | 2026-12-20 23:44:33,299 WARN  [io.jingembed.model.ModelDownloader] (main) Download of model_quantized.onnx failed (attempt 2/3): null � retrying in 4 s"
+                 }
+             ]
+}

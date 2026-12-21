@@ -465,11 +465,12 @@ push 时由 CI 验证（`nginx-e2e` 任务：真实 nginx + 真实服务 + 真�
   multivector（ColBERT），新增 3 个 MCP 工具（`embed_sparse`、`similarity_sparse`、
   `rerank`）与 RRF 混合检索配方 `scripts/hybrid.mjs`（k=60，文档 docs/recette-hybride.md）。
 - **混合检索质量（2026-12-19 实测，v0.2.3 冻结二进制，测试集经 Thomas 于 2026-12-21
-  定案：24 组中文 + 5 组法语）：**
-  dense 22/24，RRF k=60 24/24，RRF+rerank 22/24（int8）/ 22/24（fp32）——ColBERT
-  MaxSim rerank 在该基准上**降低**排序质量，标为**实验性**（信号，不是证明；第 14 组未
-  判定、第 24 组 Thomas 坚持第 71 号文档回答，均于 2026-12-21 撤回；见
-  docs/passe-qualite-hybride-2026-12/01-resultats.md 与 09-rejugement-paires-2026-12-21.md）。
+  定案：25 组中文 + 5 组法语）：**
+  dense 22/25，RRF k=60 25/25，RRF+rerank 22/25（int8）/ 22/25（fp32）——ColBERT
+  MaxSim rerank 在该基准上**降低**排序质量，标为**实验性**（信号，不是证明；第 24 组
+  Thomas 坚持第 71 号文档回答，于 2026-12-21 撤回；第 14 组经重新判定，第 40 号文档
+  回答该问题；见 docs/passe-qualite-hybride-2026-12/01-resultats.md 与
+  09-rejugement-paires-2026-12-21.md）。
 - **GPU（CUDA）。** 实验性构建存在（`-P gpu`），快速失败，**尚未基准测试**：
   实测之前不宣称任何速度或质量。
 - **GraalVM 原生镜像。** v2 规划（目标 30–40 MB）。

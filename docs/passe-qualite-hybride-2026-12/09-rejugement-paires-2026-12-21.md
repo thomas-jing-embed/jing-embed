@@ -354,3 +354,22 @@ variante) ; le RRF y est saturé → test de non-régression, pas une preuve de 
   appliqués ici, le lead les appliquera après la contre-revue V4 Pro en cours) pour
   README.md, recette-hybride.md §7 et la synthèse de communication (EN/ZH), pour les deux
   variantes, la variante 24 groupes étant indiquée comme celle qui s'applique par défaut.
+
+## 10. Décision finale — paire 14 (2026-12-21 ~19:00 Europe/Paris)
+
+> Recueillie par le lead lors de la remise finale : **« Je valide : le doc 40 répond à la
+> requête »** → la paire 14 est **RÉINTÉGRÉE** (label 40 confirmé). Le banc soldé FINAL est
+> **26 − {24} = 25 groupes ZH + 5 FR = 30 groupes jugés** :
+
+| Mode | int8 | fp32 |
+|---|---|---|
+| dense | **22/25** (échecs 10, 14, 16) | 22/25 |
+| RRF k=60 | **25/25** | 25/25 |
+| rerank MaxSim | **22/25** (échecs 10, 14, 16) | 22/25 |
+| bloc FR (5 gr) | 5/5 | 5/5 |
+
+Les mises à jour des docs (README EN/ZH, recette-hybride §7, synthèse de communication) ont
+été appliquées par le lead dans la variante 25 groupes ; `data/2026-12-21-banc-solde.json`
+a été actualisé en conséquence (`decisions.paire14`, `regle`, `retires` = {24},
+`agregats.varianteFinale_25groupes`). Réserve tenue : « signal, pas preuve » (30 groupes) ;
+le RRF y est saturé → test de non-régression, pas une preuve de supériorité.

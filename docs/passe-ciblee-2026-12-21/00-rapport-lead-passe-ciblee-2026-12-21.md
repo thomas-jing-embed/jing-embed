@@ -113,3 +113,16 @@ Décisions recueillies le **2026-12-21 ~18:45** (consignées dans
 *Rapport du lead — passe ciblée 2026-12-21. Tous les faits ci-dessus portent date + source ;
 les rapports détaillés : `01-vitrine-chine-2026-12-21.md`, `02-contre-revue-v4pro-2026-12-21.md`,
 `docs/passe-preuve-gpu-2026-12-21/`, `docs/passe-qualite-hybride-2026-12/09-…` et `10-…`.*
+
+## 7. Suite — remise finale (2026-12-21 ~19:00)
+
+- **GO fusion/push ACCORDÉ par Thomas** (~19:00) : les commits de la passe ciblée ont été
+  POUSSÉS vers origin/main (0c97ae2 vitrine · 79f02f4 preuve GPU · 3e863c5 banc soldé ·
+  1edbc72 rapports + commit de réintégration de la paire 14).
+- **Paire 14 TRANCHÉE** : « Je valide : le doc 40 répond à la requête » → paire RÉINTÉGRÉE,
+  label 40 confirmé. **Banc soldé FINAL : 25 groupes ZH + 5 FR = 30 jugés** — dense 22/25 ·
+  RRF k=60 25/25 · rerank 22/25 (int8 et fp32) ; docs mis à jour dans la variante 25 groupes ;
+  `09-rejugement-paires-2026-12-21.md` §10 et `data/2026-12-21-banc-solde.json` actualisés.
+- **Porte de communication : reste FERMÉE** (choix de Thomas) — les brouillons d'annonce et
+  d'invitation restent prêts, rien n'est publié. Le dossier de campagne GPU attend l'accord de
+  dépense de Thomas (ses comptes, son paiement).

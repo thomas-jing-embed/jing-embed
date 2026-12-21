@@ -3,12 +3,12 @@
     "heureDecision":  "2026-12-21 ~18:45 Europe/Paris (decisions recueillies par le lead)",
     "kind":  "banc-solde",
     "titre":  "Banc-zh soldé — décisions datées de Thomas (2026-12-21)",
-    "regle":  "La décision par paire PRIME sur data/banc-zh-23-groupes.json (qui retirait 14/16/24 d\u0027un bloc). Banc soldé par défaut = 26 − {14, 24} = 24 groupes ; variante alternative = 26 − {24} = 25 groupes si Thomas réintègre la paire 14 avec « le doc 40 répond ».",
+    "regle":  "La décision par paire PRIME sur data/banc-zh-23-groupes.json (qui retirait 14/16/24 d\u0027un bloc). Banc soldé FINAL = 26 − {24} = 25 groupes : paire 14 réintégrée (« le doc 40 répond », décision Thomas 2026-12-21 ~19:00), paire 24 retirée.",
     "note":  "Agrégats RE-DATÉS le 2026-12-21, recalculés par ARITHMÉTIQUE SEULE depuis les JSON bruts du 2026-12-19 — aucune re-mesure, aucun serveur, aucun commit/push. Règle de publication : « signal, pas preuve » (24+5=29 ou 25+5=30 groupes). Clé « rrf » = mode « hybrid » (RRF k=60 dense+sparse) des JSON sources. Les labelsFinals des groupes conservés sont les labels du banc d\u0027origine (paire 16 : label 46 confirmé par Thomas).",
     "decisions":  {
                       "paire14":  {
-                                      "decision":  "NON tranchée (Thomas n\u0027a pas répondu sur la paire elle-même)",
-                                      "consequence":  "RETRAIT PAR DÉFAUT, révocable jusqu\u0027à la remise finale ; la variante 25 groupes couvre sa réintégration (« le doc 40 répond »)"
+                                      "decision":  "« Je valide : le doc 40 répond à la requête » (décision finale 2026-12-21 ~19:00)",
+                                      "consequence":  "paire RÉINTÉGRÉE — label 40 confirmé ; le banc soldé final = 25 groupes (26 − {24})"
                                   },
                       "paire16":  {
                                       "decision":  "« Je valide : le doc 46 répond à la requête »",
@@ -27,10 +27,6 @@
                     "banc_reference":  "docs/passe-perfection-2026-12-08/data/banc-zh.json"
                 },
     "retires":  [
-                    {
-                        "groupe":  14,
-                        "raison":  "non tranchée — retrait par défaut (révocable jusqu\u0027à la remise finale)"
-                    },
                     {
                         "groupe":  24,
                         "raison":  "Thomas maintient que le doc 71 répond — paire retirée"
@@ -2239,7 +2235,7 @@
                                                  }
                                     },
     "agregats":  {
-                     "varianteParDefaut_24groupes":  {
+                     "varianteRetiree_24groupes_historique":  {
                                                          "retires":  [
                                                                          14,
                                                                          24
@@ -2301,11 +2297,11 @@
                                                                                  }
                                                                   }
                                                      },
-                     "varianteAlternative_25groupes":  {
+                     "varianteFinale_25groupes":  {
                                                            "retires":  [
                                                                            24
                                                                        ],
-                                                           "condition":  "Thomas réintègre la paire 14 avec « le doc 40 répond »",
+                                                           "condition":  "APPLIQUÉE — Thomas a validé « le doc 40 répond » (2026-12-21 ~19:00) : banc soldé final = 25 groupes",
                                                            "int8":  {
                                                                         "dense":  {
                                                                                       "successAt1":  22,

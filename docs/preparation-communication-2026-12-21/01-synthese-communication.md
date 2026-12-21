@@ -49,9 +49,9 @@ Machine for all figures below: AMD Ryzen 5 7520U (4 cores / 8 threads), 16 GB RA
   Reserve: same calendar day, but ~14 h apart.
 - **Throughput vs CrispEmbed Q8_0, 2026-12-08** (same machine, same texts, same protocol): Jing **3.4-7.1 texts/s** vs Crisp 1.1-1.7 texts/s (**×3-6**); p99 9.1 s vs > 70 s with ~15 requests lost per run at 64 concurrency — 0 rejected for Jing.
   Reserves: Crisp serializes requests (no batching — its architecture, not our protocol); the dense spaces differ (cos ≈ 0.98 — never mix both in one index).
-- **Hybrid quality, 2026-12-19, bench settled by Thomas on 2026-12-21** (29 judged groups: 24 ZH + 5 FR): dense 22/24, RRF k=60 **24/24**.
-  This is a **signal, not a proof** (small bench): pairs 14 (left unjudged) and 24 (Thomas maintains that doc 71 answers) were withdrawn on 2026-12-21; the 2 RRF gains are perfect ties broken by id (zero margin).
-- **Rerank is EXPERIMENTAL, 2026-12-19** (frozen v0.2.3, bench settled 2026-12-21): 22/24 int8, 22/24 fp32, vs 24/24 for RRF alone — the MaxSim rerank **degrades** on this bench; it is never presented as a strength.
+- **Hybrid quality, 2026-12-19, bench settled by Thomas on 2026-12-21** (30 judged groups: 25 ZH + 5 FR): dense 22/25, RRF k=60 **25/25**.
+  This is a **signal, not a proof** (small bench): pair 24 (Thomas maintains that doc 71 answers) was withdrawn on 2026-12-21, pair 14 re-judged (doc 40 answers); the 3 RRF gains are perfect ties broken by id (zero margin).
+- **Rerank is EXPERIMENTAL, 2026-12-19** (frozen v0.2.3, bench settled 2026-12-21): 22/25 int8, 22/25 fp32, vs 25/25 for RRF alone — the MaxSim rerank **degrades** on this bench; it is never presented as a strength.
 
 Raw JSONs of these campaigns live in the repo (`perf-comparatif` 2026-12-09, `tei-analyse-agent` 2026-12-11, `agent-24-comparatif` 2026-12-08, `passe-nuit-excellence-2026-12-13`, `passe-qualite-hybride-2026-12`); each figure traces back to table 10 rows 2-4.
 
@@ -69,7 +69,7 @@ Sources: `09-rapport-final.md` axes 1-5 + addendum, README (Security, Performanc
 ### RESERVES — mandatory, they qualify every claim above
 
 1. **One machine only** (Ryzen 5 7520U, 4 cores, 16 GB, Windows, CPU only), zero external reproduction → **"fastest in the world" is FORBIDDEN**: zero GPU measured, and TEI sits ≈ 7 % away in solo.
-2. **29 groups = a small bench** → "signal, not proof"; pairs 14 and 24 withdrawn on 2026-12-21 (14 left unjudged; 24: Thomas maintains doc 71 answers); the 2 RRF gains are ties broken by id (zero margin).
+2. **30 groups = a small bench** → "signal, not proof"; pair 24 withdrawn on 2026-12-21 (Thomas maintains doc 71 answers); the 3 RRF gains are ties broken by id (zero margin).
 3. **int8 is HuggingFace-only**: mainland China without a VPN uses fp32 via ModelScope (~2.3 GB, ×1.5-1.65 slower); the path was proven locally on 2026-12-12 but has never been tested from a Chinese network.
 4. **The E6 real drain has not been executed**; multi-machine scaling is not proven.
 5. **TEI was measured with one arm tied** (Docker/WSL2, fp32, batch cap 8); the solo gap is **≈ +7 % (2026-12-11)** and **22-41 % (2026-12-13, rep-by-rep from the raw JSONs — the +19-29 % range of report 09 §4.5 was not reproducible and was corrected at the base on 2026-12-21, GO Thomas; cf. 05-contre-revue m-8)**.
@@ -128,9 +128,9 @@ Sources: `09-rapport-final.md` axes 1-5 + addendum, README (Security, Performanc
   保留意见：同一自然日，但相隔约 14 小时。
 - **吞吐对比 CrispEmbed Q8_0，2026-12-08**（同机、同文本、同协议）：Jing **3.4-7.1 文本/秒**，对比 Crisp 1.1-1.7 文本/秒（**×3-6**）；p99 9.1 s 对比 > 70 s，64 并发下 Crisp 每轮丢失约 15 个请求——Jing 0 拒绝。
   保留意见：Crisp 串行处理请求（无批处理——其架构如此，非我们的协议所致）；双方稠密向量空间不同（cos ≈ 0.98——绝不可混用同一索引）。
-- **混合检索质量，2026-12-19，测试集经 Thomas 于 2026-12-21 定案**（29 组人工判定：24 中文 + 5 法文）：稠密 22/24，RRF k=60 **24/24**。
-  这是**信号，不是证明**（小规模测试集）：第 14 组（未判定）与第 24 组（Thomas 坚持第 71 号文档回答该问题）于 2026-12-21 撤回；RRF 的 2 个增益是满分平局按 id 裁定（零优势）。
-- **Rerank 为实验性功能，2026-12-19**（冻结的 v0.2.3，测试集 2026-12-21 定案）：int8 22/24，fp32 22/24，对比 RRF 单独 24/24——MaxSim rerank 在此测试集上**降低**质量；绝不作为卖点呈现。
+- **混合检索质量，2026-12-19，测试集经 Thomas 于 2026-12-21 定案**（30 组人工判定：25 中文 + 5 法文）：稠密 22/25，RRF k=60 **25/25**。
+  这是**信号，不是证明**（小规模测试集）：第 24 组（Thomas 坚持第 71 号文档回答该问题）于 2026-12-21 撤回；第 14 组经重新判定（第 40 号文档回答该问题）；RRF 的 3 个增益是满分平局按 id 裁定（零优势）。
+- **Rerank 为实验性功能，2026-12-19**（冻结的 v0.2.3，测试集 2026-12-21 定案）：int8 22/25，fp32 22/25，对比 RRF 单独 25/25——MaxSim rerank 在此测试集上**降低**质量；绝不作为卖点呈现。
 
 这些实测的原始 JSON 存于仓库（`perf-comparatif` 2026-12-09、`tei-analyse-agent` 2026-12-11、`agent-24-comparatif` 2026-12-08、`passe-nuit-excellence-2026-12-13`、`passe-qualite-hybride-2026-12`）；每个数字都对应表 10 第 2-4 行。
 
@@ -148,7 +148,7 @@ Sources: `09-rapport-final.md` axes 1-5 + addendum, README (Security, Performanc
 ### 保留意见（必读——约束上面每一条主张）
 
 1. **仅一台机器**（Ryzen 5 7520U，4 核，16 GB，Windows，仅 CPU），零外部复现 → **禁止「世界最快」**：零 GPU 实测，且 TEI 单发只差约 7 %。
-2. **29 组 = 小规模测试集** → 「信号，不是证明」；第 14 组与第 24 组于 2026-12-21 撤回（14 未判定；24：Thomas 坚持第 71 号文档回答）；RRF 的 2 个增益是平局按 id 裁定（零优势）。
+2. **30 组 = 小规模测试集** → 「信号，不是证明」；第 24 组于 2026-12-21 撤回（Thomas 坚持第 71 号文档回答）；RRF 的 3 个增益是平局按 id 裁定（零优势）。
 3. **int8 仅 HuggingFace 提供**：中国大陆无 VPN 时走 ModelScope fp32（约 2.3 GB，慢 ×1.5-1.65）；该路径已于 2026-12-12 本地验证，但从未在中国网络实测。
 4. **E6 真实优雅停机尚未执行**；多机扩展未获证明。
 5. **TEI 是「绑着一只手」测的**（Docker/WSL2、fp32、批处理上限 8）；单发差距为 **约 +7 %（2026-12-11）** 与 **22-41 %（2026-12-13，逐次对比自原始 JSON——报告 09 §4.5 的 +19-29 % 不可复现，已于 2026-12-21 依 Thomas 的 GO 在源头修正，见 05 号报告 m-8）**。
@@ -180,7 +180,7 @@ Chaque affirmation ci-dessus renvoie au tableau 10 (`docs/verification-6-axes-20
 | 1 — Offline / privé / sans quota (argument n°3, jamais n°1) | EN §1 « Positioning », ZH §1 「定位」 |
 | 2 — ×3-6 vs CrispEmbed Q8_0 | EN §2 « Throughput vs CrispEmbed », ZH §2 「吞吐对比」 |
 | 3 — 174-179 ms vs torch 14-30 s (+ TEI 186-202 ms, écart solo ≈ +7 %) | EN §2 « Latency » + « TEI », ZH §2 「延迟」 + 「TEI」 |
-| 4 — 3 têtes + hybride RRF sans Python | EN §1 « Structural delta » + §2 « Hybrid quality » (chiffres banc soldé 2026-12-21 — décision Thomas, voir `09-rejugement-paires-2026-12-21.md` : 22/24 · 24/24 · 22/24 par défaut ; 22/25 · 25/25 · 22/25 si la paire 14 est réintégrée), ZH §1 「结构性差距」 + §2 「混合检索质量」 |
+| 4 — 3 têtes + hybride RRF sans Python | EN §1 « Structural delta » + §2 « Hybrid quality » (chiffres banc soldé 2026-12-21 — décision Thomas, voir `09-rejugement-paires-2026-12-21.md` : paire 24 retirée, paire 14 réintégrée « le doc 40 répond », 22/25 · 25/25 · 22/25), ZH §1 「结构性差距」 + §2 「混合检索质量」 |
 | 5 — MCP natif + auth fail-closed | EN §1 « Structural delta », ZH §1 「结构性差距」 |
 | 6 — 1,27× = revendication TIERCE (a-ivanovitch, non datée, non reproduite) | EN §DO NOT SAY n°5, ZH §禁止说法 n°5 |
 | Limites transversales 1-5 | EN §RESERVES 1-7, ZH §保留意见 1-7 |

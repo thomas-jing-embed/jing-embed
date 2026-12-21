@@ -88,12 +88,12 @@ stocké : tout est recalculé à chaque appel (stateless de bout en bout).
 ## 7. Limites honnêtes
 
 - La qualité de l'hybride est mesurée (2026-12-19, banc-zh soldé par décision de Thomas le
-  2026-12-21 : 24 groupes ZH + 5 FR, binaire v0.2.3 gelé — `docs/passe-qualite-hybride-2026-12/01-resultats.md`
-  et `09-rejugement-paires-2026-12-21.md`) : dense 22/24, RRF k=60 24/24, RRF+rerank 22/24.
-  C'est un SIGNAL (29 groupes), pas une preuve ; les paires 14 (non tranchée) et 24 (Thomas
-  maintient que le doc 71 répond) ont été retirées le 2026-12-21.
-- Le rerank ColBERT MaxSim est **expérimental** : mesuré 22/24 (export int8) et 22/24
-  (export fp32 3-têtes tiers), contre 24/24 pour le RRF seul — le rerank DÉGRADE le classement
+  2026-12-21 : 25 groupes ZH + 5 FR, binaire v0.2.3 gelé — `docs/passe-qualite-hybride-2026-12/01-resultats.md`
+  et `09-rejugement-paires-2026-12-21.md`) : dense 22/25, RRF k=60 25/25, RRF+rerank 22/25.
+  C'est un SIGNAL (30 groupes), pas une preuve ; la paire 24 (Thomas maintient que le doc 71
+  répond) a été retirée le 2026-12-21 ; la paire 14 a été re-jugée (le doc 40 répond).
+- Le rerank ColBERT MaxSim est **expérimental** : mesuré 22/25 (export int8) et 22/25
+  (export fp32 3-têtes tiers), contre 25/25 pour le RRF seul — le rerank DÉGRADE le classement
   sur ce banc dans les deux précisions ; ne l'activer (`--rerank`) qu'en connaissance de cause,
   jamais le présenter comme un gain de qualité garanti.
 - L'export fp32 officiel (BAAI/bge-m3, celui de ModelScope) ne sert QUE le dense :

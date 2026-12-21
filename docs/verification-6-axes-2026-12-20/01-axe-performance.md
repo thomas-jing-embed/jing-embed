@@ -66,7 +66,7 @@ Sur **une seule machine** (AMD Ryzen 5 7520U — Zen 2, 4 cœurs physiques / 8 l
 
 **Réserves qui bornent la portée (toutes déjà écrites au README, vérifiées exactes) :**
 1. **Une seule machine, jamais de reproduction externe** — le protocole est publié et l'invitation lancée, mais aucun re-run tiers n'existe à ce jour.
-2. **TEI mesuré dans Docker Desktop/WSL2** (sa seule voie Windows), **fp32 (~2,3 Go) vs Jing int8 (~570 Mo)**, et **batch matériel plafonné à 8 séquences** (logs TEI) vs 64 pour Jing — TEI se bat avec un bras attaché ; l'écart S1 n'est que de +7 % (12-09) à +19-29 % (13/12), ce qui crédite TEI.
+2. **TEI mesuré dans Docker Desktop/WSL2** (sa seule voie Windows), **fp32 (~2,3 Go) vs Jing int8 (~570 Mo)**, et **batch matériel plafonné à 8 séquences** (logs TEI) vs 64 pour Jing — TEI se bat avec un bras attaché ; l'écart S1 n'est que de +7 % (11/12, paire Jing 09/12 vs TEI 11/12) et 22-41 % (13/12, rep à rep (TEI−Jing)/TEI, dérivé des JSON bruts le 2026-12-21), ce qui crédite TEI.
 3. **Cellules de jours différents** dans la table 5-moteurs (Jing/Ollama/fastembed/torch le 09/12, TEI le 11/12) — partiellement levé par la paire même-jour du 13/12, elle-même à ~14 h d'écart (00:31-01:13 vs 15:08-15:18).
 4. **La machine varie de ~30 % selon l'heure/l'état** (prouvé le 14/12 par l'A/B même jour) : les chiffres absolus ne voyagent pas d'un jour à l'autre ; les classements même-jour, oui.
 5. **Le binaire gelé v0.2.3 n'a pas de campagne fraîche du 20/12** (S1/S2/S3 du jour = seedée dans `mesures-demandees.md`, pas encore exécutée au moment de cette vérification) ; le dernier point de mesure complet du binaire publié reste le 13/12 (v0.2.2, même code que v0.2.3 hors warmup réduit) et l'A/B S1 du 20/12 04:17-04:25 (relatif seulement).
@@ -164,3 +164,10 @@ different sample sizes, stated for completeness:
 Voir l'append ajouté dans ce même dossier : re-prouver avec JSON bruts la ligne 64c de la table p99 2026-12-06 et le solo pur ~134 ms de la table 2026-11-30, sur le binaire gelé v0.2.3. (La campagne S1/S2/S3 du jour et l'A/B gelé vs main déjà seedés ne sont pas dupliqués.)
 
 *Rapport écrit par l'agent « perf » (axe 1 — Performance), équipe Champion, 2026-12-20. Sources : JSON bruts lus directement dans `docs/passe-perfection-2026-12-08/data/perf-comparatif/results/`, `docs/passe-excellence-2026-12-10/data/tei/`, `docs/passe-nuit-excellence-2026-12-13/flash/data/`, `docs/passe-code-2026-12-14/flash/data/`, `docs/audit-nuit-2026-12-07/data/`, `docs/passe-jour-2026-12-08/data/`.*
+
+**Note de correction datée 2026-12-21 (GO explicite de Thomas « (a) ») :** la réserve 2 du
+§3 (« +7 % (12-09) à +19-29 % (13/12) ») a été corrigée : la paire +7 % date du 11/12
+(Jing 09/12 vs TEI 11/12 — le « 12-09 » était une imprécision de date) et la fourchette
+13/12 est **22-41 % rep à rep (TEI−Jing)/TEI, dérivée des JSON bruts** — le « +19-29 % »
+n'était pas reproductible (m-8 de la contre-revue V4 Pro du 21/12 ; E-2 de celle du 20/12).
+Même correction dans `09-rapport-final.md` §4.5.

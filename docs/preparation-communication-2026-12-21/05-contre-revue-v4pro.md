@@ -260,7 +260,7 @@ communication appartient à Thomas ; la porte reste fermée.*
 | m-5 | Phrase de réserves 04 §4 complétée (fourchette complète + réserve d'équité int8/fp32 + TEI bras attaché) — appliquée combinée à m-8 (22-41 %, pas +19-29 %). |
 | m-6 | Annotation « 注：以下三条中文 pitch 适用与英文版完全相同的保留意见（表 10 第 1-5 行 + 横向局限 1-5）… » ajoutée sous le titre §2 ZH de 04. |
 | m-7 | « protocole 02 §3.3 » → « checklist de re-vérification de 02 §2 + §3.3, endpoints listés dans le tableau » (04 §6). |
-| m-8 | « +19-29 % (13/12) » remplacé partout dans 01/04 par « 22-41 % (rep-by-rep (TEI−Jing)/TEI, dérivé des JSON bruts) » avec note d'origine ; la BASE (09 §4.5 + 01-axe-performance L69) reste à corriger sur GO de Thomas — proposé dans la livraison au lead. |
+| m-8 | « +19-29 % (13/12) » remplacé partout dans 01/04 par « 22-41 % (rep-by-rep (TEI−Jing)/TEI, dérivé des JSON bruts) » avec note d'origine ; la BASE (09 §4.5 + 01-axe-performance réserve 2 du §3) a été corrigée le 2026-12-21 ~12:10 sur GO explicite de Thomas (« (a) GO »), avec notes datées dans les deux rapports — voir le commit associé. |
 
 **Verdict après résolution : GO AVEC RÉSERVES maintenu — les réserves étant les limites
 assumées du produit (pas des corrections en attente). Le GO final de communication

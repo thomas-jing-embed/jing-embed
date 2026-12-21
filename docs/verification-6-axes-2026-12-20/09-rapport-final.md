@@ -142,8 +142,8 @@ valide la valeur 90 s), E4 N machines, campagne GPU datée, worker rerank dédi�
 3. Rerank MaxSim = **EXPÉRIMENTAL**, il dégrade (22/26 int8, 23/26 fp32 vs 26/26 RRF).
 4. int8 HF-only (Chine = fp32 ModelScope, ×1,5-1,65 plus lent) ; ≥ 8 Go RAM/instance ;
    zéro revenu ; pas de service hébergé.
-5. TEI mesuré avec bras attaché (Docker/WSL2, fp32, batch cap 8) ; écart solo **+7 % (11/12)
-   à +19-29 % (13/12)**.
+5. TEI mesuré avec bras attaché (Docker/WSL2, fp32, batch cap 8) ; écart solo **+7 % (11/12)**
+   et **22-41 % (13/12, rep à rep (TEI−Jing)/TEI, dérivé des JSON bruts le 2026-12-21)**.
 6. E6 drain réel non exécuté ; N machines non prouvé ; chemin Chine jamais testé depuis un
    réseau chinois.
 
@@ -177,3 +177,11 @@ l'instant — aucune communication externe ne démarre.**
 - Porte de communication : fermée jusqu'au GO explicite futur de Thomas (décision du
   2026-12-21 « pas encore de communication ») ; le rapport 09 + le tableau 10 restent la
   base de toute communication à venir.
+
+**Correction datée 2026-12-21 ~12:10 — GO explicite de Thomas (« (a) GO ») :** le « écart
+solo +19-29 % (13/12) » du §4.5 n'était pas reproductible depuis les JSON bruts (détecté
+par la contre-revue V4 Pro du 21/12, m-8 — déjà signalé par celle du 20/12, E-2) : la
+dérivation rep à rep (TEI−Jing)/TEI donne 22,3 / 40,7 / 37,3 % (poolé 36,3 %). Le §4.5 est
+corrigé en « +7 % (11/12) et 22-41 % (13/12, rep à rep, dérivé des JSON bruts) » ; la même
+correction est appliquée à `01-axe-performance.md` (réserve 2 du §3). Rien d'autre n'est
+modifié dans ce rapport.

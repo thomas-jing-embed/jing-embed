@@ -72,7 +72,7 @@ Sources: `09-rapport-final.md` axes 1-5 + addendum, README (Security, Performanc
 2. **31 groups = a small bench** → "signal, not proof"; 3 pairs unsettled (14/16 unjudged, 24 contested); the 3 RRF gains are ties broken by id (zero margin).
 3. **int8 is HuggingFace-only**: mainland China without a VPN uses fp32 via ModelScope (~2.3 GB, ×1.5-1.65 slower); the path was proven locally on 2026-12-12 but has never been tested from a Chinese network.
 4. **The E6 real drain has not been executed**; multi-machine scaling is not proven.
-5. **TEI was measured with one arm tied** (Docker/WSL2, fp32, batch cap 8); the solo gap is **≈ +7 % (2026-12-11)** and **22-41 % (2026-12-13, rep-by-rep from the raw JSONs — the +19-29 % range of report 09 §4.5 is not reproducible, cf. 05-contre-revue m-8)**.
+5. **TEI was measured with one arm tied** (Docker/WSL2, fp32, batch cap 8); the solo gap is **≈ +7 % (2026-12-11)** and **22-41 % (2026-12-13, rep-by-rep from the raw JSONs — the +19-29 % range of report 09 §4.5 was not reproducible and was corrected at the base on 2026-12-21, GO Thomas; cf. 05-contre-revue m-8)**.
 6. **Jing runs int8 vs rivals in fp32/F16** — a fairness reserve in our favour.
 7. **Zero revenue** (reputation asset); **no hosted service** (we host the distribution, not a cloud); **plan ≥ 8 GB RAM per instance** (the 8.69-9.11 GB figure is after a dense batch, not idle).
 8. **embeddings.cpp already publishes a zero-Python native embedding server** (bge-m3 GGUF since 2026-10-27, dense-only, no MCP, optional auth) — « one binary without Python » is not unique on its own; our claim is the combination (verified 2026-12-21, report 02).
@@ -124,7 +124,7 @@ Sources: `09-rapport-final.md` axes 1-5 + addendum, README (Security, Performanc
   公平性保留意见（如实声明，不隐瞒）：Jing 用 int8，对手用 fp32/F16（Ollama F16，fastembed/torch fp32 为 2026-12-09 所测；TEI fp32 为 2026-12-11 所测）。
 - **TEI，2026-12-11 实测**（同机、同协议；日期不同——如实声明）：S1 186-202 ms——诚实的单发差距约为 **+7 %**，Jing 在饱和场景（S2）保持 ×1.7，在 6 请求/秒（S3）保持 ×5-6。
   TEI 的保留意见：Docker/WSL2（其 Windows 唯一路径）、fp32、其 ORT 后端批处理上限 8 条（我们为 64）。
-- **同日对比，2026-12-13**（双方同日重测）：Jing v0.2.2 **133.7-153.9 ms** / 8.80-8.83 文本/秒，对比 TEI 197.9-225.3 ms / 4.08-4.42 文本/秒——TEI 慢 **22-41 %**（逐次对比 (TEI−Jing)/TEI，2026-12-21 自公开原始 JSON 推导；报告 09 §4.5 的 +19-29 % 无法从 JSON 复现，见 05 号报告 m-8）。
+- **同日对比，2026-12-13**（双方同日重测）：Jing v0.2.2 **133.7-153.9 ms** / 8.80-8.83 文本/秒，对比 TEI 197.9-225.3 ms / 4.08-4.42 文本/秒——TEI 慢 **22-41 %**（逐次对比 (TEI−Jing)/TEI，2026-12-21 自公开原始 JSON 推导；报告 09 §4.5 的 +19-29 % 无法从 JSON 复现，已于 2026-12-21 依 Thomas 的 GO 在源头修正，见 05 号报告 m-8）。
   保留意见：同一自然日，但相隔约 14 小时。
 - **吞吐对比 CrispEmbed Q8_0，2026-12-08**（同机、同文本、同协议）：Jing **3.4-7.1 文本/秒**，对比 Crisp 1.1-1.7 文本/秒（**×3-6**）；p99 9.1 s 对比 > 70 s，64 并发下 Crisp 每轮丢失约 15 个请求——Jing 0 拒绝。
   保留意见：Crisp 串行处理请求（无批处理——其架构如此，非我们的协议所致）；双方稠密向量空间不同（cos ≈ 0.98——绝不可混用同一索引）。
@@ -151,7 +151,7 @@ Sources: `09-rapport-final.md` axes 1-5 + addendum, README (Security, Performanc
 2. **31 组 = 小规模测试集** → 「信号，不是证明」；3 组悬而未决（14/16 未判定，24 有争议）；RRF 的 3 个增益是平局按 id 裁定（零优势）。
 3. **int8 仅 HuggingFace 提供**：中国大陆无 VPN 时走 ModelScope fp32（约 2.3 GB，慢 ×1.5-1.65）；该路径已于 2026-12-12 本地验证，但从未在中国网络实测。
 4. **E6 真实优雅停机尚未执行**；多机扩展未获证明。
-5. **TEI 是「绑着一只手」测的**（Docker/WSL2、fp32、批处理上限 8）；单发差距为 **约 +7 %（2026-12-11）** 与 **22-41 %（2026-12-13，逐次对比自原始 JSON——报告 09 §4.5 的 +19-29 % 不可复现，见 05 号报告 m-8）**。
+5. **TEI 是「绑着一只手」测的**（Docker/WSL2、fp32、批处理上限 8）；单发差距为 **约 +7 %（2026-12-11）** 与 **22-41 %（2026-12-13，逐次对比自原始 JSON——报告 09 §4.5 的 +19-29 % 不可复现，已于 2026-12-21 依 Thomas 的 GO 在源头修正，见 05 号报告 m-8）**。
 6. **Jing 用 int8，对手用 fp32/F16**——此保留意见对我们有利。
 7. **零收入**（声誉资产）；**无托管服务**（我们托管分发，不托管云）；**按每实例 ≥ 8 GB 内存规划**（8.69-9.11 GB 为稠密批次后的数值，非空闲值）。
 8. **embeddings.cpp 已发布零 Python 的原生 embedding 服务器**（bge-m3 GGUF 自 2026-10-27，仅稠密、无 MCP、认证可选）——「一个二进制、无 Python」本身并非独有；我们的主张是组合（2026-12-21 核查，报告 02）。
@@ -186,7 +186,7 @@ Chaque affirmation ci-dessus renvoie au tableau 10 (`docs/verification-6-axes-20
 | Limites transversales 1-5 | EN §RESERVES 1-7, ZH §保留意见 1-7 |
 | « Ce qu'on ne doit pas dire » 1-9 | EN §DO NOT SAY 1-9, ZH §禁止说法 1-9 |
 | Faits de la re-veille 02 (embeddings.cpp, nuance Xinference `/v1/assistant/mcp`, retrait OpenRouter persistant) | EN §1 bullet embeddings.cpp + RESERVES 8 + DO NOT SAY 10 ; ZH §1 对应条目 + 保留意见 8 + 禁止说法 10 |
-| Corrections contre-revue V4 Pro (05, 2026-12-21) | appliquées : §QUALITY distinction main/binaire publié (M-1) ; fourchette TEI 13/12 re-dérivée 22-41 % — le « +19-29 % » de 09 §4.5 est NON reproductible depuis les JSON, à corriger à la base avec GO Thomas (m-8) ; CI runs 51-52 (m-2) ; CrispEmbed v0.17.21 (m-3) ; ≥ 8 Go en réserve 7 (m-4) |
+| Corrections contre-revue V4 Pro (05, 2026-12-21) | appliquées : §QUALITY distinction main/binaire publié (M-1) ; fourchette TEI 13/12 re-dérivée 22-41 % — le « +19-29 % » de 09 §4.5 était NON reproductible depuis les JSON ; base corrigée le 2026-12-21 sur GO Thomas (m-8) ; CI runs 51-52 (m-2) ; CrispEmbed v0.17.21 (m-3) ; ≥ 8 Go en réserve 7 (m-4) |
 
 ---
 

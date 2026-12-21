@@ -28,7 +28,7 @@ en une commande — zéro Python, zéro Docker, MCP + OpenAI-compatible, modèle
 | local-embed | jumeau Python 0★, même pitch, install douloureuse — on le bat sur la distribution et l'UX |
 | Vespa | plateforme de recherche/ranking (ex-Yahoo) : stocke et classe les 3 sorties M3 (fusion officielle `0,4·dense + 0,2·lexicale + 0,4·max_sim` + BM25) mais encode en **Python** dans son exemple officiel ; Docker + JVM (4-6 Go min) ; MCP = observabilité Cloud ; aucune offre Chine (ajouté 2026-12-10) |
 
-**Notre delta vérifié (2026-12-08)** : personne ne livre aujourd'hui un seul exécutable sans Python qui sert les **trois sorties** de bge-m3 **et** parle MCP nativement **et** s'authentifie. CrispEmbed (v0.17.21) copie les 3 sorties mais sans MCP ni authentification ; TEI/Ollama/Xinference = dense seul ou MCP absent ; les API cloud = dense seul et les données partent. Honnêteté : Jing-Embed v0.2.0 ne sert QUE le dense en API — sparse/ColBERT/hybride = roadmap. Vespa (ajouté 2026-12-10) livre bien l'hybride M3 — en plateforme lourde (Docker + JVM, inférence en Python) : le delta reste donc « un seul binaire + MCP + auth » ; ne jamais reformuler en « premier à auto-héberger l'hybride M3 » (faux — Vespa le fait depuis 2024).
+**Notre delta vérifié (2026-12-08, ré-édité 2026-12-21)** : personne ne livre aujourd'hui un seul exécutable sans Python qui sert les **trois sorties** de bge-m3 **et** parle MCP nativement **et** s'authentifie. CrispEmbed (v0.17.21) copie les 3 sorties mais sans MCP ni authentification ; TEI/Ollama/Xinference = dense seul ou MCP absent ; les API cloud = dense seul et les données partent. Depuis v0.2.2 (2026-12-13), Jing-Embed sert dense + sparse + ColBERT via `encoding_format` et fournit la recette RRF k=60 + rerank MaxSim ([docs/recette-hybride.md](docs/recette-hybride.md), [scripts/hybrid.mjs](scripts/hybrid.mjs)) — le rerank est documenté **expérimental** (22/26 vs 26/26, banc-zh 2026-12-19). Vespa (ajouté 2026-12-10) livre bien l'hybride M3 — en plateforme lourde (Docker + JVM, inférence en Python) : le delta reste donc « un seul binaire + MCP + auth » ; ne jamais reformuler en « premier à auto-héberger l'hybride M3 » (faux — Vespa le fait depuis 2024).
 
 ## Stack & livraison
 
@@ -46,15 +46,20 @@ en une commande — zéro Python, zéro Docker, MCP + OpenAI-compatible, modèle
 - Pendant le dev : pointer bge-small-zh (95 Mo) pour itérer vite ; le modèle est paramétrable
 - Moteur Java : **DJL + ONNX Runtime** (mature, adopté en production par DataHub) — à valider contre inference4j
 
-## MVP (v0.2 — première release publique le 2026-12-14, dense en API)
+## État livré — v0.2.3 publiée le 2026-12-15 (dense + sparse + ColBERT en API)
 
-1. Moteur ONNX bge-m3 (DJL/ORT) derrière l'interface `EmbeddingEngine` — le squelette HTTP/MCP
-   (placeholder hash) est déjà en place
-2. Téléchargement du modèle à la demande (miroir ModelScope par défaut, HF en secours)
-3. Tests : `/v1/embeddings`, `/mcp` (embed, similarity), benchmark CPU léger
-4. README_ZH en tête de repo, LICENSE AGPL-3.0-only, release fat-jar + jpackage
+1. Moteur ONNX bge-m3 (DJL/ORT) derrière l'interface `EmbeddingEngine` — livré (int8 par
+   défaut, fp32 officiel en option, `hash` pour les smoke tests)
+2. Téléchargement du modèle à la demande (HuggingFace par défaut ; miroir ModelScope
+   configurable pour le fp32 en Chine, chemin prouvé 2026-12-12)
+3. Tests : 125/125 dans v0.2.3, 131/131 sur main (2026-12-20) ; endpoints `/v1/embeddings`,
+   `/mcp` (5 outils), benchmark CPU reproductible (`scripts/bench.js`)
+4. README_ZH, LICENSE AGPL-3.0-only, releases fat-jar + jpackage (12 assets avec `.sha256`) — livrés
 
-## Lancement Chine (à la v0.2.0 stable, pas avant)
+## Lancement Chine
+
+Checklist dans [docs/LANCEMENT-CHINE.md](docs/LANCEMENT-CHINE.md) — en attente de la
+vérification « 6 axes » (décision 2026-12-20 : aucune communication avant GO).
 
 Gitee + GitCode en miroir, poids des modèles sur ModelScope → soumission **HelloGitHub** →
 article **OSCHINA** + post **V2EX** → 掘金 / Zhihu / CSDN / B站, groupe WeChat/QQ de seed users.

@@ -43,6 +43,10 @@ RestartSec=5
 # Pas de limite de redémarrages : un serveur sans état peut être relancé indéfiniment.
 StartLimitIntervalSec=0
 KillMode=control-group
+# README « Graceful shutdown (drain) » : le drain peut durer jusqu'à
+# quarkus.shutdown.timeout=90 s — TimeoutStopSec doit le couvrir + marge
+# (le défaut systemd de 90 s couperait le drain exactement à la limite ; ajouté 2026-12-21).
+TimeoutStopSec=120
 
 # Durcissement (sans casser le JIT ni le réseau loopback).
 NoNewPrivileges=yes

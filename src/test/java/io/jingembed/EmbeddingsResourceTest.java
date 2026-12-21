@@ -99,7 +99,21 @@ public class EmbeddingsResourceTest {
                 .statusCode(400)
                 .body("error.type", equalTo("invalid_request_error"))
                 .body("error.code", equalTo("invalid_input"))
-                .body("error.message", equalTo("'input' contains an empty entry"));
+                .body("error.message", equalTo("'input' contains a blank entry"));
+    }
+
+    @Test
+    void whitespaceOnlyEntryIsRejected() {
+        // 2026-12-21 : alignement REST sur MCP (isBlank) — une chaîne d'espaces seule n'est
+        // plus tokenisée en « <s> » muet ; elle est refusée comme la chaîne vide.
+        given()
+                .contentType("application/json")
+                .body("{\"input\": [\"ok\", \"   \"]}")
+                .when().post("/v1/embeddings")
+                .then()
+                .statusCode(400)
+                .body("error.type", equalTo("invalid_request_error"))
+                .body("error.code", equalTo("invalid_input"));
     }
 
     @Test

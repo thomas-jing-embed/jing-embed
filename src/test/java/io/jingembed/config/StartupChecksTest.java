@@ -38,10 +38,13 @@ class StartupChecksTest {
         // Jeton blanc = jeton absent.
         assertThrows(IllegalStateException.class,
                 () -> StartupChecks.check("0.0.0.0", true, Optional.of("   ")));
+        // Jeton trop court (< 16) = refusé (hygiène 6.7 du 08/12, appliquée 2026-12-21).
+        assertThrows(IllegalStateException.class,
+                () -> StartupChecks.check("0.0.0.0", true, Optional.of("court1234567")));
     }
 
     @Test
     void allowRemoteAvecJetonAccepte() {
-        assertDoesNotThrow(() -> StartupChecks.check("0.0.0.0", true, Optional.of("secret")));
+        assertDoesNotThrow(() -> StartupChecks.check("0.0.0.0", true, Optional.of("0123456789abcdef")));
     }
 }

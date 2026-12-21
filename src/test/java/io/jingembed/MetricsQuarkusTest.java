@@ -114,7 +114,7 @@ class MetricsQuarkusTest {
 
         @Test
         void metricsAvecJeton200() {
-            given().header("Authorization", "Bearer secret-test")
+            given().header("Authorization", "Bearer shared-secret-test-1234")
                     .when().get("/q/metrics").then().statusCode(200);
         }
 
@@ -134,7 +134,7 @@ class MetricsQuarkusTest {
             public Map<String, String> getConfigOverrides() {
                 return Map.of(
                         "jingembed.allow-remote", "true",
-                        "jingembed.api-token", "secret-test",
+                        "jingembed.api-token", "shared-secret-test-1234",
                         "quarkus.micrometer.export.prometheus.path", "/metrics");
             }
         }
@@ -143,7 +143,7 @@ class MetricsQuarkusTest {
         void cheminPersonnaliseProtegeAussi() {
             // R9/T12bis : le filtre suit le chemin CONFIGURÉ (piège P2 MCP transposé — jamais de /q/metrics en dur).
             given().when().get("/metrics").then().statusCode(401);
-            given().header("Authorization", "Bearer secret-test")
+            given().header("Authorization", "Bearer shared-secret-test-1234")
                     .when().get("/metrics").then().statusCode(200);
             given().when().get("/q/health/ready").then().statusCode(200);
         }

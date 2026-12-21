@@ -45,10 +45,10 @@ public class StartupChecks {
                     + "Stay on 127.0.0.1, or set jingembed.allow-remote=true ONLY "
                     + "if an authenticated proxy protects the service.");
         }
-        if (apiToken.filter(t -> !t.isBlank()).isEmpty()) {
+        if (apiToken.filter(t -> !t.isBlank() && t.length() >= 16).isEmpty()) {
             throw new IllegalStateException("jingembed.allow-remote=true requires jingembed.api-token "
-                    + "(shared token — REST and MCP will require Authorization: Bearer <token>, "
-                    + "health exempt). Bare exposure is refused by design.");
+                    + "(shared token of at least 16 characters — REST and MCP will require "
+                    + "Authorization: Bearer <token>, health exempt). Bare exposure is refused by design.");
         }
         LOG.warnf("Network exposure explicitly accepted (jingembed.allow-remote=true, token configured) — "
                 + "REST and MCP require Authorization: Bearer. CAUTION: without TLS in front of the "

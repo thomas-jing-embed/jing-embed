@@ -1,5 +1,10 @@
 name: build
 
+# 2026-12-21 (secu §6.3 du 20/12) : défaut racine verrouillé en lecture — un futur job sans
+# bloc `permissions:` hériterait sinon des droits du repo. Les jobs existants gardent leurs
+# blocs explicites (release a besoin de contents: write pour publier).
+permissions: read-all
+
 on:
   push:
     branches: [ main, master ]
@@ -112,16 +117,23 @@ jobs:
           curl -sf http://127.0.0.1:8080/v1/health | grep -q '"status":"ok"'
           curl -sf -H 'Content-Type: application/json' -d '{"input":["proxy test"]}' \
             http://127.0.0.1:8080/v1/embeddings | grep -q '"object":"list"'
-          # Flood : burst=30 absorbé, le reste → 503 (rate 10r/s, requêtes parallèles)
+          # Flood : burst=30 absorbé, le reste → 503 (rate 10r/s, requêtes parallèles).
+          # 2026-12-21 : on capture AUSSI les en-têtes — le discriminateur « 503 SANS
+          # Retry-After = rate-limiter nginx » (README §Security) est asserté ici : aucun
+          # 503 du proxy ne doit porter Retry-After (les 503 du SERVEUR en portent un).
           for i in $(seq 1 60); do
-            ( curl -s -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json' \
-              -d '{"input":["x"]}' http://127.0.0.1:8080/v1/embeddings ) &
+            ( h=$(mktemp); code=$(curl -s -o /dev/null -w '%{http_code}' -D "$h" \
+                -H 'Content-Type: application/json' -d '{"input":["x"]}' \
+                http://127.0.0.1:8080/v1/embeddings); \
+              ra=$(grep -ci '^retry-after:' "$h" || true); echo "$code $ra"; rm -f "$h" ) &
           done | sort | uniq -c | tee /tmp/codes.txt
-          ok=$(awk '$2==200 {print $1}' /tmp/codes.txt); ok=${ok:-0}
-          rejected=$(awk '$2==503 {print $1}' /tmp/codes.txt); rejected=${rejected:-0}
-          echo "ok=$ok rejected=$rejected"
+          ok=$(awk '$2==200 {s+=$1} END {print s+0}' /tmp/codes.txt); ok=${ok:-0}
+          rejected=$(awk '$2==503 {s+=$1} END {print s+0}' /tmp/codes.txt); rejected=${rejected:-0}
+          ra503=$(awk '$2==503 && $3!=0 {s+=$1} END {print s+0}' /tmp/codes.txt); ra503=${ra503:-0}
+          echo "ok=$ok rejected=$rejected ra503=$ra503"
           # Bornes volontairement larges : l'ordonnancement du flood varie d'un run à l'autre.
           test "$ok" -ge 20 && test "$ok" -le 50 && test "$rejected" -ge 10
+          test "$ra503" -eq 0
       - name: Sondes exemptées du rate limiting (bascule sous flood)
         run: |
           set -e

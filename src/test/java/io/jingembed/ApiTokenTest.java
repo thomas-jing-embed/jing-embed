@@ -24,7 +24,7 @@ class ApiTokenTest {
         public Map<String, String> getConfigOverrides() {
             return Map.of(
                     "jingembed.allow-remote", "true",
-                    "jingembed.api-token", "secret-test");
+                    "jingembed.api-token", "shared-secret-test-1234");
         }
     }
 
@@ -41,7 +41,7 @@ class ApiTokenTest {
     @Test
     void avecJeton200() {
         given()
-                .header("Authorization", "Bearer secret-test")
+                .header("Authorization", "Bearer shared-secret-test-1234")
                 .body("{\"input\":\"bonjour\"}")
                 .contentType("application/json")
                 .when().post("/v1/embeddings")
@@ -69,7 +69,7 @@ class ApiTokenTest {
         // Avec le jeton, le filtre laisse passer : le code de statut vient de la couche MCP
         // (405/400/etc.), jamais 401.
         given()
-                .header("Authorization", "Bearer secret-test")
+                .header("Authorization", "Bearer shared-secret-test-1234")
                 .when().get("/mcp")
                 .then().statusCode(org.hamcrest.Matchers.not(401));
     }

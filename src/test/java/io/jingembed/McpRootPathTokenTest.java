@@ -24,7 +24,7 @@ class McpRootPathTokenTest {
         public Map<String, String> getConfigOverrides() {
             return Map.of(
                     "jingembed.allow-remote", "true",
-                    "jingembed.api-token", "secret-test",
+                    "jingembed.api-token", "shared-secret-test-1234",
                     "quarkus.mcp.server.http.root-path", "api");
         }
     }
@@ -35,7 +35,7 @@ class McpRootPathTokenTest {
         given().when().get("/api").then().statusCode(401);
         given().when().get("/api/sse").then().statusCode(401);
         // Avec le jeton, le filtre laisse passer (le statut vient alors de la couche MCP).
-        given().header("Authorization", "Bearer secret-test")
+        given().header("Authorization", "Bearer shared-secret-test-1234")
                 .when().get("/api").then().statusCode(not(401));
         // Le chemin par défaut n'existe plus : 404, pas de fuite vers une route sans jeton.
         given().when().get("/mcp").then().statusCode(404);

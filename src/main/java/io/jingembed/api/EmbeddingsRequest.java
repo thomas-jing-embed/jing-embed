@@ -13,9 +13,10 @@ import io.jingembed.embedding.OutputHeads;
 /**
  * Requête compatible avec l'API OpenAI {@code /v1/embeddings} :
  * {@code input} accepte une chaîne ou une liste de chaînes, {@code model} est ignoré
- * (un seul moteur local à la fois). Les entrées nulles, vides ou non-chaînes (y compris
- * scalaires Number/Boolean et tableaux de tokens OpenAI) sont refusées explicitement
- * (Q1/C-C2 — plus de stringification silencieuse).
+ * (un seul moteur local à la fois). Les entrées nulles, vides ou BLANCHES (espaces seuls),
+ * et non-chaînes (y compris scalaires Number/Boolean et tableaux de tokens OpenAI) sont
+ * refusées explicitement (Q1/C-C2 — plus de stringification silencieuse ; alignement REST/MCP
+ * sur isBlank, 2026-12-21).
  *
  * <p>v0.3 : {@code encoding_format} ∈ {@code float} (défaut, v0.2 inchangé) |
  * {@code sparse} | {@code multivector} (ColBERT) — extension du bouton OpenAI
@@ -31,8 +32,8 @@ public record EmbeddingsRequest(Object input, String model,
             throw new BadRequestException("'input' is required (a string or a list of strings)");
         }
         if (input instanceof String s) {
-            if (s.isEmpty()) {
-                throw new BadRequestException("'input' must not be an empty string");
+            if (s.isBlank()) {
+                throw new BadRequestException("'input' must not be a blank string");
             }
             return List.of(s);
         }
@@ -48,8 +49,8 @@ public record EmbeddingsRequest(Object input, String model,
                     throw new BadRequestException(
                             "'input' entries must be strings (OpenAI token arrays are not supported)");
                 }
-                if (s.isEmpty()) {
-                    throw new BadRequestException("'input' contains an empty entry");
+                if (s.isBlank()) {
+                    throw new BadRequestException("'input' contains a blank entry");
                 }
                 out.add(s);
             }

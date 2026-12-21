@@ -157,3 +157,23 @@ communication ne démarre sans ce GO explicite.**
 *Rapport final « vérification 6 axes » — lead, équipe Champion, 2026-12-21. Tous les faits
 citent leur rapport source (01-08) ; les JSON bruts vivent sous
 `docs/verification-6-axes-2026-12-20/data/`.*
+
+---
+
+## Addendum daté (2026-12-21 ~10:45, après décision de Thomas)
+
+**GO fusion + push accordé par Thomas (2026-12-21 ~10:40) ; GO communication REFUSÉ pour
+l'instant — aucune communication externe ne démarre.**
+
+- `fix/verif6-code` (d5c25f8 → bd6e295 → 2f3c43e) fusionnée en fast-forward dans main.
+- `fix/verif6-docs` (6dca282 → 685f867 → a83773a) fusionnée par merge commit `8ea7c26`
+  (aucun conflit — fichiers disjoints).
+- **Push exécuté : `3ee3168..8ea7c26 main -> main`** (github.com/thomas-jing-embed/jing-embed).
+- main = `8ea7c26` (puis commits d'addendum éventuels) ; la CI se déclenche sur ce push
+  (build-test 149 tests, build-gpu, nginx-e2e avec la nouvelle assertion « 503 proxy sans
+  Retry-After »).
+- Le binaire v0.2.3 publié reste **INTACT** : ces correctifs vivent dans la PROCHAINE
+  release (aucun tag, aucune republication).
+- Porte de communication : fermée jusqu'au GO explicite futur de Thomas (décision du
+  2026-12-21 « pas encore de communication ») ; le rapport 09 + le tableau 10 restent la
+  base de toute communication à venir.

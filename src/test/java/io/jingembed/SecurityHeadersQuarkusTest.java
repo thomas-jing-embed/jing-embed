@@ -51,6 +51,10 @@ public class SecurityHeadersQuarkusTest {
         // 2026-12-20 a mesuré le même 413 corps vide via node fetch.
         java.net.URL testUrl = url;
         try (java.net.Socket socket = new java.net.Socket("127.0.0.1", testUrl.getPort())) {
+            // E-8 (contre-revue V4 Pro, 2026-12-21) : si Vert.x changeait de comportement et
+            // attendait le corps complet avant de répondre, la lecture bloquerait — timeout
+            // pour échouer au lieu de pendre.
+            socket.setSoTimeout(5000);
             java.io.OutputStream out = socket.getOutputStream();
             String headers = "POST /v1/embeddings HTTP/1.1\r\n"
                     + "Host: 127.0.0.1\r\n"

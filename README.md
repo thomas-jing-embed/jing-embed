@@ -78,7 +78,7 @@ variables override the packaged file. All settings are validated at startup
 | `jingembed.batching.queue-size` | `JINGEMBED_BATCHING_QUEUE_SIZE` | `256` | Backpressure: queue full → HTTP 503 |
 | `jingembed.batching.queue-char-limit` | `JINGEMBED_BATCHING_QUEUE_CHAR_LIMIT` | `33554432` | Memory bound of the queue in characters (~64 MiB of queued text; beyond: 503 — worst case measured at 4.4 GB, 2026-12-07) |
 | `jingembed.batching.wait-ms` | `JINGEMBED_BATCHING_WAIT_MS` | `60000` | Max wait in queue (beyond: 503); sized on the measured worst case (~7 s per 64-text batch) |
-| `jingembed.allow-remote` | `JINGEMBED_ALLOW_REMOTE` | `false` | Allow listening beyond loopback; requires `jingembed.api-token` (≥ 16 chars), otherwise startup refuses. On loopback this setting has no effect (no token required) |
+| `jingembed.allow-remote` | `JINGEMBED_ALLOW_REMOTE` | `false` | Allow listening beyond loopback; requires `jingembed.api-token` (≥ 16 chars), otherwise startup refuses. On loopback this setting has no effect: with no token configured, requests flow unauthenticated (loopback only); with a token configured (even on loopback), REST/MCP/metrics require it |
 | `jingembed.api-token` | `JINGEMBED_API_TOKEN` | (none — required if `allow-remote=true`) | Shared token; REST **and MCP** then require `Authorization: Bearer <token>` (health/ready probes and `/q/health*` exempt; `/q/metrics` is token-protected too) |
 | `jingembed.health.queue-fraction` | `JINGEMBED_HEALTH_QUEUE_FRACTION` | `0.9` | Readiness threshold: queue ≥ 90 % of capacity → `healthz`/`ready` answer 503 `degraded` |
 | `jingembed.health.stall-seconds` | `JINGEMBED_HEALTH_STALL_SECONDS` | `30` | Worker stall detector: no batch for 30 s with a non-empty queue → `degraded` (heartbeat) |

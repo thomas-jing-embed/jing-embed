@@ -44,8 +44,8 @@
 - THÉORIQUE : « N machines × C » jamais prouvé (E4) ; k8s sans image conteneur ; **E6 drain
   réel toujours non exécuté** (README re-daté 2026-12-20) — tout est déclaré, rien d'implicite.
 - Corrections : README (queue_full dynamique, date E6), `TimeoutStopSec=120` dans
-  jing-embed.service ; `nginx-fleet-e2e` = backlog P2 (config flotte validée localement
-  08/12, CI à câbler). Source : [02-axe-scalabilite.md](02-axe-scalabilite.md).
+  jing-embed.service ; `nginx-fleet-e2e` = P1-C6 avec repli documenté appliqué (config
+  flotte validée localement 08/12, CI à câbler — voir 11). Source : [02-axe-scalabilite.md](02-axe-scalabilite.md).
 
 ### Axe 3 — Sécurité : **0 P0, 0 claim contredit — 7 claims testés, 12 points sans test (backlog dressé)**
 - Pins SHA-256 obligatoires (refus de démarrage testé), exposition nue refusée
@@ -59,8 +59,14 @@
   2026-12-20 (3 requêtes `{}`) → « non corroboré, veille maintenue (ORT 1.33) ».
 - Netty **4.1.142** effectif (netty-bom avant quarkus-bom) ; Jackson 2.21.8 ; conflit
   Prometheus jvm_gc_pause_seconds non reproduit au scrape 14/12 → rétrogradé veille.
-- Corrections (branche code, 141/141) : jeton ≥ 16 caractères, 3 nouveaux tests de sécurité,
-  `permissions: read-all` racine, assertion « 503 proxy sans Retry-After » en CI.
+- Corrections (branche code, **149/149 tests verts**) : jeton ≥ 16 caractères, 2 nouvelles
+  classes de test (SecurityHeadersQuarkusTest, CorsAndOriginQuarkusTest) + branche
+  allow-unpinned testée, `permissions: read-all` racine, assertion « 503 proxy sans
+  Retry-After » en CI. **Découverte de la contre-revue V4 Pro : MetricsQuarkusTest ne
+  s'exécutait JAMAIS** (classes imbriquées statiques jamais découvertes par surefire — y
+  compris dans les 131/131 de main) : ses 8 tests d'intégration (preuve 401/200 de
+  /q/metrics protégée, 503 char-limit, healthz capacity=0, smallryeHealth) étaient morts ;
+  éclatés en 4 classes top-level et 2 assertions mortes corrigées.
   Backlog : cosign/minisign (P2), mappers 405/415/404 (P2), Dockerfile digest (P2).
   Source : [03-axe-securite.md](03-axe-securite.md).
 
@@ -114,19 +120,19 @@
 
 | Branche | Contenu | Preuve |
 |---|---|---|
-| `fix/verif6-code` (d5c25f8, depuis main 3ee3168) | jeton ≥ 16 caractères ; REST isBlank aligné sur MCP ; SecurityHeadersQuarkusTest (nosniff/no-store/gzip/413), CorsAndOriginQuarkusTest (CORS + DNS-rebinding 403) ; branche allow-unpinned testée ; release.yml `permissions: read-all` + assertion « 503 proxy sans Retry-After » | **141/141 tests verts** (2026-12-21 04:26) ; jar gelé intact ; aucun changement du chemin d'inférence (le A/B S1 du 20/12 gelé vs main, recouvrement 148-167 vs 166-170 ms, couvre la perf) |
-| `fix/verif6-docs` (6dca282, depuis main 3ee3168) | 14 fichiers de documentation publique : README (D1-D16, C1-C5, E1/E2, note 511/EOS, table config, FAQ VPN, téléchargement, Chine 40-hex), POSITIONNEMENT, recette-hybride, jing-embed.service (TimeoutStopSec=120), commit de nginx-expose.conf + passe-lancement (404 soldés) | diffs relus ligne à ligne ; aucun code, aucun binaire |
+| `fix/verif6-code` (d5c25f8 → bd6e295 → 2f3c43e, depuis main 3ee3168) | jeton ≥ 16 caractères ; REST isBlank aligné sur MCP ; SecurityHeadersQuarkusTest (nosniff/no-store/gzip/413 socket brute + setSoTimeout), CorsAndOriginQuarkusTest (CORS + DNS-rebinding 403) ; branche allow-unpinned testée ; release.yml `permissions: read-all` + assertion « 503 proxy sans Retry-After » ; **MetricsQuarkusTest éclaté en 4 classes top-level** (E-1 contre-revue : jamais exécuté avant — 8 tests morts ressuscités, 2 assertions mortes corrigées) | **149/149 tests verts** (2026-12-21 ~06:05, `mvn test`, 3 runs) ; jar gelé intact ; aucun changement du chemin d'inférence (le A/B S1 du 20/12 gelé vs main, recouvrement 148-167 vs 166-170 ms, couvre la perf) |
+| `fix/verif6-docs` (6dca282 + 685f867, depuis main 3ee3168) | 14 fichiers de documentation publique : README (D1-D16, C1-C5, E1/E2, note 511/EOS, table config, FAQ VPN, téléchargement, Chine 40-hex), POSITIONNEMENT, recette-hybride, jing-embed.service (TimeoutStopSec=120), commit de nginx-expose.conf + passe-lancement (404 soldés) + dossier docs/verification-6-axes-2026-12-20/ (131 fichiers, vers lequel le README corrigé renvoie — les deux commits doivent fusionner ENSEMBLE) | diffs relus ligne à ligne par la contre-revue V4 Pro ; aucun code, aucun artefact du produit (seul `data/campagne/TokenCounts.class`, outil de campagne avec sa source `.java` à côté — inoffensif) |
 
 **Restent volontairement NON fusionnés** (décision de méthode : fusion sur GO explicite de
 Thomas uniquement). Aucun push n'a eu lieu.
 
 ## 3. Corrections planifiées / backlog
 
-Backlog priorisé daté : [11-backlog-priorise.md](11-backlog-priorise.md). Les 3 têtes de
-file : cosign/minisign + provenance SLSA (avant la prochaine release), mappers 405/415/404
-OpenAI-shaped, E6 drain réel (Linux+nginx+SIGTERM — valide la valeur 90 s), E4 N machines,
-campagne GPU datée, worker rerank dédié, README_ZH (session ZH), banc-zh (décision 23
-groupes ou réécriture — toujours ouverte).
+Backlog priorisé daté : [11-backlog-priorise.md](11-backlog-priorise.md). Têtes de file
+(ordre complet dans 11) : cosign/minisign + provenance SLSA (avant la prochaine release),
+mappers 405/415/404 OpenAI-shaped, Dockerfile digest, E6 drain réel (Linux+nginx+SIGTERM —
+valide la valeur 90 s), E4 N machines, campagne GPU datée, worker rerank dédié, README_ZH
+(session ZH), banc-zh (décision 23 groupes ou réécriture — toujours ouverte).
 
 ## 4. Porte d'honnêteté — récapitulatif des réserves à dire dans TOUTE communication
 
@@ -136,7 +142,8 @@ groupes ou réécriture — toujours ouverte).
 3. Rerank MaxSim = **EXPÉRIMENTAL**, il dégrade (22/26 int8, 23/26 fp32 vs 26/26 RRF).
 4. int8 HF-only (Chine = fp32 ModelScope, ×1,5-1,65 plus lent) ; ≥ 8 Go RAM/instance ;
    zéro revenu ; pas de service hébergé.
-5. TEI mesuré avec bras attaché (Docker/WSL2, fp32, batch cap 8) et écart solo ≈ 7-19 %.
+5. TEI mesuré avec bras attaché (Docker/WSL2, fp32, batch cap 8) ; écart solo **+7 % (11/12)
+   à +19-29 % (13/12)**.
 6. E6 drain réel non exécuté ; N machines non prouvé ; chemin Chine jamais testé depuis un
    réseau chinois.
 

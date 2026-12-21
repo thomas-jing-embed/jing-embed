@@ -3,7 +3,8 @@
 > Consolidé par le lead le 2026-12-21 à partir de [06-axe-plus-value.md](06-axe-plus-value.md)
 > (agent plusval) et contre-vérifié. Toute affirmation publique doit être adossée à ce
 > tableau **ou retirée**. Chaque preuve porte date + machine + source ; les faits web portent
-> leur date de vérification (2026-12-20) et leur URL.
+> leur date de vérification (2026-12-20) — leurs URLs vivent dans
+> [06-axe-plus-value.md](06-axe-plus-value.md) §5 et [07-veille-2026-12-20.md](07-veille-2026-12-20.md).
 
 | # | Plus-value | Preuve datée | Limite honnête |
 |---|---|---|---|
@@ -56,8 +57,10 @@
 4. « Rerank 23/26 » présenté comme une force — il est expérimental et dégrade.
 5. « Jing est 1,27× plus rapide » — chiffre TIERCE non daté, jamais comme le nôtre.
 6. « 3 sorties, unique au monde » — faux depuis CrispEmbed.
-7. Toute extrapolation de débit (« N instances = N× ») — réfutée même-machine (2026-12-07).
-8. Toute promesse GPU, toute promesse de qualité hors banc, tout « production-ready » au-delà
+7. « Xinference n'a pas de MCP » sans la précision XMCP commercial / intégrations tierces
+   (MaxKB, Dify, Xagent) — sinon réfutable en une recherche.
+8. Toute extrapolation de débit (« N instances = N× ») — réfutée même-machine (2026-12-07).
+9. Toute promesse GPU, toute promesse de qualité hors banc, tout « production-ready » au-delà
    du testé (Chine jamais testée depuis un réseau chinois réel ; E6 drain non exécuté).
 
 *Tableau consolidé le 2026-12-21 par le lead — base unique de toute communication future ;
